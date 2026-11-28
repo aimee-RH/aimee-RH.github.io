@@ -1,5 +1,113 @@
 [
   {
+    "id": "modernelectra",
+    "issue": "2026-11-28",
+    "published": "2026-11-26",
+    "source": "Knowledgator",
+    "topic": "Training",
+    "minutes": 7,
+    "original": "The Illustrated ModernELECTRA: a new pre-training recipe for BERT-like models that classify and embed",
+    "url": "https://huggingface.co/blog/knowledgator/modernelectra",
+    "title": {
+      "zh": "擅长分类的小模型，怎样也学到好用的句向量？",
+      "en": "Training compact encoders for classification and embeddings"
+    },
+    "intro": {
+      "zh": "在判断词元是否被替换之外，加入从窗口边界恢复原词的训练任务。",
+      "en": "A boundary reconstruction objective complements replaced-token detection."
+    },
+    "body": {
+      "zh": [
+        "ModernELECTRA 保留 ELECTRA 式的替换词元检测：先把部分词换成合理替代词，再逐词判断是否被替换。额外任务从一个窗口两端的隐藏状态恢复中间原词，鼓励最终表示保留周边内容。",
+        "作者发布 31M 英文与 61M 多语编码器。英文版 GLUE 得分为 86.0；经过额外检索微调后的 MTEB 表现接近同规模掩码语言模型。辅助任务的权重影响分类与句向量之间的取舍。"
+      ],
+      "en": [
+        "ModernELECTRA retains replaced-token detection and adds a task that reconstructs an original token from hidden states at its window boundaries, encouraging retention of local content.",
+        "The team releases 31M English and 61M multilingual encoders. The English model scores 86.0 on GLUE; after separate retrieval fine-tuning, its MTEB result is close to similarly sized masked-language encoders. Auxiliary-loss weight trades classification against embedding performance."
+      ]
+    },
+    "limits": {
+      "zh": "没有移除窗口任务的受控消融，不能将全部收益单独归因于它。GLUE 和 XTREME 为单随机种子结果；句向量分数包含额外微调。",
+      "en": "No controlled run removes the window objective, limiting causal attribution. GLUE and XTREME use single seeds; embedding scores include additional fine-tuning."
+    },
+    "path": {
+      "zh": "Replaced-Token Detection · Boundary-Window Reconstruction · Results/Limitations",
+      "en": "Replaced-Token Detection · Boundary-Window Reconstruction · Results/Limitations"
+    }
+  },
+  {
+    "id": "sage-med-preview",
+    "issue": "2026-11-28",
+    "published": "2026-11-25",
+    "source": "Shanghai AI Laboratory · Sage-Med Team",
+    "topic": "Multimodal",
+    "minutes": 6,
+    "original": "Sage-Med: Scaling Medical Multimodal Intelligence",
+    "url": "https://arxiv.org/html/2611.34575v1",
+    "title": {
+      "zh": "医学知识变多，不等于影像也看得更准。",
+      "en": "Medical knowledge and visual perception need separate evaluation"
+    },
+    "intro": {
+      "zh": "近期补读：按训练阶段筛选数据，逐步引入难题，并随模型能力调整强化学习样本。",
+      "en": "Recent reading: stage-specific curation and progressive training for medical multimodal models."
+    },
+    "body": {
+      "zh": [
+        "Sage-Med 以 35B 参数的科学模型为基础，分别筛选预训练、监督微调和强化学习数据。监督训练逐步扩展任务，再强化难例；RL 优先采样能产生不同质量回答的题目，并保留独立的参考答案监督。",
+        "报告对多种医学和通用模型的评估发现，更强的文字推理并不稳定转化为更好的影像感知。作者也报告 Sage-Med 在多类视觉与语言任务上的提升，强调数据证据、课程顺序和任务覆盖。"
+      ],
+      "en": [
+        "Sage-Med adapts a 35B scientific model through stage-specific curation, progressive supervised training, and adaptive RL. Sampling emphasizes informative outcome variation while retaining independently sampled reference supervision.",
+        "The report’s model comparisons find that stronger textual reasoning does not consistently improve medical perception. Sage-Med gains span several visual and language tasks, with evidence-linked data and curriculum design central to the recipe."
+      ]
+    },
+    "limits": {
+      "zh": "训练阶段的任务与模态比例同时变化，独立贡献尚难隔离。部分最新闭源模型仅测了子集；这些基准结果没有建立独立临床使用的可靠性。",
+      "en": "Task and modality mixtures change together, complicating attribution. Some recent proprietary models are evaluated only on subsets; benchmarks do not establish reliability for independent clinical use."
+    },
+    "path": {
+      "zh": "图 3 · §2.2.2–2.2.3 · §3.2.1 · §5",
+      "en": "Figure 3 · §2.2.2–2.2.3 · §3.2.1 · §5"
+    }
+  },
+  {
+    "id": "verified-quantum-search",
+    "issue": "2026-11-28",
+    "published": "2026-11-23",
+    "source": "Google DeepMind · Google Quantum AI",
+    "topic": "Science",
+    "minutes": 5,
+    "original": "Finding faster quantum algorithms with agents and formal verification",
+    "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+    "title": {
+      "zh": "还不能在硬件上完整运行的算法，怎样检查 AI 的改进？",
+      "en": "Checking quantum-program improvements beyond today’s hardware"
+    },
+    "intro": {
+      "zh": "近期补读：科学家定义数学规范，Agent 搜索量子电路，Lean 检查证明与成本。",
+      "en": "Recent reading: formal specifications and Lean checking support AI search over quantum programs."
+    },
+    "body": {
+      "zh": [
+        "研究者先设定量子程序的问题规范，Agent 团队寻找改进，方案经 Lean 核验后进入共享知识库，再由不同团队交流和复用。形式化检查让搜索可以超出现有硬件能直接测试的规模。",
+        "作者报告，聚变模拟相关的一项算法按其组合资源成本口径改善 11.8 倍，所需纠错逻辑量子比特从 5,650 减至 4,338。值得了解的是，候选生成、数学核验与资源评估承担不同职责。"
+      ],
+      "en": [
+        "Researchers specify quantum-program requirements, agents search for improvements, and Lean-checked results enter a shared knowledge base for reuse. Formal checking supports work beyond directly testable hardware scales.",
+        "For one fusion-related application, the team reports an 11.8× improvement in its combined resource-cost metric and a reduction from 5,650 to 4,338 error-corrected logical qubits. Candidate generation, verification, and cost assessment play distinct roles."
+      ]
+    },
+    "limits": {
+      "zh": "这是形式化规范和成本模型下的资源改进，不是量子硬件实测加速；相应科学模拟仍超出早期纠错量子计算机预计能承担的规模。",
+      "en": "These are resource improvements under formal specifications and cost models, not measured hardware speedups. The scientific simulations still exceed anticipated early fault-tolerant hardware capacity."
+    },
+    "path": {
+      "zh": "Improving quantum algorithms using agentic teams · 应用结果 · 硬件边界",
+      "en": "Improving quantum algorithms using agentic teams · Application results · Hardware limits"
+    }
+  },
+{
     "id": "docseam-cross-page",
     "issue": "2026-11-27",
     "published": "2026-11-25",
