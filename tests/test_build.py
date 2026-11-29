@@ -60,25 +60,39 @@ class PublicationTests(unittest.TestCase):
         out = ROOT / '_site'
         self.assertIn('Curious about', (out / 'index.html').read_text())
         self.assertIn('/fieldnotes/', (out / 'index.html').read_text())
-        self.assertIn('AI Fieldnotes', (out / 'fieldnotes/index.html').read_text())
-        self.assertIn('AI Fieldnotes', (out / 'fieldnotes/en/index.html').read_text())
-        self.assertIn('location.replace("/fieldnotes/en/"', (out / 'en/index.html').read_text())
+        english = (out / 'fieldnotes/index.html').read_text()
+        chinese = (out / 'fieldnotes/cn/index.html').read_text()
+        self.assertIn('<html lang="en">', english)
+        self.assertIn('<html lang="zh-CN">', chinese)
+        self.assertIn('href="/fieldnotes/cn/"', english)
+        self.assertIn('中文 (CN)', english)
+        self.assertIn('href="/fieldnotes/"', chinese)
+        self.assertIn('location.replace("/fieldnotes/"', (out / 'en/index.html').read_text())
+        self.assertIn('location.replace("/fieldnotes/"', (out / 'fieldnotes/en/index.html').read_text())
         self.assertIn('location.search + location.hash', (out / 'editor/index.html').read_text())
         self.assertIn('location.replace("/"', (out / 'portfolio/index.html').read_text())
         for article in build.load_articles():
             for lang, legacy in [('zh', ''), ('en', 'en/')]:
                 page = out / legacy / 'read' / article['id'] / 'index.html'
                 self.assertIn(build.route(lang, article['id']), page.read_text())
+            old_en = out / 'fieldnotes/en/read' / article['id'] / 'index.html'
+            self.assertIn(build.route('en', article['id']), old_en.read_text())
+            en_page = out / build.route('en', article['id']).lstrip('/') / 'index.html'
+            cn_page = out / build.route('zh', article['id']).lstrip('/') / 'index.html'
+            self.assertIn('href="' + build.route('zh', article['id']) + '"', en_page.read_text())
+            self.assertIn('href="' + build.route('en', article['id']) + '"', cn_page.read_text())
         self.assertEqual((out / 'feed.xml').read_bytes(), (out / 'fieldnotes/feed.xml').read_bytes())
         sitemap = (out / 'sitemap.xml').read_text()
         self.assertIn('https://aimee-rh.github.io/fieldnotes/', sitemap)
+        self.assertIn('https://aimee-rh.github.io/fieldnotes/cn/', sitemap)
+        self.assertNotIn('https://aimee-rh.github.io/fieldnotes/en/', sitemap)
         self.assertNotIn('https://aimee-rh.github.io/portfolio/', sitemap)
 
     def test_user_text_is_escaped(self):
         self.assertEqual(build.esc('<script>'), '&lt;script&gt;')
 
     def test_editor_is_isolated_and_article_links_select_the_note(self):
-        for lang, prefix in [('zh', '/fieldnotes'), ('en', '/fieldnotes/en')]:
+        for lang, prefix in [('zh', '/fieldnotes/cn'), ('en', '/fieldnotes')]:
             editor = (ROOT / '_site' / (prefix.lstrip('/') + '/' if prefix else '') / 'editor/index.html').read_text()
             self.assertIn('Content-Security-Policy', editor)
             self.assertIn('noindex,nofollow', editor)
