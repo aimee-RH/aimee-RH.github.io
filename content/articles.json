@@ -1,5 +1,113 @@
 [
   {
+    "id": "kvae3-latent-alignment",
+    "issue": "2026-11-29",
+    "published": "2026-11-27",
+    "source": "Kandinsky Lab",
+    "topic": "Generation",
+    "minutes": 7,
+    "original": "KVAE-3.0: Extending Tokenizers Capabilities with Latent Alignment",
+    "url": "https://huggingface.co/blog/kandinskylab/kvae-3",
+    "title": {
+      "zh": "压缩得像原图，还要让生成模型学得动",
+      "en": "Latents must be reconstructable and learnable"
+    },
+    "intro": {
+      "zh": "KVAE-3.0 分别为图像、视频和立体声音频设计连续压缩表示，用特征对齐兼顾重建与生成。",
+      "en": "KVAE-3.0 aligns continuous image, video and stereo-audio representations for reconstruction and generation."
+    },
+    "body": {
+      "zh": [
+        "潜空间扩散模型先把媒体压缩成连续表示，再学习如何生成这些表示。KVAE 的图像编码器通过辅助网络对齐 DINOv2 特征；视频版引入 V-JEPA 特征。辅助网络训练后移除。",
+        "作者将图像 VAE 从 218.4M 缩至 85.6M 参数，COCO 重建 PSNR 基本保持。音频实验中，单纯增加潜空间通道虽改善部分重建指标，却损害生成，说明压缩还原与生成可学性需要分别评估。"
+      ],
+      "en": [
+        "Latent diffusion first compresses media, then learns to generate the continuous representations. KVAE aligns image latents with DINOv2 features through a training-only probe; its video variant uses V-JEPA features.",
+        "The image VAE shrinks from 218.4M to 85.6M parameters with similar COCO reconstruction PSNR. In audio experiments, widening latents improves some reconstruction measures but harms generation, illustrating why reconstruction and generative learnability require separate evaluation."
+      ]
+    },
+    "limits": {
+      "zh": "没有全面胜出：图像 LPIPS 落后于 FLUX.2；音乐生成的部分 CLAP/FAD 指标也落后。音频生成器使用内部数据训练，结果限于文中协议。",
+      "en": "Not uniformly best: image LPIPS trails FLUX.2, and some music-generation CLAP/FAD results trail baselines. Audio generators use an internal training dataset."
+    },
+    "path": {
+      "zh": "KVAE-2D 的架构与 Table 1 → KVAE-Audio-Stereo 的通道实验 → Generation results",
+      "en": "KVAE-2D architecture and Table 1 → audio latent-width experiment → Generation results"
+    }
+  },
+  {
+    "id": "trainium3-video-serving",
+    "issue": "2026-11-29",
+    "published": "2026-11-27",
+    "source": "Hugging Face · AWS Neuron",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+    "url": "https://huggingface.co/blog/video-trainium3",
+    "title": {
+      "zh": "视频生成的瓶颈，可能在加速器之外",
+      "en": "Video-generation bottlenecks extend beyond the accelerator"
+    },
+    "intro": {
+      "zh": "一次 Trainium3 移植实践展示张量并行、序列并行与主机端优化如何共同影响端到端耗时。",
+      "en": "A Trainium3 port combines tensor and sequence parallelism with substantial host-side optimization."
+    },
+    "body": {
+      "zh": [
+        "作者用 LTX-2.5 生成有声视频，以张量并行拆权重、序列并行拆视频词元，同时消除各进程重复编码提示词、CPU 线程争抢和慢速解码。",
+        "优化后，32 个 NeuronCore 生成 10 秒、2048×1024 有声片段约需 22–23 秒。主机端耗时从约 280 秒降到约 8 秒，说明端到端分析不能只盯着模型计算。"
+      ],
+      "en": [
+        "The LTX-2.5 port splits weights with tensor parallelism and video tokens with sequence parallelism. Host fixes remove redundant prompt encoding, thread contention and slow decoding.",
+        "On 32 NeuronCores, a warmed pipeline generates a 10-second 2048×1024 audiovisual clip in about 22–23 seconds. Host time falls from roughly 280 to 8 seconds, highlighting the importance of end-to-end profiling."
+      ]
+    },
+    "limits": {
+      "zh": "22–23 秒不含模型加载；加载约 3 分钟，首次片段约 80 秒。前后配置的核心数和分辨率不同，不能当成同资源加速比，也没有受控 CUDA 对照。",
+      "en": "Warm latency excludes roughly three minutes of loading and an approximately 80-second first clip. Core count and resolution differ across configurations; there is no controlled CUDA comparison."
+    },
+    "path": {
+      "zh": "Running on Trainium3 的两张问题表 → Lessons learned → Professional use cases",
+      "en": "Running on Trainium3 troubleshooting tables → Lessons learned → Professional use cases"
+    }
+  },
+  {
+    "id": "roborsi-model-harness",
+    "issue": "2026-11-29",
+    "published": "2026-11-25",
+    "source": "SenseNova · 商汤",
+    "topic": "Robotics",
+    "minutes": 6,
+    "original": "SenseNova-RoboRSI: Integrating VLA and Code as Policy Through Model–Harness Co-Evolution",
+    "url": "https://huggingface.co/blog/sensenova/roborsi",
+    "title": {
+      "zh": "机器人怎样在学会的动作和程序控制之间切换？",
+      "en": "Switching between learned motions and programmatic control"
+    },
+    "intro": {
+      "zh": "RoboRSI 让决策模型与工具接口共同迭代，学习检查、截取或修正动作策略提出的轨迹。",
+      "en": "RoboRSI co-evolves a decision model and its tools to inspect, select and correct proposed motion."
+    },
+    "body": {
+      "zh": [
+        "VLA 将视觉和语言转成动作；Code as Policy 则用程序表达目标位置和操作顺序。RoboRSI 既能采用已有抓取轨迹，也能在放手前用代码修正偏移。每轮调整工具后重新收集教师轨迹，筛选后微调学生模型。",
+        "三轮后，作者报告同时更新模型与工具的 RoboDojo 进度分为 34.7，高于仅更新工具的 24.8 和仅训练模型的 32.2。实体机器人两项任务分别完成 6/10 与 9/10 次。"
+      ],
+      "en": [
+        "A VLA maps vision and language to motion; Code as Policy expresses targets and action sequences in programs. RoboRSI can preserve a learned grasp and correct placement in code. Tool revisions are followed by fresh teacher demonstrations and supervised student training.",
+        "After three rounds, joint model/tool updates score 34.7 on RoboDojo progress, versus 24.8 for tool-only and 32.2 for model-only updates. Physical trials complete 6/10 and 9/10 attempts on two tasks."
+      ]
+    },
+    "limits": {
+      "zh": "进度分不是成功率，主仿真结果使用单一种子和布局；每项实体实验仅 10 次。27B 决策模型的具身后训练只用仿真，但底层 VLA 混合了其他任务的真实示范，不能称整个系统完全不用真实数据。",
+      "en": "Progress is not success rate; the main simulation result uses one seed/layout and physical tasks have ten trials each. Simulation-only embodied post-training applies to the decision model, not the entire stack: the VLA also uses real demonstrations from another task."
+    },
+    "path": {
+      "zh": "§1 模型与工具共同迭代 → §2 动作选择 → §4 Sim2Real 及实验表",
+      "en": "§1 co-evolution → §2 action selection → §4 Sim2Real and its trial table"
+    }
+  },
+  {
     "id": "modernelectra",
     "issue": "2026-11-28",
     "published": "2026-11-26",
