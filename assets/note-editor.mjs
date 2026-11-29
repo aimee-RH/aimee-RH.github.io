@@ -97,7 +97,7 @@ async function load(restore = true) {
 function selectArticle(id) {
   article = id;
   picker.value = id;
-  const prefix = en ? '/en' : '';
+  const prefix = en ? '/fieldnotes/en' : '/fieldnotes';
   $('read-article').href = `${prefix}/read/${id}/`;
   history.replaceState(null, '', `${prefix}/editor/?article=${encodeURIComponent(id)}`);
   base = null; dirty = false; fill({zh: '', en: ''});
@@ -167,7 +167,7 @@ window.addEventListener('pagehide', () => { store.disconnect(); tokenInput.value
 window.addEventListener('pageshow', controls);
 
 try {
-  const response = await fetch('/editor/articles.json', {credentials: 'omit'});
+  const response = await fetch('/fieldnotes/editor/articles.json', {credentials: 'omit'});
   if (!response.ok) throw new Error();
   const articles = await response.json();
   if (!Array.isArray(articles) || !articles.length || articles.some(a =>
