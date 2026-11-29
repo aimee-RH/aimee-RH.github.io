@@ -71,7 +71,7 @@ def shell(lang, cfg, body, title, description, actual, alternate, is_article=Fal
 </head><body data-lang="{lang}">
 <a class="skip-link" href="#main">{label(lang,'跳到正文','Skip to content')}</a>
 <header class="site-header"><a class="site-name" href="{route(lang)}">AI Fieldnotes</a>
-<nav aria-label="{label(lang,'站点导航','Site')}"><a href="{route(lang)}">{label(lang,'笔记','Notes')}</a><a href="{about_url(lang)}">{label(lang,'关于','About')}</a><a href="/feed.xml">RSS</a><a href="{alternate}" lang="{other if other == 'en' else 'zh-CN'}">{label(lang,'EN','中文')}</a></nav></header>
+<nav aria-label="{label(lang,'站点导航','Site')}"><a href="{route(lang)}">{label(lang,'笔记','Notes')}</a><a href="{about_url(lang)}">{label(lang,'关于','About')}</a><a href="/portfolio/">{label(lang,'个人网站','Portfolio')}</a><a href="/feed.xml">RSS</a><a href="{alternate}" lang="{other if other == 'en' else 'zh-CN'}">{label(lang,'EN','中文')}</a></nav></header>
 <main id="main">{body}</main>
 <footer class="site-footer">© {date.today().year} Aimee Gao · {label(lang,'摘要由 AI 辅助整理，原文归原作者所有','AI-assisted summaries; original work belongs to its authors')} · <a href="https://github.com/{cfg['repository']}">{label(lang,'源码','Source')}</a></footer>
 </body></html>'''
@@ -236,7 +236,8 @@ def build():
         shutil.rmtree(p) if p.is_dir() else p.unlink()
     shutil.copytree(ROOT / 'assets', OUT / 'assets')
     write_page('editor/articles.json', json.dumps([{'id': a['id'], 'title': a['title']} for a in articles], ensure_ascii=False))
-    paths = []
+    write_page('portfolio/index.html', (ROOT / 'portfolio/index.html').read_text(encoding='utf-8'))
+    paths = ['/portfolio/']
     for lang in ('zh', 'en'):
         base = 'en/' if lang == 'en' else ''
         write_page(base + 'index.html', home_page(lang, articles, cfg)); paths.append('/' + base)
