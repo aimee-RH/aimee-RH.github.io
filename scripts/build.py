@@ -38,7 +38,7 @@ def load_articles(path=ROOT / 'content/articles.json'):
     return sorted(items, key=lambda a: a['issue'], reverse=True)
 
 def route(lang, article=None):
-    return ('/en' if lang == 'en' else '') + (f'/read/{article}/' if article else '/')
+    return '/fieldnotes' + ('/en' if lang == 'en' else '') + (f'/read/{article}/' if article else '/')
 
 def label(lang, zh, en):
     return zh if lang == 'zh' else en
@@ -66,12 +66,12 @@ def shell(lang, cfg, body, title, description, actual, alternate, is_article=Fal
 <meta name="theme-color" content="#4870ac"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="{esc(canonical)}"><link rel="alternate" hreflang="{'en' if lang == 'zh' else 'zh-CN'}" href="{cfg['url']}{alternate}">
 <meta property="og:type" content="{'article' if is_article else 'website'}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}"><meta property="og:site_name" content="AI Fieldnotes">
-<link rel="alternate" type="application/rss+xml" title="AI Fieldnotes" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI Fieldnotes" href="/fieldnotes/feed.xml">
 <link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script>
 </head><body data-lang="{lang}">
 <a class="skip-link" href="#main">{label(lang,'跳到正文','Skip to content')}</a>
 <header class="site-header"><a class="site-name" href="{route(lang)}">AI Fieldnotes</a>
-<nav aria-label="{label(lang,'站点导航','Site')}"><a href="{route(lang)}">{label(lang,'笔记','Notes')}</a><a href="{about_url(lang)}">{label(lang,'关于','About')}</a><a href="/portfolio/">{label(lang,'个人网站','Portfolio')}</a><a href="/feed.xml">RSS</a><a href="{alternate}" lang="{other if other == 'en' else 'zh-CN'}">{label(lang,'EN','中文')}</a></nav></header>
+<nav aria-label="{label(lang,'站点导航','Site')}"><a href="{route(lang)}">{label(lang,'笔记','Notes')}</a><a href="{about_url(lang)}">{label(lang,'关于','About')}</a><a href="/">{label(lang,'个人网站','Portfolio')}</a><a href="/fieldnotes/feed.xml">RSS</a><a href="{alternate}" lang="{other if other == 'en' else 'zh-CN'}">{label(lang,'EN','中文')}</a></nav></header>
 <main id="main">{body}</main>
 <footer class="site-footer">© {date.today().year} Aimee Gao · {label(lang,'摘要由 AI 辅助整理，原文归原作者所有','AI-assisted summaries; original work belongs to its authors')} · <a href="https://github.com/{cfg['repository']}">{label(lang,'源码','Source')}</a></footer>
 </body></html>'''
@@ -89,7 +89,7 @@ def home_page(lang, articles, cfg):
 <p class="lead">{label(lang,
   '我是 Aimee，Georgia Tech 在读（M.S. 2027）。这里是我的 AI 阅读笔记：每篇挑一项值得读的研究，讲清楚它在解决什么、证据是什么、边界在哪里，再留一段我自己的判断。',
   'I’m Aimee, an M.S. student at Georgia Tech (2027). These are my AI reading notes: one piece of research at a time, what it solves, what the evidence shows, where it stops, and what I think about it.')}</p>
-<p class="links"><a href="{esc(cfg['linkedin'])}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{esc(cfg['github'])}" target="_blank" rel="noopener">GitHub</a> · <a href="/feed.xml">{label(lang,'RSS 订阅','Subscribe via RSS')}</a></p>
+<p class="links"><a href="{esc(cfg['linkedin'])}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{esc(cfg['github'])}" target="_blank" rel="noopener">GitHub</a> · <a href="/fieldnotes/feed.xml">{label(lang,'RSS 订阅','Subscribe via RSS')}</a></p>
 
 <h2>{label(lang,'每篇笔记包含','In every note')}</h2>
 <ul>
@@ -144,7 +144,7 @@ def article_page(lang, a, articles, cfg):
 <p>{esc(a['limits'][lang])}</p>
 <h2>{label(lang,'我的旁注','My take')}</h2>
 {note_html}
-<p class="small"><a href="{'/en' if lang == 'en' else ''}/editor/?article={a['id']}" target="_blank" rel="noopener noreferrer">{label(lang,'编辑旁注（作者）','Edit note (author)')}</a></p>
+<p class="small"><a href="{route(lang)}editor/?article={a['id']}" target="_blank" rel="noopener noreferrer">{label(lang,'编辑旁注（作者）','Edit note (author)')}</a></p>
 <p class="muted small">{label(lang,'以上「方法与发现」「局限」由 AI 辅助整理；「我的旁注」只包含我本人写下的内容。','The idea and limits sections are AI-assisted; “My take” contains only what I’ve written myself.')}</p>
 <h2>{label(lang,'讨论','Discussion')}</h2>
 {discussion}
@@ -165,7 +165,7 @@ def about_page(lang, articles, cfg):
 <p>{label(lang,'目前覆盖：','So far: ')}{esc(topics)}{label(lang,'。','.')}</p>
 <p>{label(lang,'正文是 AI 辅助整理的阅读摘要，不代表我已独立复现实验。每篇末尾的「我的旁注」只放我自己写下的判断和问题；没写的地方就留空。','Summaries are AI-assisted and don’t imply I’ve reproduced the experiments. “My take” at the end of each note holds only my own judgments and questions; if I haven’t written one, it stays empty.')}</p>
 <h2>{label(lang,'联系','Get in touch')}</h2>
-<p><a href="{esc(cfg['linkedin'])}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{esc(cfg['github'])}" target="_blank" rel="noopener">GitHub</a> · <a href="/feed.xml">RSS</a></p>
+<p><a href="{esc(cfg['linkedin'])}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{esc(cfg['github'])}" target="_blank" rel="noopener">GitHub</a> · <a href="/fieldnotes/feed.xml">RSS</a></p>
 <p class="muted small">{label(lang,'原始研究与文章归各自作者所有。本站只提供简短摘要与原文链接，不转载全文。','Original work belongs to its authors. This site offers short summaries and links, never full text.')}</p>
 </article>'''
     return shell(lang, cfg, body, label(lang,'关于 Aimee','About Aimee'), label(lang,'Aimee Gao 的 AI 阅读笔记。','Aimee Gao’s AI reading notes.'),
@@ -218,14 +218,23 @@ def editor_page(lang, cfg):
 <p><a id="publish-status" href="https://github.com/{esc(cfg['repository'])}/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer" hidden>{label(lang,'查看网站发布进度','Check publication progress')}</a></p>
 <h2>{label(lang,'旁注预览','Note preview')}</h2><div id="note-preview" class="note-preview"></div>
 </article>'''
-    base = '/en/' if lang == 'en' else '/'
+    base = route(lang)
     page = shell(lang, cfg, body, label(lang,'编辑旁注','Edit author note'),
                  label(lang,'作者专用的在线旁注编辑器。','Online author-note editor.'),
-                 base + 'editor/', ('/' if lang == 'en' else '/en/') + 'editor/')
+                 base + 'editor/', route('zh' if lang == 'en' else 'en') + 'editor/')
     # Keep credentials away from third-party scripts and prevent form navigation.
     policy = "default-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
     return page.replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">\n<meta http-equiv="Content-Security-Policy" content="' + policy + '">', 1).replace(
         '<script src="/assets/app.js" defer></script>', '<script type="module" src="/assets/note-editor.mjs"></script>')
+
+def redirect_page(destination):
+    # GitHub Pages serves static HTML, so preserve legacy query strings and fragments client-side.
+    target = esc(destination)
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><link rel="canonical" href="{target}">
+<title>Page moved</title><script>location.replace({json.dumps(destination)} + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url={target}"></noscript></head>
+<body><p>This page has moved. <a href="{target}">Continue</a>.</p></body></html>'''
 
 def build():
     cfg = json.loads((ROOT / 'site.json').read_text())
@@ -235,23 +244,34 @@ def build():
     for p in OUT.iterdir():
         shutil.rmtree(p) if p.is_dir() else p.unlink()
     shutil.copytree(ROOT / 'assets', OUT / 'assets')
-    write_page('editor/articles.json', json.dumps([{'id': a['id'], 'title': a['title']} for a in articles], ensure_ascii=False))
-    write_page('portfolio/index.html', (ROOT / 'portfolio/index.html').read_text(encoding='utf-8'))
-    paths = ['/portfolio/']
+    index = json.dumps([{'id': a['id'], 'title': a['title']} for a in articles], ensure_ascii=False)
+    write_page('fieldnotes/editor/articles.json', index)
+    write_page('editor/articles.json', index)  # Legacy data endpoint.
+    write_page('index.html', (ROOT / 'portfolio/index.html').read_text(encoding='utf-8'))
+    write_page('portfolio/index.html', redirect_page('/'))
+    paths = ['/']
     for lang in ('zh', 'en'):
-        base = 'en/' if lang == 'en' else ''
+        legacy = 'en/' if lang == 'en' else ''
+        base = 'fieldnotes/' + legacy
+        if legacy:
+            write_page(legacy + 'index.html', redirect_page('/' + base))
+        for section in ('about/', 'editor/'):
+            write_page(legacy + section + 'index.html', redirect_page('/' + base + section))
         write_page(base + 'index.html', home_page(lang, articles, cfg)); paths.append('/' + base)
         write_page(base + 'about/index.html', about_page(lang, articles, cfg)); paths.append('/' + base + 'about/')
         write_page(base + 'editor/index.html', editor_page(lang, cfg))
         for a in articles:
             dest = base + 'read/' + a['id'] + '/index.html'
             write_page(dest, article_page(lang, a, articles, cfg)); paths.append('/' + base + 'read/' + a['id'] + '/')
-    write_page('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found</title><body><h1>This page hasn’t been written yet.</h1><a href="/">Back to AI Fieldnotes</a></body></html>')
+            write_page(legacy + 'read/' + a['id'] + '/index.html', redirect_page(route(lang, a['id'])))
+    write_page('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found</title><body><h1>This page hasn’t been written yet.</h1><a href="/">Portfolio</a> · <a href="/fieldnotes/">AI Fieldnotes</a></body></html>')
     write_page('.nojekyll', '')
     write_page('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {cfg["url"]}/sitemap.xml\n')
     write_page('sitemap.xml', '<?xml version="1.0" encoding="utf-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{xml_escape(cfg["url"] + p)}</loc></url>' for p in paths) + '</urlset>')
-    rss = ''.join(f'<item><title>{xml_escape(a["title"]["zh"])}</title><link>{cfg["url"]}{route("zh",a["id"])}</link><guid isPermaLink="true">{cfg["url"]}{route("zh",a["id"])}</guid><description>{xml_escape(a["intro"]["zh"] + " / " + a["intro"]["en"])}</description></item>' for a in articles)
-    write_page('feed.xml', f'<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>AI Fieldnotes · Aimee Gao</title><link>{cfg["url"]}</link><description>Bilingual AI reading notes and personal perspectives.</description>{rss}</channel></rss>')
+    rss = ''.join(f'<item><title>{xml_escape(a["title"]["zh"])}</title><link>{cfg["url"]}{route("zh",a["id"])}</link><guid isPermaLink="true">{cfg["url"]}/read/{a["id"]}/</guid><description>{xml_escape(a["intro"]["zh"] + " / " + a["intro"]["en"])}</description></item>' for a in articles)
+    feed = f'<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>AI Fieldnotes · Aimee Gao</title><link>{cfg["url"]}/fieldnotes/</link><description>Bilingual AI reading notes and personal perspectives.</description>{rss}</channel></rss>'
+    write_page('fieldnotes/feed.xml', feed)
+    write_page('feed.xml', feed)  # Preserve existing RSS subscriptions.
     print(f'Built {len(paths)} pages, {len(articles)} bilingual notes, RSS and sitemap into {OUT}')
 
 if __name__ == '__main__':
