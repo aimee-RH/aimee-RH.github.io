@@ -4,7 +4,7 @@ A bilingual AI reading notebook in a plain, single-column layout: a README-style
 
 Portfolio: https://aimee-rh.github.io/
 
-AI Fieldnotes: https://aimee-rh.github.io/fieldnotes/ (Chinese) · https://aimee-rh.github.io/fieldnotes/en/ (English). Legacy article and editor URLs redirect to the new routes; old RSS subscriptions continue working.
+AI Fieldnotes: https://aimee-rh.github.io/fieldnotes/ (English, default) · https://aimee-rh.github.io/fieldnotes/cn/ (中文). The language switch links to the matching article. The former /fieldnotes/en/ namespace and original root-level article/editor routes redirect to the new routes. Previously shared /fieldnotes/read/ links now show the English version; switch to 中文 (CN) for the same article in Chinese. Old RSS subscriptions continue working.
 
 ## Local preview
 
@@ -15,7 +15,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8765 --directory _site --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8765/ for the portfolio, or `/fieldnotes/` and `/fieldnotes/en/` for the notebook.
+Open http://127.0.0.1:8765/ for the portfolio, or `/fieldnotes/` and `/fieldnotes/cn/` for the notebook.
 
 ## Add a daily reading note
 
@@ -36,7 +36,7 @@ Run the tests and commit to `main`. GitHub Actions builds and deploys automatica
 
 ## Add your own margin notes
 
-Click **Edit note (author)** on an article to open `/fieldnotes/editor/?article=<id>` (or `/fieldnotes/en/editor/`). The editor supports Chinese and English notes, a plain-text preview, browser-local text drafts, downloads, and switching between all articles without reconnecting.
+Click **Edit note (author)** on an article to open `/fieldnotes/editor/?article=<id>` (or `/fieldnotes/cn/editor/` for Chinese). The editor supports Chinese and English notes, a plain-text preview, browser-local text drafts, downloads, and switching between all articles without reconnecting.
 
 ### Connect once per editor tab
 

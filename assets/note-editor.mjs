@@ -97,7 +97,7 @@ async function load(restore = true) {
 function selectArticle(id) {
   article = id;
   picker.value = id;
-  const prefix = en ? '/fieldnotes/en' : '/fieldnotes';
+  const prefix = en ? '/fieldnotes' : '/fieldnotes/cn';
   $('read-article').href = `${prefix}/read/${id}/`;
   history.replaceState(null, '', `${prefix}/editor/?article=${encodeURIComponent(id)}`);
   base = null; dirty = false; fill({zh: '', en: ''});
