@@ -1,8 +1,10 @@
-# AI Fieldnotes · Aimee Gao
+# Aimee Gao · Portfolio & AI Fieldnotes
 
 A bilingual AI reading notebook in a plain, single-column layout: a README-style home page (who I am, what each note contains, the note list by topic, recent updates), one page per note, and GitHub Discussions comments. No web fonts or UI framework; dark mode follows the system setting.
 
-Live site: https://aimee-rh.github.io/
+Portfolio: https://aimee-rh.github.io/
+
+AI Fieldnotes: https://aimee-rh.github.io/fieldnotes/ (Chinese) · https://aimee-rh.github.io/fieldnotes/en/ (English). Legacy article and editor URLs redirect to the new routes; old RSS subscriptions continue working.
 
 ## Local preview
 
@@ -13,7 +15,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8765 --directory _site --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8765/ or `/en/`.
+Open http://127.0.0.1:8765/ for the portfolio, or `/fieldnotes/` and `/fieldnotes/en/` for the notebook.
 
 ## Add a daily reading note
 
@@ -34,7 +36,7 @@ Run the tests and commit to `main`. GitHub Actions builds and deploys automatica
 
 ## Add your own margin notes
 
-Click **Edit note (author)** on an article to open `/editor/?article=<id>` (or `/en/editor/`). The editor supports Chinese and English notes, a plain-text preview, browser-local text drafts, downloads, and switching between all articles without reconnecting.
+Click **Edit note (author)** on an article to open `/fieldnotes/editor/?article=<id>` (or `/fieldnotes/en/editor/`). The editor supports Chinese and English notes, a plain-text preview, browser-local text drafts, downloads, and switching between all articles without reconnecting.
 
 ### Connect once per editor tab
 
@@ -75,4 +77,4 @@ In repository Settings → Pages, select **GitHub Actions**. The workflow valida
 
 The existing AI digest automation can append bilingual summaries to `content/articles.json`, create empty per-article margin-note files, run tests, and push a commit. It must never overwrite Aimee’s notes or publish local scratchpads. Publication is complete only after the GitHub Actions deployment succeeds.
 
-RSS: `/feed.xml` · Sitemap: `/sitemap.xml`
+RSS: `/fieldnotes/feed.xml` (legacy `/feed.xml` also supported) · Sitemap: `/sitemap.xml`
