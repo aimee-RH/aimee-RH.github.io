@@ -38,7 +38,7 @@ def load_articles(path=ROOT / 'content/articles.json'):
     return sorted(items, key=lambda a: a['issue'], reverse=True)
 
 def route(lang, article=None):
-    return '/fieldnotes' + ('/en' if lang == 'en' else '') + (f'/read/{article}/' if article else '/')
+    return '/fieldnotes' + ('/cn' if lang == 'zh' else '') + (f'/read/{article}/' if article else '/')
 
 def label(lang, zh, en):
     return zh if lang == 'zh' else en
@@ -71,7 +71,7 @@ def shell(lang, cfg, body, title, description, actual, alternate, is_article=Fal
 </head><body data-lang="{lang}">
 <a class="skip-link" href="#main">{label(lang,'跳到正文','Skip to content')}</a>
 <header class="site-header"><a class="site-name" href="{route(lang)}">AI Fieldnotes</a>
-<nav aria-label="{label(lang,'站点导航','Site')}"><a href="{route(lang)}">{label(lang,'笔记','Notes')}</a><a href="{about_url(lang)}">{label(lang,'关于','About')}</a><a href="/">{label(lang,'个人网站','Portfolio')}</a><a href="/fieldnotes/feed.xml">RSS</a><a href="{alternate}" lang="{other if other == 'en' else 'zh-CN'}">{label(lang,'EN','中文')}</a></nav></header>
+<nav aria-label="{label(lang,'站点导航','Site')}"><a href="{route(lang)}">{label(lang,'笔记','Notes')}</a><a href="{about_url(lang)}">{label(lang,'关于','About')}</a><a href="/">{label(lang,'个人网站','Portfolio')}</a><a href="/fieldnotes/feed.xml">RSS</a><a href="{alternate}" lang="{other if other == 'en' else 'zh-CN'}">{label(lang,'EN','中文 (CN)')}</a></nav></header>
 <main id="main">{body}</main>
 <footer class="site-footer">© {date.today().year} Aimee Gao · {label(lang,'摘要由 AI 辅助整理，原文归原作者所有','AI-assisted summaries; original work belongs to its authors')} · <a href="https://github.com/{cfg['repository']}">{label(lang,'源码','Source')}</a></footer>
 </body></html>'''
@@ -252,18 +252,22 @@ def build():
     paths = ['/']
     for lang in ('zh', 'en'):
         legacy = 'en/' if lang == 'en' else ''
-        base = 'fieldnotes/' + legacy
-        if legacy:
-            write_page(legacy + 'index.html', redirect_page('/' + base))
-        for section in ('about/', 'editor/'):
-            write_page(legacy + section + 'index.html', redirect_page('/' + base + section))
+        base = route(lang).lstrip('/')
+        # Preserve the previous English namespace as well as the original root-level routes.
+        aliases = [legacy] + (['fieldnotes/en/'] if lang == 'en' else [])
+        for alias in aliases:
+            if alias:
+                write_page(alias + 'index.html', redirect_page('/' + base))
+            for section in ('about/', 'editor/'):
+                write_page(alias + section + 'index.html', redirect_page('/' + base + section))
         write_page(base + 'index.html', home_page(lang, articles, cfg)); paths.append('/' + base)
         write_page(base + 'about/index.html', about_page(lang, articles, cfg)); paths.append('/' + base + 'about/')
         write_page(base + 'editor/index.html', editor_page(lang, cfg))
         for a in articles:
             dest = base + 'read/' + a['id'] + '/index.html'
             write_page(dest, article_page(lang, a, articles, cfg)); paths.append('/' + base + 'read/' + a['id'] + '/')
-            write_page(legacy + 'read/' + a['id'] + '/index.html', redirect_page(route(lang, a['id'])))
+            for alias in aliases:
+                write_page(alias + 'read/' + a['id'] + '/index.html', redirect_page(route(lang, a['id'])))
     write_page('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found</title><body><h1>This page hasn’t been written yet.</h1><a href="/">Portfolio</a> · <a href="/fieldnotes/">AI Fieldnotes</a></body></html>')
     write_page('.nojekyll', '')
     write_page('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {cfg["url"]}/sitemap.xml\n')
