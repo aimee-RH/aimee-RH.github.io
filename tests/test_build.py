@@ -53,14 +53,32 @@ class PublicationTests(unittest.TestCase):
                 self.assertNotIn('api_key', text.lower())
 
     def test_feed_and_sitemap_are_valid_xml(self):
-        for file in ('feed.xml', 'sitemap.xml'):
+        for file in ('feed.xml', 'fieldnotes/feed.xml', 'sitemap.xml'):
             ET.parse(ROOT / '_site' / file)
+
+    def test_portfolio_and_legacy_routes(self):
+        out = ROOT / '_site'
+        self.assertIn('Curious about', (out / 'index.html').read_text())
+        self.assertIn('/fieldnotes/', (out / 'index.html').read_text())
+        self.assertIn('AI Fieldnotes', (out / 'fieldnotes/index.html').read_text())
+        self.assertIn('AI Fieldnotes', (out / 'fieldnotes/en/index.html').read_text())
+        self.assertIn('location.replace("/fieldnotes/en/"', (out / 'en/index.html').read_text())
+        self.assertIn('location.search + location.hash', (out / 'editor/index.html').read_text())
+        self.assertIn('location.replace("/"', (out / 'portfolio/index.html').read_text())
+        for article in build.load_articles():
+            for lang, legacy in [('zh', ''), ('en', 'en/')]:
+                page = out / legacy / 'read' / article['id'] / 'index.html'
+                self.assertIn(build.route(lang, article['id']), page.read_text())
+        self.assertEqual((out / 'feed.xml').read_bytes(), (out / 'fieldnotes/feed.xml').read_bytes())
+        sitemap = (out / 'sitemap.xml').read_text()
+        self.assertIn('https://aimee-rh.github.io/fieldnotes/', sitemap)
+        self.assertNotIn('https://aimee-rh.github.io/portfolio/', sitemap)
 
     def test_user_text_is_escaped(self):
         self.assertEqual(build.esc('<script>'), '&lt;script&gt;')
 
     def test_editor_is_isolated_and_article_links_select_the_note(self):
-        for lang, prefix in [('zh', ''), ('en', '/en')]:
+        for lang, prefix in [('zh', '/fieldnotes'), ('en', '/fieldnotes/en')]:
             editor = (ROOT / '_site' / (prefix.lstrip('/') + '/' if prefix else '') / 'editor/index.html').read_text()
             self.assertIn('Content-Security-Policy', editor)
             self.assertIn('noindex,nofollow', editor)
@@ -71,7 +89,7 @@ class PublicationTests(unittest.TestCase):
             for article in build.load_articles():
                 page = (ROOT / '_site' / build.route(lang, article['id']).lstrip('/') / 'index.html').read_text()
                 self.assertIn(f'{prefix}/editor/?article={article["id"]}', page)
-        index = json.loads((ROOT / '_site/editor/articles.json').read_text())
+        index = json.loads((ROOT / '_site/fieldnotes/editor/articles.json').read_text())
         self.assertEqual({a['id'] for a in index}, {a['id'] for a in build.load_articles()})
 
 if __name__ == '__main__': unittest.main()
