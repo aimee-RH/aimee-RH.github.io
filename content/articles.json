@@ -1,5 +1,113 @@
 [
   {
+    "id": "vernier-leaderboard-resolution",
+    "issue": "2026-11-30",
+    "published": "2026-11-23",
+    "source": "Arya Sikder · Sriram Pillutla",
+    "topic": "Evaluation",
+    "minutes": 7,
+    "original": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+    "url": "https://arxiv.org/html/2611.31619v1",
+    "title": {
+      "zh": "排行榜排出了先后，证据能分出差别吗？",
+      "en": "Can a leaderboard resolve the differences it ranks?"
+    },
+    "intro": {
+      "zh": "Vernier 用数据来源分组估计可检测差异，检查预测榜单的名次是否超出证据精度。",
+      "en": "Vernier estimates detectable differences and tests whether forecasting ranks exceed the evidence's resolution."
+    },
+    "body": {
+      "zh": [
+        "同一数据集的多个预测配置通常相关，不能当成独立证据。作者按来源分组估计不确定性，并回放榜单历史，检查无关新参赛者是否让旧模型顺序翻转。GIFT-Eval 前十的九对相邻模型，经多重比较校正后均未分出显著差异。",
+        "在四个榜单的历史中，依赖参赛池的排名规则让 43 对未重新运行的前十模型交换顺序。另一个受控实验发现，缩短输入历史使四个开放模型中的三个误差上升，说明模型收到多少上下文也必须记录。"
+      ],
+      "en": [
+        "Configurations from one dataset are correlated evidence. Vernier groups scores by source to estimate uncertainty and replays leaderboard histories. On GIFT-Eval, no neighboring top-ten pair separates after multiple-comparison correction.",
+        "Pool-dependent rules reverse 43 unchanged top-ten pairs across four boards' histories. Separately, shortening input history worsens three of four open forecasters, showing why evaluation settings must accompany scores."
+      ]
+    },
+    "limits": {
+      "zh": "这是对所选榜单快照及数据抽样不确定性的分析，不等于模型能力相同或所有榜单无效。结论依赖来源分组与检验假设；固定测试集上的均分仍是确定值。",
+      "en": "Findings concern selected snapshots and dataset-sampling uncertainty, not proof of model equivalence or universal leaderboard failure. Source grouping and test assumptions matter; fixed-set means remain exact."
+    },
+    "path": {
+      "zh": "Figure 1 → §3 三个问题 → §4 Table 1 → §5 输入历史实验",
+      "en": "Figure 1 → §3 three questions → §4 Table 1 → §5 history experiment"
+    }
+  },
+  {
+    "id": "stable-gdn2",
+    "issue": "2026-11-30",
+    "published": "2026-11-25",
+    "source": "MemTensor · USTC · HKUST 等",
+    "topic": "Architecture",
+    "minutes": 7,
+    "original": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+    "url": "https://arxiv.org/html/2611.34051v2",
+    "title": {
+      "zh": "不再写入新信息，模型的记忆为什么还会膨胀？",
+      "en": "Why can recurrent memory grow after writing stops?"
+    },
+    "intro": {
+      "zh": "Stable GDN-2 从擦除操作的几何结构入手，控制线性注意力中的循环状态放大。",
+      "en": "Stable GDN-2 stabilizes linear attention by changing the geometry of recurrent memory erasure."
+    },
+    "body": {
+      "zh": [
+        "线性注意力把历史压入固定大小的状态。作者发现 GDN-2 擦除时读取与修改的方向不一致，连续操作可能放大状态，甚至停止新写入后仍增长；正常的损失曲线也可能掩盖内部异常。",
+        "修复方案使用对称擦除，并用遗忘强度约束额外写入，保留分块并行训练。在约 1.6B 参数、64K 上下文预训练实验中，纯循环模型的 128K RULER 均分从 4.82 升至 11.62。"
+      ],
+      "en": [
+        "Linear attention compresses history into a fixed-size state. GDN-2 can read and modify along different erasure directions, allowing successive transitions to amplify memory even without new writes; finite losses may hide extreme internal states.",
+        "Stable GDN-2 uses symmetric erasure and decay-regulated residual writing while retaining chunkwise training. In approximately 1.6B-parameter experiments trained at 64K context, recurrent-model 128K RULER rises from 4.82 to 11.62."
+      ]
+    },
+    "limits": {
+      "zh": "主要性能对照使用一组初始化与数据顺序种子，不能直接外推到更大规模。混合架构的 128K 检索并非最优，稳定性改善也不等于无限上下文可靠。",
+      "en": "Main performance comparisons use one initialization/data-order seed pair and do not establish large-scale generalization. Hybrid 128K retrieval is not best; stability does not imply reliable unlimited context."
+    },
+    "path": {
+      "zh": "Figure 2 状态诊断 → §4.1 更新机制 → §5 Table 3 与结果讨论",
+      "en": "Figure 2 diagnostics → §4.1 update design → §5 Table 3 and discussion"
+    }
+  },
+  {
+    "id": "scientific-agent-trust",
+    "issue": "2026-11-30",
+    "published": "2026-11-25",
+    "source": "Ai2 · Kyle Wiggers",
+    "topic": "Safety",
+    "minutes": 5,
+    "original": "Where scientists draw the line on AI agents",
+    "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+    "title": {
+      "zh": "研究结果正确，就足以信任科学 AI 吗？",
+      "en": "Is a correct result enough to trust scientific AI?"
+    },
+    "intro": {
+      "zh": "Ai2 访谈 17 位科学家，讨论可验证性、隐私、客观性、责任与透明度。",
+      "en": "Ai2 interviews 17 scientists about validation, privacy, objectivity, accountability and transparency."
+    },
+    "body": {
+      "zh": [
+        "访谈把可信研究拆成五个维度。科学家不仅关心结论对不对，也关心系统是否遗漏反对证据、遵循方法、访问未授权文件，以及谁能复核并为结果负责。",
+        "作者据此提出让科学家参与定义评估：文献综述检查矛盾证据，代码任务检查访问边界，数据处理记录方法。受访者对创意、写作和技能学习的自动化持不同态度，领域规范和使用情境影响可接受边界。"
+      ],
+      "en": [
+        "Interviewees distinguish a correct conclusion from a trustworthy research process: omitted contradictory evidence, methodological fidelity, data access and responsibility all matter.",
+        "The authors propose scientist-designed evaluations of evidence coverage, file-access boundaries and analysis methods. Participants disagree about automating ideation, writing and skill development, highlighting discipline- and context-specific boundaries."
+      ]
+    },
+    "limits": {
+      "zh": "这是 17 位美国科学家的探索性访谈，不是代表性民调或对具体 Agent 的实验评测。参与式评估仍是待开发的建议，尚未验证其效果。",
+      "en": "This exploratory study of 17 US-based scientists is neither representative polling nor an empirical agent evaluation. Participatory benchmarks remain proposals to develop and validate."
+    },
+    "path": {
+      "zh": "Helping researchers check the work → Keep scientific judgment in the loop → 最后两段研究边界",
+      "en": "Helping researchers check the work → Keep scientific judgment in the loop → final study limitations"
+    }
+  },
+  {
     "id": "kvae3-latent-alignment",
     "issue": "2026-11-29",
     "published": "2026-11-27",
