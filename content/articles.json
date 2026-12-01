@@ -1,5 +1,113 @@
 [
   {
+    "id": "autofa-failure-analysis",
+    "issue": "2026-12-01",
+    "published": "2026-11-30",
+    "source": "NVIDIA",
+    "topic": "Evaluation",
+    "minutes": 7,
+    "original": "AutoFA: Towards Targeted AI Improvement",
+    "url": "https://huggingface.co/blog/nvidia/autofa",
+    "title": {
+      "zh": "模型为什么错：把失败解释变成可复查的检测器",
+      "en": "Turning failure explanations into reusable detectors"
+    },
+    "intro": {
+      "zh": "AutoFA 结合既有错误分类与轨迹中的新模式发现，把总分拆成可检查的改进线索。",
+      "en": "AutoFA combines known taxonomies with trace-based discovery to turn aggregate failures into inspectable improvement hypotheses."
+    },
+    "body": {
+      "zh": [
+        "自上而下的分析让评审模型按既有分类归因，引用轨迹与判分证据，再由第二轮复核。自下而上的分析则提出反复出现的失败模式，编写 Python 检测器，迭代验证覆盖率、精度及解释是否符合轨迹。",
+        "一个案例中，模型已经看出图表没有唯一答案，却因假定测试总有标准选项而强行作答。作者在 4,110 次失败上报告，分榜分析比一次性生成检测器发现更多合格模式；复用检测器可以追踪后续模型是否仍犯同类错误。"
+      ],
+      "en": [
+        "Top-down review assigns evidence-backed taxonomy labels, followed by a second review. Bottom-up discovery proposes recurring mechanisms and implements Python detectors, checking coverage, precision and whether the claimed behavior actually appears in traces.",
+        "One example correctly reads an ambiguous chart but forces an answer based on assumed benchmark conventions. On 4,110 failures, per-benchmark analysis finds more qualified modes than a one-pass detector baseline; reusable detectors can track later checkpoints."
+      ]
+    },
+    "limits": {
+      "zh": "解释符合度由 LLM 抽样评审，研究只覆盖少量模型和基准；合并四榜分析时两法综合指标持平。失败解释不是已证实的训练因果，建议的数据或奖励修复仍需干预实验验证。",
+      "en": "Adherence uses sampled LLM judgments on limited models and benchmarks; pooled analysis ties the baseline on the composite metric. Explanations do not establish training causality, and proposed data/reward fixes still require intervention studies."
+    },
+    "path": {
+      "zh": "两个失败案例 → How AutoFA works → How we evaluate AutoFA",
+      "en": "Two failure examples → How AutoFA works → How we evaluate AutoFA"
+    }
+  },
+  {
+    "id": "granite-visual-retrieval-r2",
+    "issue": "2026-12-01",
+    "published": "2026-11-30",
+    "source": "IBM Granite",
+    "topic": "Retrieval",
+    "minutes": 6,
+    "original": "Granite Embedding Vision R2: Fast, Flexible Visual Document Search",
+    "url": "https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2",
+    "title": {
+      "zh": "搜索 PDF，不必先把图表拆成文字",
+      "en": "Searching PDF page images without an OCR pipeline"
+    },
+    "intro": {
+      "zh": "一个视觉编码器同时输出单向量与多向量，兼顾快速召回和页面区域的细粒度匹配。",
+      "en": "One encoder produces single- and multi-vector representations for fast retrieval and fine-grained page matching."
+    },
+    "body": {
+      "zh": [
+        "Granite 直接编码页面图像，一次前向同时生成一个全页向量和约 600 个区域词元向量。先用单向量筛候选，再用多向量 MaxSim 重排，可以保留版式和图表信息。",
+        "模型通过视觉词元压缩和紧凑的双向文本编码器控制成本。IBM 在单 H200、bf16、批量 32 的配置下报告 35.3 页/秒和八项基准平均 nDCG 0.721；多向量存储约 147 KiB/页。"
+      ],
+      "en": [
+        "Granite encodes page images into one page vector and roughly 600 token vectors in a single pass. Single-vector shortlisting followed by multi-vector MaxSim reranking preserves layout and chart evidence.",
+        "Visual-token compression and a compact bidirectional encoder reduce cost. IBM reports 35.3 pages/second on one H200 at bf16 and batch 32, mean nDCG 0.721 across eight benchmarks, and about 147 KiB of multi-vectors per page."
+      ]
+    },
+    "limits": {
+      "zh": "吞吐是特定配置的页面编码速度，不含 PDF 渲染与数据库索引建设；存储数字只算向量。它不是准确率最高的检索器，区域热图也不能当成精确答案定位。",
+      "en": "Throughput measures page encoding under a specific setup, excluding PDF rendering and database indexing; storage counts vectors only. Retrieval quality is not universally best, and heatmaps are not exact answer locations."
+    },
+    "path": {
+      "zh": "One vector, many vectors, or both → Speed against quality → Training → Page retrieval",
+      "en": "One vector, many vectors, or both → Speed against quality → Training → Page retrieval"
+    }
+  },
+  {
+    "id": "dmtp-first-token",
+    "issue": "2026-12-01",
+    "published": "2026-11-27",
+    "source": "Alibaba Token Hub · ZJU · HUST · USTC",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "DMTP: A Better First Token for Block Drafting via MTP",
+    "url": "https://arxiv.org/html/2611.37561v2",
+    "title": {
+      "zh": "推测解码加速，先让草稿的第一个词元过关",
+      "en": "A stronger first token for speculative decoding"
+    },
+    "intro": {
+      "zh": "DMTP 用原生多词元预测模块开头，再让并行草稿模型续写，减少整段草稿被拒的浪费。",
+      "en": "DMTP initiates each draft block with native multi-token prediction, then generates the continuation in parallel."
+    },
+    "body": {
+      "zh": [
+        "推测解码先生成便宜的草稿，再让目标模型验证；验证从左到右，前面被拒会让后面的候选全部作废。DMTP 让原生 MTP 提出首词元，再将该词元及其隐藏信息交给 DFlash 并行续写。",
+        "论文 11 月 30 日修订版报告，在四 GPU、批量上限 32 的 SGLang 服务实验中，相对 DFlash 的端到端吞吐提升 17.10%–23.75%。收益来自更长的接受前缀，也依赖低开销的模块交接。"
+      ],
+      "en": [
+        "Speculative decoding drafts cheaply and verifies left to right, discarding later candidates at the first rejection. DMTP uses native MTP for the first token and conditions DFlash's parallel continuation on that token and hidden-state information.",
+        "The November 30 revision reports 17.10%–23.75% higher end-to-end SGLang throughput than DFlash on four GPUs at batch limit 32. Longer accepted prefixes help only when module handoff remains inexpensive."
+      ]
+    },
+    "limits": {
+      "zh": "依赖合适的原生 MTP，收益随模型、负载和批量变化。吞吐实验采用 target-only sampling；其他实验才使用精确拒绝采样，不能把两种验证协议混为一谈。",
+      "en": "Benefits depend on native MTP quality, target model, workload and batching. Serving uses target-only sampling, while other experiments use exact rejection sampling; their guarantees and numbers must not be conflated."
+    },
+    "path": {
+      "zh": "§2.1 推测解码 → §4 架构与运行时 → §6.4 吞吐 → §8 局限",
+      "en": "§2.1 speculative decoding → §4 architecture/runtime → §6.4 throughput → §8 limitations"
+    }
+  },
+  {
     "id": "vernier-leaderboard-resolution",
     "issue": "2026-11-30",
     "published": "2026-11-23",
