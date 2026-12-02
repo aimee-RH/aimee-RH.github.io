@@ -1,5 +1,113 @@
 [
   {
+    "id": "antigravity-literature-provenance",
+    "issue": "2026-12-02",
+    "published": "2026-12-01",
+    "source": "Google DeepMind",
+    "topic": "Science",
+    "minutes": 7,
+    "original": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "title": {
+      "zh": "抽取论文数据与检查引用，怎样保留可复核的证据？",
+      "en": "Keeping scientific extraction and citation checks inspectable"
+    },
+    "intro": {
+      "zh": "Google 将数据整理、引用存在检查和论断支持检查拆开，并保留逐项来源定位。",
+      "en": "Google separates data curation, reference existence and claim support, retaining item-level provenance."
+    },
+    "body": {
+      "zh": [
+        "Dataset Curator 先与研究者约定字段、单位和条件，再从正文、图表及补充表格抽取数据，同时保存原始文字、标准化数值和页码或单元格位置。Citation Checker 分别核验参考文献是否存在，以及全文是否支持所引用的论断。",
+        "作者在 12 个专家整理的基准、1,036 篇论文上报告 Gemini 4 Carbon 的数据抽取平均 F1 为 0.65。引用存在检查另用 17 篇论文、969 条参考文献评测，精度为 90.2%，召回率为 70.1%。"
+      ],
+      "en": [
+        "Dataset Curator agrees on fields, units and conditions before extracting from text, figures and supplements, retaining verbatim evidence and page/cell coordinates. Citation Checker separately tests reference existence and whether source text supports attributed claims.",
+        "Across 12 expert-curated benchmarks covering 1,036 papers, Google reports mean extraction F1 of 0.65 for Gemini 4 Carbon. A separate existence-check evaluation on 969 references from 17 papers reports 90.2% precision and 70.1% recall."
+      ]
+    },
+    "limits": {
+      "zh": "这些是不同任务的指标，不能合成一个整体准确率。定位到原文并不证明标准化或语义判断正确；引用核验仍会漏检，细致的论断支持关系需要领域人员复核。",
+      "en": "These task-specific metrics do not form one overall accuracy. Provenance alone does not validate normalization or entailment; checks can miss errors and nuanced claims require expert review."
+    },
+    "path": {
+      "zh": "Parallel extraction with provenance verification → Dataset Curator 指标 → Citation Checker 两层审计与指标",
+      "en": "Parallel extraction with provenance verification → curation metrics → Citation Checker workflow and metrics"
+    }
+  },
+  {
+    "id": "semantic-forcing",
+    "issue": "2026-12-02",
+    "published": "2026-11-30",
+    "source": "KlingAI Research · Tsinghua University 等",
+    "topic": "Generation",
+    "minutes": 6,
+    "original": "Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation",
+    "url": "https://arxiv.org/html/2611.41909v2",
+    "title": {
+      "zh": "让交互视频推进事件，而不是反复播放同一个动作",
+      "en": "Planning event progression in interactive video"
+    },
+    "intro": {
+      "zh": "语言模型规划视觉语义，扩散模型分块渲染，历史画面按当前语义检索。",
+      "en": "A language model plans visual semantics while a streaming diffusion renderer retrieves relevant visual history."
+    },
+    "body": {
+      "zh": [
+        "用户中途改变指令时，视频不仅要平滑，还要让事件合理接续。Semantic Forcing 用语言模型预测后续片段的视觉语义词元，再让因果扩散模型并行渲染；语义检索帮助角色重新出现时保持外观。",
+        "作者在 30 位参与者、20 组多事件指令的人评中报告更好的连贯性。消融显示，移除规划器主要损害指令执行与事件推进，移除历史视觉记忆主要损害画质与时间一致性。"
+      ],
+      "en": [
+        "Interactive video needs coherent event transitions, not just smooth frames. Semantic Forcing predicts future visual-semantic tokens with a language-model planner and renders chunks with causal diffusion; semantic retrieval helps preserve returning subjects.",
+        "The authors report stronger coherence in a study with 30 participants and 20 multi-event prompt sequences. Ablations associate planning with instruction/event progression and retrieved visual memory with appearance and temporal consistency."
+      ]
+    },
+    "limits": {
+      "zh": "规划器上下文仍有限，不能无限生成。主表吞吐包含理想化流水重叠；另测的双 H800 端到端结果中，1.3B 渲染器加 7B 规划器约 16.58 FPS，不能当成普通设备速度。",
+      "en": "Planner context is finite. Main-table rates assume ideal pipeline overlap; a separate two-H800 deployment reaches about 16.58 end-to-end FPS with a 1.3B renderer plus 7B planner, not a consumer-device result."
+    },
+    "path": {
+      "zh": "Figure 2 → §3 规划与渲染 → §5.3 消融 → Appendix K/M 部署与长程限制",
+      "en": "Figure 2 → §3 planning/rendering → §5.3 ablations → Appendices K/M deployment and horizon limits"
+    }
+  },
+  {
+    "id": "met-native-visual-memory",
+    "issue": "2026-12-02",
+    "published": "2026-11-27",
+    "source": "Huazhong University of Science and Technology · University of Salerno",
+    "topic": "Memory",
+    "minutes": 6,
+    "original": "Native Scalable Memory Models with Transformers",
+    "url": "https://arxiv.org/html/2611.37432v1",
+    "title": {
+      "zh": "视觉模型能单独扩充记忆，而不加宽整个骨干吗？",
+      "en": "Scaling visual memory separately from the backbone"
+    },
+    "intro": {
+      "zh": "MeT 在视觉 Transformer 内加入分层循环状态，将记忆宽度作为独立架构变量。",
+      "en": "MeT adds hierarchical recurrent states to vision Transformers and varies memory width separately."
+    },
+    "body": {
+      "zh": [
+        "MeT 在多个视觉特征层之后更新循环记忆，再通过残差读出把历史信息送回当前帧。记忆隐藏宽度与骨干宽度分开控制，保留状态不随视频帧数增长。",
+        "作者考察三种模型尺寸、十五种容量配置；固定骨干时增大记忆宽度，在两个动作识别基准上持续带来收益。相对文中的 TRecViT-Large，MeT-Large 持久状态减少 92.7%，因果逐帧推理约快 3 倍。"
+      ],
+      "en": [
+        "MeT updates recurrent memory at multiple visual depths and returns historical context through residual readouts. Hidden-state width is controlled separately from backbone width, with bounded retained state as videos grow.",
+        "Across three sizes and fifteen capacity settings, wider memory improves both action-recognition benchmarks at fixed backbone size. Relative to the paper's TRecViT-Large comparator, MeT-Large uses 92.7% less persistent state and about 3× faster causal framewise inference."
+      ]
+    },
+    "limits": {
+      "zh": "证据来自 THUMOS14 与 SSv2 上的任务训练，不能外推到通用视频问答或长期个人记忆。92.7% 指持久状态而非总显存；延迟在特定 GPU 与逐帧协议下测量，各视频间会重置状态。",
+      "en": "Evidence is task-trained on THUMOS14/SSv2, not general video QA or long-term personal memory. The 92.7% reduction concerns persistent state, not total VRAM; timing uses one GPU/protocol and states reset between videos."
+    },
+    "path": {
+      "zh": "Figure 3 → §3.3 独立记忆容量 → §4.2 扩展规律 → §4.3 效率比较",
+      "en": "Figure 3 → §3.3 independent capacity → §4.2 scaling → §4.3 efficiency"
+    }
+  },
+  {
     "id": "autofa-failure-analysis",
     "issue": "2026-12-01",
     "published": "2026-11-30",
