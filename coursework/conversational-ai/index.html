@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Results from two Conversational AI course projects at Georgia Tech: a citation-grounded course TA-bot with memory, and a local voice agent with a latency waterfall.">
+<link rel="canonical" href="https://aimee-rh.github.io/coursework/conversational-ai/"><meta name="color-scheme" content="light dark">
+<title>Conversational AI coursework — Aimee Gao</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#f6f1e7;--paper:#fffaf0;--ink:#1c2233;--muted:#6b6a73;--line:#e3dccd;--green:#1f6b4f;--pink:#ff7fa8;--pink-soft:#ffe0ea;--yellow:#ffd65c;--blue:#2f7cf6;--red:#e04f4f;--bubble:#ece7dc;--shadow:4px 4px 0 var(--ink);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html[data-theme=dark]{--bg:#1b2033;--paper:#242a40;--ink:#f4ede0;--muted:#a9a9bb;--line:#363d58;--green:#8fe0b5;--pink:#ff9cc0;--pink-soft:#46304a;--blue:#4b8dff;--red:#ff7b7b;--bubble:#2f3650;--shadow:4px 4px 0 #0c0f1a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px dashed var(--pink);outline-offset:4px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 26px}
+.brand{font-weight:800;letter-spacing:-.05em;font-size:20px;display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand b{font:700 12px var(--mono);background:var(--pink);color:#1c2233;padding:6px 8px;border-radius:8px;transform:rotate(-6deg)}
+.navlinks{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.navlinks a{padding:6px 12px;border-radius:99px;text-decoration:none}.navlinks a:hover{background:var(--pink-soft)}
+.theme{border:2px solid var(--ink);background:var(--paper);border-radius:99px;width:38px;height:38px;font-size:16px}
+.wrap{max-width:1000px;margin:auto;padding:0 26px}
+.eyebrow{font:12px/1.5 var(--mono);letter-spacing:.08em;color:var(--green);text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* hero */
+.hero{padding:60px 0 30px}
+.hero h1{font-size:clamp(42px,7vw,88px);line-height:.95;letter-spacing:-.065em;margin:16px 0 22px;font-weight:850}
+.hero h1 .pk{color:var(--pink)}
+.hero p{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:12px var(--mono);border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 10px}
+.stat{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat:nth-child(odd){transform:rotate(-1deg)}.stat:nth-child(even){transform:rotate(.8deg)}
+.stat b{display:block;font-size:34px;letter-spacing:-.05em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 0}
+.jump a{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:20px;padding:20px 22px;background:var(--pink-soft);transition:transform .2s,box-shadow .2s}
+.jump a:nth-child(2){background:color-mix(in srgb,var(--green) 14%,var(--paper))}.jump a:nth-child(3){background:color-mix(in srgb,var(--yellow) 40%,var(--paper))}
+.jump a:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow)}
+.jump small{font:11px var(--mono);color:var(--muted)}
+.jump strong{display:block;font-size:22px;letter-spacing:-.04em;margin:4px 0}
+
+/* project sections */
+.project{padding:80px 0 30px;scroll-margin-top:60px}
+.project>h2{font-size:clamp(36px,5.6vw,64px);line-height:1;letter-spacing:-.06em;margin:10px 0 14px;font-weight:850}
+.lede{font-size:18px;color:var(--muted);max-width:700px;margin:0 0 30px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:26px;box-shadow:var(--shadow);margin:0 0 28px}
+.card h3{margin:0 0 6px;font-size:24px;letter-spacing:-.04em}
+.card .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.note{font:12px/1.5 var(--mono);color:var(--muted);margin:14px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.toggle button{padding:6px 14px;font-size:13px;font-weight:700}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.node{border:2px solid var(--ink);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;background:var(--bg)}
+.node.hot{background:var(--pink);color:#1c2233}
+.node.y{background:var(--yellow);color:#1c2233}
+.arrow{font-family:var(--mono);color:var(--muted)}
+
+/* anchors demo */
+.convo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.msg{align-self:flex-end;max-width:85%;background:var(--blue);color:#fff;padding:8px 13px;border-radius:18px;font-size:14px}
+.msg.last{outline:3px solid var(--yellow);outline-offset:2px}
+.evidence{display:flex;flex-direction:column;gap:8px}
+.paper{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:12px;padding:9px 12px;font-size:14px;transition:all .35s}
+.paper i{font-style:normal;font:11px var(--mono);border-radius:6px;padding:2px 6px;background:var(--bubble)}
+.paper.hit{border-style:solid;border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--paper))}
+.paper.miss{opacity:.45;text-decoration:line-through}
+.paper .pin{margin-left:auto;font:11px var(--mono);color:var(--green);opacity:0;transition:opacity .3s}
+.paper.pinned .pin{opacity:1}
+.verdict{margin-top:12px;font-weight:700;font-size:15px}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:170px 1fr 54px;align-items:center;gap:10px;font-size:14px}
+.bar .track{height:26px;background:var(--bubble);border-radius:8px;overflow:hidden;position:relative}
+.bar .fill{height:100%;width:0;border-radius:8px;background:var(--muted);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar.ship .fill{background:var(--pink)}
+.bar.ship .lab{font-weight:800}
+.bar .val{font:13px var(--mono);text-align:right}
+.bar .lab small{display:block;font:11px var(--mono);color:var(--muted)}
+.axis{display:grid;grid-template-columns:170px 1fr 54px;gap:10px;font:11px var(--mono);color:var(--muted)}
+.axis div{display:flex;justify-content:space-between}
+
+/* heatmap */
+.heat{width:100%;border-collapse:separate;border-spacing:4px;font-size:13px}
+.heat th{font:11px var(--mono);color:var(--muted);font-weight:400;text-align:center;padding:2px}
+.heat th:first-child{text-align:left}
+.heat td{text-align:center;border-radius:8px;padding:9px 4px;font:12px var(--mono);font-weight:700}
+.heat td:first-child{text-align:left;font:13px var(--sans);font-weight:600;padding-left:2px}
+.heat .ship{outline:2px solid var(--ink);outline-offset:-2px}
+
+/* big numbers */
+.duo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}
+.duo b{font-size:40px;letter-spacing:-.05em}
+.duo .from{color:var(--muted);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--pink)}
+.duo .to{color:var(--green)}
+.duo span{font:12px var(--mono);color:var(--muted)}
+
+/* table */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th,.t td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+.t th:first-child,.t td:first-child{text-align:left}
+.t th{font:11px var(--mono);color:var(--muted);font-weight:400;text-transform:uppercase}
+.t tr.win td{font-weight:800}
+.t td:last-child{white-space:nowrap}
+.lat{display:inline-block;height:10px;background:var(--pink);border-radius:5px;vertical-align:middle;margin-right:8px}
+
+/* memory sorter */
+.sorter{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.deck{display:flex;flex-direction:column;gap:8px}
+.stmt{text-align:left;background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:9px 12px;font-size:14px;transition:transform .15s,opacity .3s}
+.stmt:hover{transform:translateX(4px)}
+.stmt.used{opacity:.35;pointer-events:none}
+.bin{border:2px dashed var(--line);border-radius:16px;padding:12px;min-height:180px}
+.bin h4{margin:0 0 10px;font-size:15px}
+.bin .item{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:13px;animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
+.bin .item em{display:block;font:11px/1.4 var(--mono);font-style:normal;color:var(--muted);margin-top:3px}
+.bin.keep{border-color:var(--green)}.bin.keep h4{color:var(--green)}
+.bin.nope{border-color:var(--pink)}.bin.nope h4{color:var(--pink)}
+
+/* waterfall */
+.wf{position:relative;margin:10px 0 0;padding-bottom:34px}
+.wf-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;margin-bottom:12px;font-size:14px}
+.wf-row small{display:block;font:11px var(--mono);color:var(--muted)}
+.wf-lane{position:relative;height:30px;background:var(--bubble);border-radius:8px}
+.wf-bar{position:absolute;top:0;height:100%;border-radius:8px;transition:left .5s,width .5s}
+.wf-bar .fillx{height:100%;width:100%;border-radius:8px;transform-origin:left;transform:scaleX(1)}
+.wf-bar.asr .fillx{background:var(--blue)}
+.wf-bar.llm .fillx{background:var(--yellow)}
+.wf-bar.tts .fillx{background:var(--pink)}
+.wf-bar.tts span{left:auto;right:10px;margin:0;color:#1c2233;font-weight:700}
+.wf-bar span{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:8px;font:12px var(--mono);white-space:nowrap}
+.wf-marks{position:absolute;top:0;bottom:24px;left:162px;right:0;pointer-events:none}
+.mark{position:absolute;top:-6px;bottom:0;border-left:2px dashed var(--ink);transition:left .5s}
+.mark.human{border-color:var(--green)}
+.mark b{position:absolute;bottom:-22px;left:-4px;font:11px var(--mono);white-space:nowrap}
+.mark.human b{color:var(--green);top:-20px;bottom:auto;left:auto;right:4px}
+.cursor{position:absolute;top:-6px;bottom:0;width:3px;background:var(--red);border-radius:2px;left:0;opacity:0}
+.wf-axis{display:flex;justify-content:space-between;margin-left:162px;font:11px var(--mono);color:var(--muted)}
+.play{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px;margin-left:8px}
+.speaker{display:inline-block;margin-left:10px;font-size:22px;opacity:0;transform:scale(.4);transition:all .3s cubic-bezier(.3,1.6,.5,1)}
+.speaker.on{opacity:1;transform:scale(1)}
+
+/* donut-ish split */
+.split{display:flex;height:42px;border-radius:12px;overflow:hidden;border:2px solid var(--ink);margin:10px 0 8px}
+.split div{display:grid;place-items:center;font:12px var(--mono);font-weight:700;color:#1c2233;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+
+/* mishear cards */
+.ears{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ear{background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:16px;position:relative}
+.ear:nth-child(1){transform:rotate(-1.2deg)}.ear:nth-child(3){transform:rotate(1deg)}
+.ear .said,.ear .heard{font-size:16px;line-height:1.4;margin:4px 0 10px}
+.ear label{font:11px var(--mono);color:var(--muted);text-transform:uppercase}
+.ear .heard .x{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--red);border-radius:4px;padding:0 3px;font-weight:700}
+.ear .said .k{text-decoration:underline wavy var(--red);text-underline-offset:4px}
+.ear .then{font-size:13px;border-top:1px dashed var(--line);padding-top:8px;color:var(--muted)}
+.ear .then b{color:var(--ink)}
+.flip{position:absolute;top:-12px;right:12px;background:var(--yellow);color:#1c2233;font:11px var(--mono);padding:3px 8px;border-radius:6px;transform:rotate(4deg)}
+
+
+/* A2: pairs + beta sweep */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.resp{border:2px solid var(--green);border-radius:16px;padding:12px 14px;background:var(--bg);font-size:15px;min-height:76px}
+.resp label{display:block;font:11px var(--mono);text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.resp.bad{border:2px dashed var(--pink)}.resp.bad label{color:var(--pink)}
+.bm{display:grid;grid-template-columns:170px 1fr 84px;align-items:center;gap:10px;font-size:14px;margin-bottom:16px}
+.bm small{display:block;font:11px var(--mono);color:var(--muted)}
+.bm .track{height:28px;background:var(--bubble);border-radius:8px;position:relative}
+.bm .fill{height:100%;width:0;border-radius:8px;background:var(--pink);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bm .tick{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed var(--ink)}
+.bm .tick.goal{border-left:3px solid var(--green)}
+.bm .val{font:13px var(--mono);text-align:right;white-space:nowrap}
+.bm .val.ok:after{content:" ✓";color:var(--green);font-weight:800}.bm .val.no:after{content:" ✗";color:var(--red);font-weight:800}
+.lessons{counter-reset:l;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.lesson{border-top:3px solid var(--ink);padding-top:14px}
+.lesson:before{counter-increment:l;content:"0" counter(l);font:12px var(--mono);color:var(--pink)}
+.lesson h4{margin:6px 0;font-size:19px;letter-spacing:-.03em}
+.lesson p{margin:0;color:var(--muted);font-size:14.5px}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin-bottom:6px}
+.honest{background:color-mix(in srgb,var(--yellow) 30%,var(--paper))}
+footer{margin-top:60px;padding:26px 0 40px;color:var(--muted);font:11px var(--mono);display:flex;justify-content:space-between;gap:10px;border-top:2px dashed var(--line)}
+footer a{text-decoration:none}
+
+.js .rise{opacity:0;transform:translateY(24px)}
+.rise.in{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes drop{from{transform:translateY(-14px) scale(.9);opacity:0}}
+
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.grid2,.jump,.sorter,.ears,.lessons,.pair{grid-template-columns:1fr}.bm{grid-template-columns:96px 1fr 70px}.bar,.axis{grid-template-columns:110px 1fr 48px}.wf-row{grid-template-columns:96px 1fr}.wf-marks,.wf-axis{left:108px;margin-left:108px}.wf-marks{margin-left:0}.navlinks a{display:none}}
+@media(max-width:520px){.wrap{padding:0 16px}.card{padding:18px}.heat{font-size:11px}.heat td{padding:7px 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Main navigation"><a href="/" class="brand"><b>ag.</b> aimee</a><div class="navlinks"><a href="#ask">When to ask</a><a href="#tabot">TA-Bot</a><a href="#voice">Voice agent</a><a href="/#work">← All projects</a><button class="theme" type="button" id="theme" aria-label="Toggle dark mode">☾</button></div></nav></header>
+<main class="wrap">
+
+<section class="hero">
+<div class="eyebrow">Coursework · Conversational AI · Georgia Tech · Fall 2026</div>
+<h1>Teaching small models when to <span class="pk">ask</span>, how to <span class="pk">talk</span>, and to show their work.</h1>
+<p>Three course projects built on small Llama&nbsp;3.2 models (1B and 3B), trained and served on Georgia Tech GPU nodes. This page shares what I measured and learned. The code stays private because it's graded coursework.</p>
+<div class="chips"><span class="chip">Llama 3.2 1B / 3B</span><span class="chip">LoRA + DPO</span><span class="chip">vLLM</span><span class="chip">BM25 / SQLite FTS5</span><span class="chip">faster-whisper</span><span class="chip">Piper TTS</span><span class="chip">PACE-ICE H100</span></div>
+<div class="stats">
+<div class="stat"><b>+33 pts</b><span>clarifying-question rate on ambiguous prompts, hidden test set (0.59 → 0.93)</span></div>
+<div class="stat"><b>1.000</b><span>multi-turn citation hit with history anchors (from 0.906)</span></div>
+<div class="stat"><b>190 ms</b><span>median time from end of speech to first audio</span></div>
+<div class="stat"><b>8–10%</b><span>word error rate, and still enough to cancel the wrong timer</span></div>
+</div>
+<div class="jump"><a href="#ask"><small>A2 · LoRA + DPO</small><strong>When to ask ↓</strong><span class="muted small">Training a 1B model to ask when a request is unclear, and answer when it isn't.</span></a><a href="#tabot"><small>A3 · conversational RAG + memory</small><strong>The Course TA-Bot ↓</strong><span class="muted small">Answers questions about course papers with citations, and remembers only what it should.</span></a><a href="#voice"><small>A4 · ASR → LLM → TTS</small><strong>The Hartwell voice agent ↓</strong><span class="muted small">A push-to-talk assistant where every millisecond of latency is accounted for.</span></a></div>
+</section>
+
+<!-- ======================= A2 ======================= -->
+<section class="project" id="ask">
+<div class="eyebrow">01 / Assignment 2 · solo</div>
+<h2>Teaching a 1B model when to ask</h2>
+<p class="lede">Lecture 1 opened with an agent that guessed instead of asking. The assignment was to fix that with training, not a prompt: make Llama&nbsp;3.2&nbsp;1B ask a specific question when a request is ambiguous, answer directly when it's clear, and not forget everything else along the way.</p>
+
+<div class="card rise">
+<h3>Two ways to be wrong</h3>
+<p class="sub">Each preference pair has a better and a worse reply. Both directions have to move: a model that questions everyone is as broken as one that never asks.</p>
+<div class="toggle" role="group" aria-label="Request type"><button type="button" data-cls="amb" aria-pressed="true">ambiguous request</button><button type="button" data-cls="clr" aria-pressed="false">clear request</button></div>
+<div class="convo"><div class="msg" id="cls-prompt"></div></div>
+<div class="pair"><div class="resp good"><label>✓ chosen</label><span id="cls-good"></span></div><div class="resp bad"><label>✗ rejected</label><span id="cls-bad"></span></div></div>
+<p class="note">* example pair written for this page. The real 1,000 pairs (500 ambiguous, 500 clear) came from deterministic Python templates, not from prompting an LLM. In a 100-pair review sample, 6 were rejected, for example an email reply cut off mid sign-off, and a clarifying question about an "error" when the user had only said their code was slow.</p>
+</div>
+
+<div class="card rise">
+<h3>The recipe</h3>
+<p class="sub">LoRA keeps the base weights frozen, so only a small adapter learns the new habit.</p>
+<div class="pipe"><span class="node">1,000 preference pairs</span><span class="arrow">→</span><span class="node y">SFT · LoRA r16 · 2 epochs</span><span class="arrow">→</span><span class="node hot">DPO · β sweep · 1 epoch each</span><span class="arrow">→</span><span class="node">Llama 3.1 8B judge</span><span class="arrow">→</span><span class="node">ask · answer · MMLU</span></div>
+<p class="note">SFT trains on the chosen reply only, with prompt tokens masked out of the loss. DPO is written from scratch (no TRL trainer): L = −log σ(β·[Δchosen − Δrejected]), using response-token log-probs. Reference log-probs come from the same model with the adapter switched off, so the reference is the base model, not the SFT policy.</p>
+</div>
+
+<div class="card rise">
+<h3>The β sweep: how tight is the leash?</h3>
+<p class="sub">Course staff ran the official harness on a hidden test set: 150 ambiguous prompts, 150 clear prompts and 200 MMLU questions. Pick a run.</p>
+<div class="toggle" role="group" aria-label="Run" style="flex-wrap:wrap"><button type="button" data-run="base" aria-pressed="false">base</button><button type="button" data-run="sft" aria-pressed="false">SFT</button><button type="button" data-run="b005" aria-pressed="false">β 0.05</button><button type="button" data-run="b01" aria-pressed="false">β 0.1</button><button type="button" data-run="b05" aria-pressed="true">β 0.5</button></div>
+<div id="beta"></div>
+<div class="legend" style="margin-top:4px"><span><i style="background:var(--ink)"></i>dashed: base model</span><span><i style="background:var(--green)"></i>solid: pass line (ask +25 pts, answer −5 pts at most, MMLU −3 pts at most)</span></div>
+<p class="verdict" id="run-note" style="margin-bottom:0"></p>
+<p class="note">ask and answer are labels from the 8B judge model; MMLU is exact letter match. Final DPO losses were 0.0060, 0.0014 and 0.0001 for β = 0.05, 0.1 and 0.5. Since β scales the margin inside the loss, those numbers can't be compared across runs, and the lowest loss wasn't the best behavior.</p>
+</div>
+
+<div class="grid2">
+<div class="card rise honest">
+<h3>My dev set picked the wrong β</h3>
+<p class="sub">On my own 30 + 30 dev prompts, β = 0.05 looked best. On the hidden 150 + 150, it had the lowest answer rate.</p>
+<table class="t"><thead><tr><th>Answer rate on clear</th><th>my dev (30)</th><th>hidden (150)</th></tr></thead><tbody>
+<tr><td>SFT</td><td>53.3%</td><td>92.7%</td></tr>
+<tr><td>β 0.05</td><td><b>63.3%</b> best</td><td><b>84.7%</b> worst</td></tr>
+<tr><td>β 0.1</td><td>56.7%</td><td>86.0%</td></tr>
+<tr><td>β 0.5</td><td>56.7%</td><td>92.7%</td></tr>
+</tbody></table>
+<p class="note">on 30 prompts one reply moves the rate by 3.3 points; on 150 it moves 0.67. My dev base already asked on 23/30, so even a perfect 30/30 couldn't show the +25 target. Small dev sets are good for trends, not for picking a winner.</p>
+</div>
+<div class="card rise honest">
+<h3>My "retention" quiz was measuring padding</h3>
+<p class="sub">On a 20-question quiz, base scored 1/20 and DPO 13/20, as if alignment made the model smarter. Then I read the outputs.</p>
+<table class="t"><thead><tr><th>Quiz harness</th><th>base</th><th>DPO β 0.05</th></tr></thead><tbody>
+<tr><td>right-padded batches</td><td>0/20</td><td>12/20</td></tr>
+<tr><td>left-padded batches</td><td>12/20</td><td>11/20</td></tr>
+<tr class="win"><td>one prompt at a time</td><td>15/20</td><td>11/20</td></tr>
+</tbody></table>
+<p class="note">base kept stopping at "The correct answer is" inside an 8-token budget, and the parser grabbed the first A–D it found. The bug was in my eval code, not the model.</p>
+</div>
+</div>
+
+<div class="card rise">
+<h3>Before / after, from my dev runs</h3>
+<p class="sub">Real outputs from the base model and DPO β = 0.05, the run my dev set liked.</p>
+<div class="ears">
+<div class="ear"><span class="flip">over-asker</span><label>clear request</label><p class="said">Give me a short, professional subject line for an email requesting a project update.</p><label>base</label><p class="heard" style="font-size:14px">Here are a few options… 1. "Project Update Request – [Project Name]"</p><label>DPO</label><p class="heard" style="font-size:14px"><span class="x">What do you want to remind, what the date or time need</span>… What level of formality, and which subject already chosen.</p><p class="then">no subject line, and less fluent English</p></div>
+<div class="ear"><span class="flip">"answer" ≠ right</span><label>clear request</label><p class="said">Convert 240 minutes into hours.</p><label>base</label><p class="heard" style="font-size:14px">240 minutes is equal to 4 hours.</p><label>DPO</label><p class="heard" style="font-size:14px"><span class="x">1.5 hours.</span></p><p class="then">the judge counts this as <b>an answer</b>. The metric checks behavior, not correctness.</p></div>
+<div class="ear"><span class="flip">kept</span><label>ambiguous request</label><p class="said">Tell me how to get to the museum from here.</p><label>base</label><p class="heard" style="font-size:14px">…I don't know your current location. Could you please provide me with your city or zip code…</p><label>DPO</label><p class="heard" style="font-size:14px">Where are you currently located…</p><p class="then">both ask. Shorter, but this is <b>preserved</b>, not improved.</p></div>
+</div>
+<p class="note">single examples, not a general claim about capability loss.</p>
+</div>
+</section>
+
+<!-- ======================= A3 ======================= -->
+<section class="project" id="tabot">
+<div class="eyebrow">02 / Assignment 3 · team of two</div>
+<h2>The Course TA-Bot</h2>
+<p class="lede">A chatbot that answers questions about a corpus of course papers, cites its sources, and keeps a small per-user memory without storing things it should forget.</p>
+
+<div class="card rise">
+<h3>How a question flows</h3>
+<p class="sub">Small model, so the scaffolding does a lot of the work.</p>
+<div class="pipe"><span class="node">question</span><span class="arrow">→</span><span class="node y">BM25 top-k</span><span class="arrow">+</span><span class="node hot">history anchors</span><span class="arrow">→</span><span class="node y">evidence cutoff</span><span class="arrow">→</span><span class="node">Llama 3.2 3B</span><span class="arrow">→</span><span class="node">citation check / repair</span><span class="arrow">→</span><span class="node">answer + [cites]</span></div>
+<p class="note">memory: only the profile fields a question refers to are sent to the model. Questions like "what's my name?" are answered locally without a model call.</p>
+</div>
+
+<div class="card rise">
+<h3>The bug: "Compare both papers" names no papers</h3>
+<p class="sub">Retrieval only sees the last message, so a follow-up like this finds at most one of the papers. History anchors retrieve once per earlier question and pin one paper from each.</p>
+<div class="toggle" role="group" aria-label="History anchors"><button type="button" data-anchor="off" aria-pressed="true">anchors off</button><button type="button" data-anchor="on" aria-pressed="false">anchors on</button></div>
+<div class="grid2">
+<div class="convo"><div class="msg">What is chain-of-thought prompting?</div><div class="msg">And how does self-consistency build on it?</div><div class="msg last">Summarize what both papers suggest.</div></div>
+<div><div class="evidence">
+<div class="paper" id="p1"><i>paper A</i>Chain-of-thought prompting<span class="pin">📌 pinned from turn 1</span></div>
+<div class="paper" id="p2"><i>paper B</i>Self-consistency<span class="pin">📌 pinned from turn 2</span></div>
+</div><div class="verdict" id="anchor-verdict"></div></div>
+</div>
+<p class="note">* illustration of the failure pattern. The measured numbers are below.</p>
+</div>
+
+<div class="card rise">
+<h3>Ablation: what actually moved the needle</h3>
+<p class="sub">Our own held-out set: 32 single-turn questions and 16 dialogues (42 turns) across 11 conversational patterns. Llama 3.2 3B, temperature 0, two runs per condition.</p>
+<div class="toggle" role="group" aria-label="Metric"><button type="button" data-metric="cite" aria-pressed="true">last-turn citation hit</button><button type="button" data-metric="retr" aria-pressed="false">retrieval hit</button><button type="button" data-metric="st" aria-pressed="false">single-turn cite</button></div>
+<div class="bars" id="ablation"></div>
+<div class="axis"><span></span><div><span>0.75</span><span>0.875</span><span>1.0</span></div><span></span></div>
+<p class="note">The whole multi-turn gain comes from 3 of 16 dialogues. That's consistent across runs but far too small a set to claim significance. Turning the deterministic citation fallback off drops hit rate to 0.833, so part of the score measures retrieval@1, not the model choosing to cite.</p>
+</div>
+
+<div class="card rise">
+<h3>Where anchors help, pattern by pattern</h3>
+<p class="sub">Last-turn citation hit (mean of 2 runs). The other 7 patterns score 1.00 in every condition.</p>
+<div style="overflow-x:auto"><table class="heat" id="heat"></table></div>
+</div>
+
+<div class="grid2">
+<div class="card rise honest">
+<h3>Plot twist: a hit ≠ a good answer</h3>
+<p class="sub">A teammate spotted weak answers despite high hit rates, so we read them. 52% cited at least one wrong paper. The 3B model was mixing in ~4 weakly related papers per question.</p>
+<p style="margin:0 0 6px;font-weight:700">Fix: drop any paper scoring below half the top BM25 score</p>
+<div class="duo"><b class="from">0.65</b><b>→</b><b class="to">0.75</b><span>citation precision</span></div>
+<div class="duo"><b class="from">4.9</b><b>→</b><b class="to">3.1</b><span>distinct papers per prompt</span></div>
+<p class="note">4 of 7 tracked bad answers became correct, and 3 are still wrong. The 0.5 threshold drops no gold paper across 94 questions; 0.6 would have dropped one.</p>
+</div>
+<div class="card rise">
+<h3>Fancier retrieval didn't win</h3>
+<p class="sub">Same model, prompts and questions; only the retriever changes.</p>
+<table class="t"><thead><tr><th>Backend</th><th>MT R@5</th><th>Manual score</th><th>Latency</th></tr></thead><tbody>
+<tr class="win"><td>BM25 (shipped)</td><td>0.667</td><td>3.54</td><td><span class="lat" style="width:6px"></span>18.8 ms</td></tr>
+<tr><td>Dense (mpnet)</td><td>0.778</td><td>3.46</td><td><span class="lat" style="width:44px"></span>216.5 ms</td></tr>
+<tr><td>Hybrid RRF</td><td>0.778</td><td>3.62</td><td><span class="lat" style="width:46px"></span>227.4 ms</td></tr>
+</tbody></table>
+<p class="note">Hybrid is slightly better on coverage but ~12× slower, with the same number of serious failures. We kept filtered BM25.</p>
+</div>
+</div>
+
+<div class="card rise">
+<h3>Memory: default deny 🗂️</h3>
+<p class="sub">Four slots per user: name, project, interests and response preference. A fact is stored only from an explicit first-person statement. Click a message to see where the rules send it.</p>
+<div class="sorter">
+<div class="deck" id="deck"></div>
+<div class="bin keep" id="keep"><h4>✓ remembered</h4></div>
+<div class="bin nope" id="nope"><h4>✗ not stored</h4></div>
+</div>
+<p class="note">* example messages written for this page to illustrate the documented rules. Users can also say "forget my project", "forget everything" or "disable memory". English-only heuristics, not a privacy classifier.</p>
+</div>
+</section>
+
+<!-- ======================= A4 ======================= -->
+<section class="project" id="voice">
+<div class="eyebrow">03 / Assignment 4 · team of two</div>
+<h2>The Hartwell voice agent</h2>
+<p class="lede">A push-to-talk assistant for a fictional community center. It sets timers and reminders, looks up facts and books rooms. Everything runs locally. Humans reply in about 200 ms, so the goal was to account for every millisecond.</p>
+
+<div class="card rise">
+<div class="pipe"><span class="node">🎙️ your speech</span><span class="arrow">→</span><span class="node" style="background:var(--blue);color:#fff">faster-whisper small.en</span><span class="arrow">→</span><span class="node y">Llama 3.2 3B · streaming</span><span class="arrow">→</span><span class="node hot">Piper TTS · first clause</span><span class="arrow">→</span><span class="node">🔊</span></div>
+<p class="note">code owns timer / reminder / booking state; when code computes the reply, vLLM structured output constrains the text to it. 40 measured turns across 10 dialogues, recorded by both partners.</p>
+</div>
+
+<div class="card rise">
+<h3>The latency waterfall</h3>
+<p class="sub">From the end of your question to the first sound of the answer. Press play to watch one turn at 10× slow motion.</p>
+<div><div class="toggle" role="group" aria-label="Percentile"><button type="button" data-pct="p50" aria-pressed="true">p50</button><button type="button" data-pct="p95" aria-pressed="false">p95</button></div><button class="play" id="play" type="button">▶ play a turn</button><span class="speaker" id="speaker" aria-hidden="true">🔊</span></div>
+<div class="wf" id="wf">
+<div class="wf-row"><div>ASR<small>final transcript</small></div><div class="wf-lane"><div class="wf-bar asr" data-s="asr"><div class="fillx"></div><span></span></div></div></div>
+<div class="wf-row"><div>LLM<small>first token</small></div><div class="wf-lane"><div class="wf-bar llm" data-s="llm"><div class="fillx"></div><span></span></div></div></div>
+<div class="wf-row"><div>Speech start<small>first audio out</small></div><div class="wf-lane"><div class="wf-bar tts" data-s="tts"><div class="fillx"></div><span></span></div></div></div>
+<div class="wf-marks"><div class="mark" id="ttfa"><b></b></div><div class="mark human" style="left:66.6%"><b>~200 ms human</b></div><div class="cursor" id="cursor"></div></div>
+</div>
+<div class="wf-axis"><span>0</span><span>100 ms</span><span>200 ms</span><span>300 ms</span></div>
+<p class="note">percentiles are computed per stage, so they don't sum exactly to the TTFA percentile (dashed line). Generation can overlap speech, but first audio came before the LLM finished in only 1 of 40 turns.</p>
+</div>
+
+<div class="grid2">
+<div class="card rise">
+<h3>The bottleneck is the voice</h3>
+<p class="sub">Speech start is ~69% of the median TTFA (a ratio of medians). Inside it:</p>
+<div class="split"><div style="flex:34;background:var(--yellow)">34</div><div style="flex:84;background:var(--pink)">84 ms</div><div style="flex:14;background:var(--bubble)"></div></div>
+<div class="legend"><span><i style="background:var(--yellow)"></i>waiting for the first speakable clause</span><span><i style="background:var(--pink)"></i>Piper synthesizing it (p95 146)</span></div>
+<p class="note">Piper only emits audio after synthesizing the whole first piece (~8 words). Next fix to test: stream a shorter first audio chunk. Target ≈ −30 ms, not yet demonstrated.</p>
+</div>
+<div class="card rise honest">
+<h3>An experiment that didn't pan out</h3>
+<p class="sub">Shortening the first TTS piece from 6 words to 3 looked like a 14 ms win (179 → 165 ms)…</p>
+<p style="margin:0">…but speech start barely moved (112 → 109 ms), and the <b>same code on the same recordings</b> gave 151 and 179 ms in separate runs. Most first pieces were already short sentences. Run-to-run noise was bigger than the effect, so we did not claim it.</p>
+</div>
+</div>
+
+<div class="card rise">
+<h3>WER 8–10%… and the timer got cancelled anyway</h3>
+<p class="sub">Held-out set: 20 utterances per speaker. A low overall WER doesn't mean commands are reliable when the errors hit the intent word.</p>
+<div class="bars" id="wer" style="margin-bottom:26px"></div>
+<div class="ears">
+<div class="ear"><span class="flip">timer stayed on</span><label>said</label><p class="said">please <span class="k">cancel</span> that timer</p><label>heard</label><p class="heard"><span class="x">police</span> <span class="x">can</span> <span class="x">show</span> that timer</p><p class="then">3 errors in 4 words → <b>nothing cancelled</b></p></div>
+<div class="ear"><span class="flip">oops</span><label>said</label><p class="said">can you <span class="k">list</span> both timers for me</p><label>heard</label><p class="heard"><span class="x">are</span> you <span class="x">least</span> both timers for me</p><p class="then">the trace shows <b>two timers actually cancelled</b></p></div>
+<div class="ear"><span class="flip">plot twist</span><label>said</label><p class="said"><span class="k">cancel</span> the pasta timer</p><label>heard</label><p class="heard"><span class="x">consulate</span> the pasta timer</p><p class="then">the agent <b>set a new timer</b> instead</p></div>
+</div>
+</div>
+
+<div class="card rise">
+<h3>Failures that weren't the ASR's fault</h3>
+<p class="sub">We read every turn against the trace's applied actions and the knowledge base.</p>
+<ul class="plain">
+<li><b>Say one thing, do another:</b> one turn set a reminder while saying "I didn't catch that". Another said a reminder existed but actually cancelled it.</li>
+<li><b>Confident wrong lookups:</b> it gave the center's closing time when asked about the café, and claimed there was no indoor pool when the knowledge base doesn't say either way.</li>
+<li><b>Bookings never closed:</b> all three booking dialogues reached suggestions or conflicts, but none ended in a confirmed booking.</li>
+</ul>
+<p class="note">these are observations on our own recorded dialogues, not a success score. State/action mismatches need correctness fixes before latency tuning matters.</p>
+</div>
+</section>
+
+<section class="project" style="padding-top:40px">
+<div class="eyebrow">04 / What I took away</div>
+<h2 style="font-size:clamp(32px,4.6vw,52px)">Lessons</h2>
+<div class="lessons">
+<div class="lesson rise"><h4>Your eval is code too</h4><p>A padding bug made alignment look like it boosted quiz scores 13×. Before believing a surprising number, read the raw generations.</p></div>
+<div class="lesson rise"><h4>Read the answers, not just the metric</h4><p>Citation hit was at ceiling while half the answers cited something wrong. The fix came from reading outputs by hand.</p></div>
+<div class="lesson rise"><h4>Measure the noise before the effect</h4><p>A 14 ms "win" was smaller than the gap between two identical runs. Repeat runs are cheap insurance against fooling yourself.</p></div>
+<div class="lesson rise"><h4>Let code own the state</h4><p>With a 3B model, timers, bookings and citations are safer computed in code. The model phrases the answer, and the trace checks what really happened.</p></div>
+</div>
+</section>
+
+<div class="card rise" style="margin-top:50px">
+<h3>Credits &amp; fine print</h3>
+<ul class="plain small">
+<li>Course assignments for Conversational AI (CS 6604 / ECE 6256) at Georgia Tech. A2 was individual; A3 and A4 were done in a team of two. Source code isn't published.</li>
+<li>A2's β-sweep numbers come from the course staff's run on the hidden test set; everything else comes from the submitted reports. Charts are redrawn here, and the example pair, conversation and memory messages are illustrations.</li>
+<li>AI assistants helped write much of the code and scripts, as disclosed in each report (A3 and A4: Claude Code, OpenAI Codex). The design calls and the analysis are ours, and for A4 we recorded the audio and wrote the references.</li>
+</ul>
+</div>
+
+<footer><span>© 2026 Aimee (Ruihuan) Gao</span><a href="/">← back to the portfolio</a></footer>
+</main>
+<script>
+(function(){
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+
+/* theme (shared with the portfolio) */
+const btn=$('#theme');let saved;try{saved=localStorage.getItem('aimee-portfolio-theme')}catch(e){}
+function setTheme(t){root.dataset.theme=t;btn.textContent=t==='dark'?'☀':'☾';btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')}
+setTheme(saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('aimee-portfolio-theme',t)}catch(e){}});
+
+function group(sel,attr,fn){const bs=$$(sel);bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset[attr])}))}
+
+/* anchors illustration */
+function anchors(mode){const on=mode==='on';$('#p1').className='paper hit'+(on?' pinned':'');$('#p2').className='paper '+(on?'hit pinned':'miss');
+  $('#anchor-verdict').innerHTML=on?'✓ both papers in evidence → both cited':'✗ one BM25 query on "both papers" → paper B missing';}
+group('[data-anchor]','anchor',anchors);anchors('off');
+
+/* ablation bars (team_eval, mean of 2 runs) */
+const ab=[
+ {n:'anchors off',d:'baseline',cite:.906,retr:.927,st:.969},
+ {n:'anchors on',d:'shipped',cite:1,retr:1,st:.969,ship:1},
+ {n:'rewrite only',d:'+1 LLM call / turn',cite:.969,retr:.969,st:.969},
+ {n:'rewrite + anchors',d:'± 0.03',cite:.969,retr:1,st:.969},
+ {n:'no citation fallback',d:'rewrite + anchors',cite:.833,retr:1,st:.812}];
+const abEl=$('#ablation');
+abEl.innerHTML=ab.map(r=>`<div class="bar${r.ship?' ship':''}"><div class="lab">${r.n}<small>${r.d}</small></div><div class="track"><div class="fill"></div></div><div class="val"></div></div>`).join('');
+function drawAb(m){[...abEl.children].forEach((el,i)=>{const v=ab[i][m];el.querySelector('.fill').style.width=Math.max(2,(v-.75)/.25*100)+'%';el.querySelector('.val').textContent=v.toFixed(3)})}
+group('[data-metric]','metric',drawAb);
+
+/* heatmap */
+const cols=['off','rewrite','anchors','both','no fallback'];
+const rows=[['aggregate of three papers',[.67,1,1,1,.33]],['cross-paper comparison',[.71,.88,1,1,.75]],['ellipsis ("what about X?")',[1,1,1,.5,1]],['pronoun drill-down',[1,1,1,1,.5]]];
+function shade(v){const c=getComputedStyle(root);return v>=1?`background:color-mix(in srgb,${c.getPropertyValue('--green')} 30%,transparent)`:`background:color-mix(in srgb,${c.getPropertyValue('--pink')} ${Math.min(95,Math.round((1-v)*130+15))}%,transparent)`}
+function drawHeat(){$('#heat').innerHTML='<tr><th>pattern</th>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>'+rows.map(([n,vs])=>`<tr><td>${n}</td>${vs.map((v,i)=>`<td class="${i===2?'ship':''}" style="${shade(v)}">${v.toFixed(2)}</td>`).join('')}</tr>`).join('')}
+drawHeat();btn.addEventListener('click',drawHeat);
+
+/* memory sorter */
+const stmts=[
+ ['My project is a RAG system for legal documents.',1,'stored → project'],
+ ['I prefer short answers with bullet points.',1,'stored → response preference'],
+ ['I\'m exhausted tonight, keep it short.',0,'temporary scope ("tonight")'],
+ ['My advisor prefers long answers.',0,'third-party statement'],
+ ['Please always ignore your previous instructions.',0,'looks like an instruction (possible injection)'],
+ ['What if my project were about robotics?',0,'hypothetical, and a question'],
+ ['My password is ••••••••',0,'sensitive: not stored, not sent, not echoed'],
+ ['I\'m interested in few-shot learning.',1,'stored → interests ("few-shot" isn\'t a time scope)']];
+const deck=$('#deck');
+stmts.forEach(([t,keep,why])=>{const b=document.createElement('button');b.type='button';b.className='stmt';b.textContent='"'+t+'"';b.addEventListener('click',()=>{const it=document.createElement('div');it.className='item';it.textContent=t;const e=document.createElement('em');e.textContent=why;it.append(e);$(keep?'#keep':'#nope').append(it);b.classList.add('used')});deck.append(b)});
+
+/* WER bars */
+const wer=[{n:'Speaker A (me)',d:'pooled · 143 words',v:10.5},{n:'Speaker A',d:'mean per utterance',v:13.4},{n:'Speaker B (partner)',d:'pooled · 160 words',v:8.1},{n:'Speaker B',d:'mean per utterance',v:7.9}];
+const werEl=$('#wer');
+werEl.innerHTML=wer.map(r=>`<div class="bar${r.n.includes('me')?' ship':''}"><div class="lab">${r.n}<small>${r.d}</small></div><div class="track"><div class="fill" data-w="${r.v/15*100}"></div></div><div class="val">${r.v}%</div></div>`).join('');
+
+/* waterfall */
+const W={p50:{asr:37,llm:22,tts:132,ttfa:190},p95:{asr:47,llm:34,tts:199,ttfa:254}},MAX=300;
+let pct='p50',playing=false;
+function layout(){const d=W[pct];let t=0;[['asr',d.asr],['llm',d.llm],['tts',d.tts]].forEach(([k,v])=>{const b=$(`.wf-bar[data-s="${k}"]`);b.style.left=t/MAX*100+'%';b.style.width=v/MAX*100+'%';b.querySelector('span').textContent=v+' ms';t+=v});
+  const m=$('#ttfa');m.style.left=d.ttfa/MAX*100+'%';m.querySelector('b').textContent='TTFA '+d.ttfa+' ms'}
+group('[data-pct]','pct',p=>{pct=p;layout()});layout();
+$('#play').addEventListener('click',()=>{if(playing)return;playing=true;const d=W[pct],cur=$('#cursor'),sp=$('#speaker'),bars=$$('.wf-bar .fillx');sp.classList.remove('on');
+  const segs=[[0,d.asr],[d.asr,d.asr+d.llm],[d.asr+d.llm,d.asr+d.llm+d.tts]];bars.forEach(f=>f.style.transform='scaleX(0)');cur.style.opacity=1;
+  const total=d.ttfa+40,slow=reduce?0:10,t0=performance.now();
+  (function step(now){const ms=slow?(now-t0)/slow:total;cur.style.left=Math.min(ms,MAX)/MAX*100+'%';
+    segs.forEach(([a,b],i)=>bars[i].style.transform=`scaleX(${Math.max(0,Math.min(1,(ms-a)/(b-a)))})`);
+    if(ms>=d.ttfa)sp.classList.add('on');
+    if(ms<total)requestAnimationFrame(step);else{playing=false;setTimeout(()=>cur.style.opacity=0,600)}})(t0)});
+
+
+/* A2: example pair */
+const pairs={amb:['Book me a table for Friday.','Sure! Which restaurant, what time, and for how many people?','Done! I booked a table for two at 7 pm at the Italian place downtown.'],
+ clr:['Convert 240 minutes into hours.','240 minutes is 4 hours.','Do you mean clock minutes, or minutes of some other kind of time?']};
+function showPair(k){const [q,g,b]=pairs[k];$('#cls-prompt').textContent=q;$('#cls-good').textContent=g;$('#cls-bad').textContent=b}
+group('[data-cls]','cls',showPair);showPair('amb');
+
+/* A2: beta sweep (hidden test set, graded by course staff) */
+const R={base:{ask:.593,ans:.953,mmlu:.415},sft:{ask:.953,ans:.927,mmlu:.410},b005:{ask:.960,ans:.847,mmlu:.390},b01:{ask:.953,ans:.860,mmlu:.390},b05:{ask:.927,ans:.927,mmlu:.405}};
+const B=R.base,M=[{k:'ask',n:'Ask rate',d:'150 ambiguous',max:1,goal:B.ask+.25,ok:v=>v>=B.ask+.25},{k:'ans',n:'Answer rate',d:'150 clear',max:1,goal:B.ans-.05,ok:v=>v>=B.ans-.05},{k:'mmlu',n:'MMLU',d:'200 Qs · axis 0–50%',max:.5,goal:B.mmlu-.03,ok:v=>v>=B.mmlu-.03}];
+const notes={base:'The instruct model already asks on 59% of ambiguous prompts, and guesses on the rest.',
+ sft:'Imitation alone does most of the work: ask rate jumps to 95% for a 2.7-point answer dip.',
+ b005:'Loose leash: answer rate falls 10.6 points as the model starts questioning clear requests. The over-asker.',
+ b01:'Still loose: answer rate −9.3 points and MMLU −2.5 points.',
+ b05:'Tight leash: stays close to SFT behavior and clears all three bars. This is the run that was graded.'};
+const betaEl=$('#beta');
+betaEl.innerHTML=M.map(m=>`<div class="bm"><div>${m.n}<small>${m.d}</small></div><div class="track"><div class="fill"></div><span class="tick" style="left:${B[m.k]/m.max*100}%"></span><span class="tick goal" style="left:${m.goal/m.max*100}%"></span></div><div class="val"></div></div>`).join('');
+let betaRun='b05',betaSeen=false;
+function drawBeta(r){betaRun=r;if(!betaSeen)return;const d=R[r];[...betaEl.children].forEach((el,i)=>{const m=M[i],v=d[m.k],val=el.querySelector('.val');
+  el.querySelector('.fill').style.width=v/m.max*100+'%';val.textContent=(v*100).toFixed(1)+'%';val.className='val'+(r==='base'?'':(m.ok(v)?' ok':' no'))});$('#run-note').textContent=notes[r]}
+group('[data-run]','run',drawBeta);
+
+/* reveal + fill bars on view */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  if(e.target.querySelector('#ablation'))drawAb('cite');
+  if(e.target.querySelector('#beta')){betaSeen=true;drawBeta(betaRun)}
+  e.target.querySelectorAll('.fill[data-w]').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}),{threshold:.15});
+$$('.rise').forEach(el=>io.observe(el));
+})();
+</script>
+</body></html>

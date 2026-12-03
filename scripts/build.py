@@ -250,6 +250,10 @@ def build():
     write_page('index.html', (ROOT / 'portfolio/index.html').read_text(encoding='utf-8'))
     write_page('portfolio/index.html', redirect_page('/'))
     paths = ['/']
+    # Hand-written showcase pages (results only; course code stays private).
+    for page in sorted((ROOT / 'coursework').glob('*/index.html')):
+        rel = page.relative_to(ROOT).as_posix()
+        write_page(rel, page.read_text(encoding='utf-8')); paths.append('/' + rel[:-len('index.html')])
     for lang in ('zh', 'en'):
         legacy = 'en/' if lang == 'en' else ''
         base = 'fieldnotes/' + legacy

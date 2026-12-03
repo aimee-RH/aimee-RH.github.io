@@ -74,6 +74,14 @@ class PublicationTests(unittest.TestCase):
         self.assertIn('https://aimee-rh.github.io/fieldnotes/', sitemap)
         self.assertNotIn('https://aimee-rh.github.io/portfolio/', sitemap)
 
+    def test_coursework_showcase_is_published(self):
+        page = (ROOT / '_site/coursework/conversational-ai/index.html').read_text()
+        self.assertIn('Course TA-Bot', page)
+        self.assertIn('Teaching a 1B model when to ask', page)
+        self.assertIn('/coursework/conversational-ai/#ask', (ROOT / '_site/index.html').read_text())
+        self.assertIn('/coursework/conversational-ai/', (ROOT / '_site/index.html').read_text())
+        self.assertIn('https://aimee-rh.github.io/coursework/conversational-ai/', (ROOT / '_site/sitemap.xml').read_text())
+
     def test_user_text_is_escaped(self):
         self.assertEqual(build.esc('<script>'), '&lt;script&gt;')
 
