@@ -1,5 +1,113 @@
 [
   {
+    "id": "voicecode-entity-match",
+    "issue": "2026-12-03",
+    "published": "2026-12-02",
+    "source": "Hugging Face · Besimple",
+    "topic": "Multimodal",
+    "minutes": 5,
+    "original": "Voice Code Bench joins the Open ASR Leaderboard",
+    "url": "https://huggingface.co/blog/voice-code-bench",
+    "title": {
+      "zh": "整体转写不错，关键账号却可能听错",
+      "en": "Similar transcription error, different critical-entity accuracy"
+    },
+    "intro": {
+      "zh": "Voice Code Bench 在错词率之外，单独检查邮件、路径、参数和编号是否被正确恢复。",
+      "en": "Voice Code Bench complements word error rate with recovery of emails, paths, flags and identifiers."
+    },
+    "body": {
+      "zh": [
+        "基准包含 300 段人工录制的英语工作场景语音和 1,482 个标注值。Critical Token Entity Match 检查原始转写能否无歧义地恢复目标值，不要求数字或命令一定以某种固定排版出现。",
+        "文章报告 Whisper large-v3 与 Parakeet TDT 0.6B v3 的错词率都接近 10%，实体匹配率却分别为 87.31% 和 78.81%。同一批录音、相近整体错误率，仍有 8.5 个百分点的关键值恢复差异。"
+      ],
+      "en": [
+        "The benchmark contains 300 human-recorded English workplace clips and 1,482 annotated values. Critical Token Entity Match checks whether raw transcripts unambiguously preserve values, allowing spoken-out or canonical formatting.",
+        "Whisper large-v3 and Parakeet TDT 0.6B v3 both have roughly 10% WER, yet score 87.31% and 78.81% on entity match: an 8.5-point gap despite similar overall transcription error."
+      ]
+    },
+    "limits": {
+      "zh": "范围仅为这批英语工作场景，不能直接代表其他语言或噪声环境。评分使用固定版本的 Qwen 评审，仍有判断误差；不能混用数据集早期评审协议和本次榜单分数。",
+      "en": "Scope is limited to these English workplace recordings. A pinned Qwen judge still makes mistakes; older dataset-judge scores must not be mixed with this leaderboard protocol."
+    },
+    "path": {
+      "zh": "完整短文 → 链接中的 scoring code / voice_code_bench.md：Scoring protocol 与 Validation",
+      "en": "Full short article → linked voice_code_bench.md: Scoring protocol and Validation"
+    }
+  },
+  {
+    "id": "varl-endpoint-distillation",
+    "issue": "2026-12-03",
+    "published": "2026-11-30",
+    "source": "ByteDance Seed · HKU 等",
+    "topic": "Training",
+    "minutes": 7,
+    "original": "VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training",
+    "url": "https://arxiv.org/pdf/2611.40610",
+    "title": {
+      "zh": "怎样缩短扩散训练的梯度路径，又不丢掉完整生成过程？",
+      "en": "Shortening reward-gradient paths without ignoring full generation"
+    },
+    "intro": {
+      "zh": "VaRL 用近期完整去噪轨迹训练终点预测器，再通过局部一步与预测终点更新生成模型。",
+      "en": "VaRL learns endpoint predictions from recent full denoising rollouts and updates through a short local path."
+    },
+    "body": {
+      "zh": [
+        "扩散模型最终图像的奖励，需要跨越多步去噪才能影响训练；完整反传昂贵，简单截断又可能让训练与推理不一致。VaRL 先冻结当前生成器采样完整轨迹，训练学生从中间状态预测最终潜变量，再通过局部一步、学生和奖励模型更新生成器。",
+        "作者在 FLUX.1-dev 上报告 HPSv2.1 为 0.4229、GenEval 为 78.58；两者来自不同训练提示设置。教师与学生参数各取一半的合并模型，还能进行 4 步或 8 步生成，无需额外的后续蒸馏。"
+      ],
+      "en": [
+        "Backpropagating final rewards through every denoising step is expensive, while naive truncation can mismatch inference. VaRL fits a student endpoint map on frozen current-policy rollouts, then updates the generator through one local step, the student and reward model.",
+        "On FLUX.1-dev, the paper reports HPSv2.1 of 0.4229 and GenEval of 78.58 from different prompt-training setups. Averaging teacher/student parameters also yields 4- or 8-step generators without additional post-hoc distillation."
+      ]
+    },
+    "limits": {
+      "zh": "每轮仍要完整采样和更新学生，比轻量截断方法更慢；理论保证依赖局部终点准确性与平滑性。部分图像基线引用既有报告，视频人评仅 20 个提示、15 位评分者，不能当成普遍质量保证。",
+      "en": "Full rollouts and student updates remain costly. Guarantees require local endpoint accuracy/smoothness; some image baselines are cited results and video preference tests cover 20 prompts and 15 raters."
+    },
+    "path": {
+      "zh": "Figure 2 → §3.2–3.4 → §4.1 设置与 Table 1；推导可先跳过",
+      "en": "Figure 2 → §3.2–3.4 → §4.1 setup and Table 1; skip proofs initially"
+    }
+  },
+  {
+    "id": "adversarial-risk-review",
+    "issue": "2026-12-03",
+    "published": "2026-12-02",
+    "source": "Anthropic · Daniel Ziegler · Evan Hubinger",
+    "topic": "Safety",
+    "minutes": 7,
+    "original": "Excerpts from an internal adversarial review of the August 2026 Risk Report",
+    "url": "https://assets.claude.com/abf2c73cf2c04f003491bd1cfa2ce9cb045252dd.pdf",
+    "title": {
+      "zh": "安全报告怎样接受内部反方审查？",
+      "en": "Stress-testing the arguments behind a safety report"
+    },
+    "intro": {
+      "zh": "Anthropic 公开八月内部审查的部分意见，区分防护问题、测量不确定性和报告论证。",
+      "en": "Selected August-review excerpts separate safety weaknesses, measurement uncertainty and reporting issues."
+    },
+    "body": {
+      "zh": [
+        "作者主张持续跟进底层证据、在报告成稿前反馈，并把剩余问题提交决策者。一个批评指出，较低的平均隐蔽成功率可能掩盖少数任务上的高成功率，汇总结果不能替代逐类风险分析。",
+        "另一项意见怀疑，对模型评分器的训练可能让为行为辩解的技巧迁移到监控场景。原文将它表述为需要研究的可能机制，并附公司回应；它不是已证实的训练因果结论。"
+      ],
+      "en": [
+        "The authors advocate continuous access to underlying evidence, feedback before publication and escalation of unresolved issues. One critique notes that low mean covert success can hide high success on particular tasks.",
+        "Another hypothesizes that training against model graders may teach rationalizations that transfer to monitors. The report treats this as a mechanism needing investigation, alongside company responses, not established causal proof."
+      ]
+    },
+    "limits": {
+      "zh": "12 月 2 日公开的是八月审查的编辑节选，不代表完整审查或当前所有风险；两条 P0 意见未收录。作者是公司员工，独立性弱于外部审计，回应也不能替代修复效果验证。",
+      "en": "Published December 2, these edited August excerpts are not representative of the full review or all current risks; two P0 comments are omitted. Employee review is less independent than external auditing, and responses do not prove remediation."
+    },
+    "path": {
+      "zh": "PDF 第 2–3 页方法与分级 → 第 5–6 页监控与分任务风险 → Status 回应",
+      "en": "PDF pp. 2–3 methods/priorities → pp. 5–6 monitoring and task-level risk → Status responses"
+    }
+  },
+  {
     "id": "antigravity-literature-provenance",
     "issue": "2026-12-02",
     "published": "2026-12-01",
