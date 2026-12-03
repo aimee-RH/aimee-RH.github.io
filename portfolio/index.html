@@ -8,8 +8,8 @@
 <style>
 :root{--bg:#f6f1e7;--paper:#fffaf0;--ink:#1c2233;--muted:#6b6a73;--line:#e3dccd;--green:#1f6b4f;--pink:#ff7fa8;--pink-soft:#ffe0ea;--yellow:#ffd65c;--blue:#2f7cf6;--bubble:#ece7dc;--shadow:4px 4px 0 var(--ink);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 html[data-theme=dark]{--bg:#1b2033;--paper:#242a40;--ink:#f4ede0;--muted:#a9a9bb;--line:#363d58;--green:#8fe0b5;--pink:#ff9cc0;--pink-soft:#46304a;--yellow:#ffd65c;--blue:#4b8dff;--bubble:#2f3650;--shadow:4px 4px 0 #0c0f1a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;transition:background .4s,color .4s}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;overflow-x:clip;transition:background .4s,color .4s}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px dashed var(--pink);outline-offset:4px}
 .skip{position:absolute;top:-100px}.skip:focus{top:4px;left:4px;background:var(--paper);padding:8px;z-index:50}
