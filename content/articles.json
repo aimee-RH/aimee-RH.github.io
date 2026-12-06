@@ -1,5 +1,113 @@
 [
   {
+    "id": "eva-multilingual-rankings",
+    "issue": "2026-12-06",
+    "published": "2026-12-02",
+    "source": "ServiceNow AI · EVA-Bench 团队",
+    "topic": "Evaluation",
+    "minutes": 7,
+    "original": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+    "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+    "title": {
+      "zh": "英语评测领先，换一种语言排名还成立吗？",
+      "en": "Do English voice-agent rankings transfer across languages?"
+    },
+    "intro": {
+      "zh": "EVA-Multilingual 将同一批任务本地化，并区分平均表现与所有语言都成功。",
+      "en": "EVA-Multilingual distinguishes average performance from succeeding in every language."
+    },
+    "body": {
+      "zh": [
+        "评测覆盖六套语音系统、213 个场景和九种语言。团队同步修改模拟来电者、工具数据库和预期结果，并让母语语言学家帮助制定评分规则，例如区分日语里同音的字母与数字、保留跨文字系统拼写的产品名。",
+        "作者报告，非英语的准确性综合通过率平均比英语低约 17 个百分点。Cartesia 的英语通过率为 86%，但同一个场景在九种语言都通过的比例只有 7%。后者是更严格的交集指标，不能与跨语言平均分混为一谈。"
+      ],
+      "en": [
+        "The study evaluates six voice systems on 213 scenarios in nine languages. Localization updates simulated callers, tool databases and expected outcomes consistently; native-speaker linguists inform rules for homophones, grammar and cross-script identifiers.",
+        "Reported non-English accuracy pass@1 averages roughly 17 points below English. Cartesia passes 86% of English scenarios but only 7% in every language. This all-language intersection is stricter than averaging success across languages, and rankings can change with language."
+      ]
+    },
+    "limits": {
+      "zh": "近期补读。没有普通话或阿拉伯语；场景改编自英语，来电者与语音为合成，评分依赖模型。英语每场景三次运行，其他语言一次，不能直接代表真实用户群体。",
+      "en": "Recent reading. Mandarin and Arabic are absent; English-derived scenarios, synthetic callers and model judges limit realism. English uses three trials per scenario versus one elsewhere."
+    },
+    "path": {
+      "zh": "Multilingual Challenges → Localized Data / Language-Aware Metrics → Findings 1、4 → Limitations（7 分钟）",
+      "en": "Multilingual Challenges → Localized Data / Language-Aware Metrics → Findings 1 and 4 → Limitations (7 minutes)"
+    }
+  },
+  {
+    "id": "qwen4-hybrid-memory",
+    "issue": "2026-12-06",
+    "published": "2026-12-04",
+    "source": "Hugging Face · 与 Alibaba Qwen 团队合作",
+    "topic": "Architecture",
+    "minutes": 6,
+    "original": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+    "url": "https://huggingface.co/blog/qwen4",
+    "title": {
+      "zh": "长上下文如何结合压缩记忆、稀疏回看与查表？",
+      "en": "Combining recurrent state, sparse look-back and embedding lookup"
+    },
+    "intro": {
+      "zh": "Qwen 4 的架构解读展示三种互补机制，不能只用激活参数量判断部署成本。",
+      "en": "Qwen 4 illustrates complementary memory mechanisms beyond active-parameter counts."
+    },
+    "body": {
+      "zh": [
+        "文本解码器每四层中，前三层用 Gated DeltaNet 维护固定大小状态，第四层用稀疏注意力回看选中的历史 token。索引器每次最多选 512 组、约 2048 个 token，减少逐个关注整段历史的计算。",
+        "第二层还加入约 205 亿参数的 n-gram 嵌入表，每个 token 查少量二元、三元组合条目。这说明一部分容量可以通过稀疏查表使用；文章还介绍量化与把该表卸载至 SSD 的实现。按需激活不等于所有权重都无需存储。"
+      ],
+      "en": [
+        "Each four-layer decoder block uses three Gated DeltaNet layers with fixed-size recurrent state, followed by sparse attention over selected historical tokens. The indexer selects up to 512 groups, covering about 2,048 tokens.",
+        "Layer two also has a roughly 20.5B-parameter n-gram embedding table with sparse bigram/trigram lookups. The post describes quantized runtimes and SSD offloading for that table. Active compute, stored weights and context-state costs are distinct deployment considerations."
+      ]
+    },
+    "limits": {
+      "zh": "这是与模型团队合作的架构和部署说明，非独立全面评测。百万 token 是支持长度，不能当成同长度检索始终可靠；速度和内存还取决于量化、框架、设备及上下文配置。",
+      "en": "This is a collaborative architecture/deployment guide, not an independent evaluation. A million-token window does not guarantee reliable retrieval throughout it; runtime costs depend on hardware, quantization and configuration."
+    },
+    "path": {
+      "zh": "What is new with Qwen4? → llama.cpp / MLX → 官方模型卡 Model Overview（6 分钟，跳过部署代码）",
+      "en": "What is new with Qwen4? → llama.cpp / MLX → linked official card's Model Overview (6 minutes; skip deployment code)"
+    }
+  },
+  {
+    "id": "molmo3-geometric-grounding",
+    "issue": "2026-12-06",
+    "published": "2026-12-03",
+    "source": "Ai2 / Allen Institute for AI",
+    "topic": "Multimodal",
+    "minutes": 6,
+    "original": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+    "url": "https://huggingface.co/blog/allenai/molmo3",
+    "title": {
+      "zh": "会描述图片之后，模型怎样真正定位物体？",
+      "en": "Moving from image descriptions to geometric grounding"
+    },
+    "intro": {
+      "zh": "Molmo 3 结合专门定位头、分割和几何监督，让物体名称对应到位置、距离与跨视角关系。",
+      "en": "Molmo 3 combines pointing, segmentation and geometric supervision for spatial grounding."
+    },
+    "body": {
+      "zh": [
+        "模型用专门的注意力定位机制，而非只把坐标生成为文字；分割头进一步给出物体区域。数据处理从深度和多视角证据核验标注。只有二维标签的样本也能参与训练，缺失的三维值被排除在损失之外。",
+        "作者在单任务微调消融中报告，移除二维到三维数据增强后，指代表达三维检测从 67.7 降至 48.0 F1。这个结果支持混合监督的价值，但不是整套模型所有空间任务的统一提升幅度。"
+      ],
+      "en": [
+        "Dedicated attention-based pointing and segmentation heads connect language to image locations and regions. Geometric evidence validates labels. Examples with only 2D annotations remain usable while missing 3D targets are masked out of the loss.",
+        "In a single-task fine-tuning ablation, removing 2D-to-3D augmentation lowers referring-expression 3D detection from 67.7 to 48.0 F1. This supports mixed supervision; it is not a uniform improvement across all spatial tasks."
+      ]
+    },
+    "limits": {
+      "zh": "近期补读。结果来自团队评测；专用模型在部分分割任务仍更好，长视频表现略降。机器人指标主要来自模拟基准，不能直接视为真实环境中的可靠操控保证。",
+      "en": "Recent reading. Results are team-reported; specialists still lead on some segmentation tasks and long-video performance slightly regresses. Simulated manipulation benchmarks do not establish real-world reliability."
+    },
+    "path": {
+      "zh": "Bringing pointing and segmentation together → 数据与二维到三维增强 → Evaluating 3D and spatial skills（6 分钟）",
+      "en": "Bringing pointing and segmentation together → data and 2D-to-3D augmentation → Evaluating 3D and spatial skills (6 minutes)"
+    }
+  },
+  {
     "id": "commitment-tuning-cold-start",
     "issue": "2026-12-05",
     "published": "2026-12-04",
