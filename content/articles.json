@@ -1,5 +1,113 @@
 [
   {
+    "id": "commitment-tuning-cold-start",
+    "issue": "2026-12-05",
+    "published": "2026-12-04",
+    "source": "Google Research · Google Cloud",
+    "topic": "Training",
+    "minutes": 7,
+    "original": "Commitment tuning: Training reasoning models without annotated rationales",
+    "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+    "title": {
+      "zh": "只有答案、没有人工推理步骤，怎样启动推理训练？",
+      "en": "Bootstrapping reasoning without annotated rationales"
+    },
+    "intro": {
+      "zh": "GARL 调整每道题的梯度权重，在难题启动速度与错误标签鲁棒性之间寻找折中。",
+      "en": "GARL reweights example gradients to balance cold-start learning against label-noise robustness."
+    },
+    "body": {
+      "zh": [
+        "普通强化学习若几乎从不答对题，训练信号就很弱。Commitment 参数 q 按成功概率的负 q 次方放大每题梯度；q=0 对应可验证奖励强化学习，q=1 对应把推理过程视为隐变量的答案边缘似然。GARL 自行采样推理过程，无需人工标注步骤，但仍需问题和答案。",
+        "在 Qwen 3 0.6B 的 FinQA 实验中，随机替换 20% 训练答案后，q=1 的单次回答准确率相对下降 29%，q=0.75 各项指标相对下降不超过 3%。这说明更强地追随监督信号，也可能更容易学习错误标签。"
+      ],
+      "en": [
+        "When a model almost never answers correctly, ordinary RL provides little traction. Commitment q amplifies each example's gradient by its success probability raised to −q. The endpoints are verifiable-reward RL and answer marginal likelihood over latent reasoning. GARL samples its own traces; question–answer supervision remains necessary.",
+        "On Qwen 3 0.6B/FinQA, replacing 20% of training answers caused a 29% relative pass@1 drop at q=1, versus at most 3% relative degradation across metrics at q=0.75. Stronger commitment can accelerate learning while also fitting bad labels."
+      ]
+    },
+    "limits": {
+      "zh": "验证仅覆盖三种模型的文本问答；最优 q 随模型和任务变化，多数设置只有一次运行。机器人等场景是未来方向，尚无这里的实验验证。",
+      "en": "Evidence covers text QA on three models; thresholds vary and most configurations are single runs. Robotics is a proposed direction, not demonstrated here."
+    },
+    "path": {
+      "zh": "A loss family indexed by commitment → Training in one stage, without rationales → Predicted noise robustness（7 分钟）",
+      "en": "A loss family indexed by commitment → Training in one stage → Predicted noise robustness (7 minutes)"
+    }
+  },
+  {
+    "id": "forge-v2-predictive-scheduling",
+    "issue": "2026-12-05",
+    "published": "2026-12-04",
+    "source": "MiniMax · 官方 Hugging Face 博客",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+    "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+    "title": {
+      "zh": "强化学习集群可以提前预测下一波推理负载",
+      "en": "Predicting inference demand inside an RL cluster"
+    },
+    "intro": {
+      "zh": "Forge 利用训练系统掌握的会话状态，提前调整算力，同时约束训练与采样的数值差异。",
+      "en": "Forge uses session-state forecasts to resize serving roles while controlling numerical mismatch."
+    },
+    "body": {
+      "zh": [
+        "与外部用户随时发请求不同，RL 系统掌握会话并发数、工具调用和上下文长度。Forge 据此预测后续负载，权衡切换成本，提前调整预填充与解码实例。团队报告，完成轨迹的吞吐量相对固定分配提升 51%，相对被动切换提升 13%。",
+        "另一个重点是训练与采样的前向计算逐位一致：固定归约顺序，并对齐量化器与算子。作者报告，对齐后端到端效率为未对齐版本的 95.64%，揭示数值正确性也有可测量的成本。"
+      ],
+      "en": [
+        "Unlike public serving, an RL system knows concurrency, tool-call state and accumulated context. Forge forecasts upcoming demand and adjusts prefill/decode capacity only when benefits exceed switching costs. MiniMax reports 51% greater completed-trajectory throughput than a fixed split, and 13% over reactive switching.",
+        "Forge also aligns training and rollout forward distributions bitwise through fixed reductions and matched quantizers/operators. Reported end-to-end efficiency is 95.64% of the unaligned configuration: numerical consistency has a measurable systems cost."
+      ]
+    },
+    "limits": {
+      "zh": "指标来自 MiniMax 自有 M4 集群；预测精度和低切换成本是前提。不同优化使用不同基线，增益不能简单相乘，也不能直接外推到其他模型与硬件。",
+      "en": "These are internal M4-cluster measurements. Forecast quality and cheap switching are prerequisites. Different optimizations use different baselines; gains cannot simply be multiplied or transferred to other hardware."
+    },
+    "path": {
+      "zh": "Overall Architecture → Predictive Rollout Scheduling → Bitwise Rollout–Training Alignment（6 分钟，先跳过后面的算法推导）",
+      "en": "Overall Architecture → Predictive Rollout Scheduling → Bitwise Rollout–Training Alignment (6 minutes; skip later derivations)"
+    }
+  },
+  {
+    "id": "crashtral-physics-transfer",
+    "issue": "2026-12-05",
+    "published": "2026-12-02",
+    "source": "Mistral AI · Crashtral 研究团队",
+    "topic": "Science",
+    "minutes": 6,
+    "original": "Crashtral: A Foundation Model for Full-Vehicle Crash Simulation",
+    "url": "https://arxiv.org/html/2612.04257v1",
+    "title": {
+      "zh": "基础模型能否把一种车型的碰撞经验迁移到另一种？",
+      "en": "Transferring learned crash physics across vehicles"
+    },
+    "intro": {
+      "zh": "这篇近期论文把预训练与微调带到工程仿真，重点在减少昂贵的仿真训练数据。",
+      "en": "This recent paper applies pretraining and adaptation to reduce expensive simulation-data requirements."
+    },
+    "body": {
+      "zh": [
+        "Crashtral 用八种基础车型的 4 万次仿真预训练。Armadillo 架构沿网格表面的连接关系分块，再结合零件级注意力和多尺度解码，预测位移、应力与塑性应变，避免把空间靠近但未相连的表面随意混为一块。",
+        "在同一车型细化至约 1200 万节点的实验中，微调用 10 次仿真便达到 3% 相对位移误差，而从头训练约需 180 次。这里的至少 18 倍是达到该误差门槛的数据效率，不能解释为所有碰撞仿真的通用加速比。"
+      ],
+      "en": [
+        "Crashtral pretrains on 40,000 simulations from eight base vehicles. Its Armadillo architecture groups connected mesh surfaces into geodesic patches, combines part-level attention and multiscale decoding, and predicts displacement, stress and plastic strain.",
+        "On a refined, roughly 12-million-node mesh of a previously seen vehicle, fine-tuning reaches 3% relative displacement error with 10 simulations; training from scratch needs about 180. The at-least-18× result concerns data needed at that accuracy threshold, not a universal simulation speedup."
+      ]
+    },
+    "limits": {
+      "zh": "近期补读，非过去 48 小时新文。仅覆盖正面撞击刚性壁障，网格与数据仍有工业差距；新车型还需适配。作者将其定位为早期方案筛选，完整仿真与实车测试仍负责验证。",
+      "en": "Recent reading outside the 48-hour window. Scope is frontal rigid-barrier impacts with remaining data/fidelity gaps; unseen vehicles need adaptation. Screening does not replace solver validation or physical testing."
+    },
+    "path": {
+      "zh": "§1 Positioning → §3.2 与 Figure 3 → §5.3.1 → §8 Outlook（6 分钟，先跳过公式）",
+      "en": "§1 Positioning → §3.2 and Figure 3 → §5.3.1 → §8 Outlook (6 minutes; skip equations)"
+    }
+  },
+  {
     "id": "voicecode-entity-match",
     "issue": "2026-12-03",
     "published": "2026-12-02",
