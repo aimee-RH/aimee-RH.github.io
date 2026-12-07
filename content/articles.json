@@ -1,5 +1,113 @@
 [
   {
+    "id": "causalbind-structural-prior",
+    "issue": "2026-12-07",
+    "published": "2026-10-05",
+    "source": "MBZUAI · Carnegie Mellon University",
+    "topic": "Science",
+    "minutes": 8,
+    "original": "CausalBind: Causal Modeling and Learning for Protein-Molecule Virtual Screening",
+    "url": "https://arxiv.org/html/2610.07340v1",
+    "title": {
+      "zh": "药物筛选中，为什么局部相互作用比整体相似更重要？",
+      "en": "Local interactions and structural priors in virtual screening"
+    },
+    "intro": {
+      "zh": "基础补课：用少量概念之间的受约束交互，替代蛋白质与分子的整体向量匹配。",
+      "en": "Foundational reading: constrained concept interactions replace holistic protein–molecule matching."
+    },
+    "body": {
+      "zh": [
+        "蛋白质与分子的结合常由小范围接触和少数关键相互作用决定。CausalBind 将分子、结合口袋与蛋白质序列分解为潜在概念，再用稀疏或低秩结构约束概念之间的匹配，同时保留对比学习监督。",
+        "论文 Table 1 中，CausalBind-SP 在 LIT-PCBA 的 EF@1% 为 8.56，重现的 HypSeek 为 4.62。它支持改进早期候选排序；但作者仓库特别说明，现有内积实现不能保证每个潜在概念都对应真实生物因素，不能将检索提升当成机制已被识别。"
+      ],
+      "en": [
+        "Binding often depends on a small interface and a few decisive interactions. CausalBind extracts latent concepts from molecules, pockets and protein sequences, then constrains their matching with sparse or low-rank operators while retaining contrastive supervision.",
+        "Table 1 reports LIT-PCBA EF@1% of 8.56 for CausalBind-SP versus 4.62 for reproduced HypSeek. This supports candidate prioritization. The official repository cautions that its bilinear implementation does not certify component-wise recovery of true concepts."
+      ]
+    },
+    "limits": {
+      "zh": "10 月基础补课，非新文。证据主要来自检索基准，尚不能证明真实药效或普遍亲和力校准。可识别性定理有额外假设，当前实现的保证应按作者仓库的谨慎说明理解。",
+      "en": "October foundational reading, not new research. Retrieval benchmarks do not establish drug efficacy or general affinity calibration. Identifiability requires assumptions; the repository narrows the guarantees applicable to the implementation."
+    },
+    "path": {
+      "zh": "§1 与 Figure 1 → §3 → Table 1 → 官方仓库 Overview 的定理适用说明；先跳过证明（8 分钟）",
+      "en": "§1 and Figure 1 → §3 → Table 1 → linked official repository's theorem-applicability note; skip proofs (8 minutes)"
+    }
+  },
+  {
+    "id": "reproboundary-process-evidence",
+    "issue": "2026-12-07",
+    "published": "2026-12-02",
+    "source": "安徽大学 · 新疆大学 · 中国人民大学 · 清华大学等",
+    "topic": "Evaluation",
+    "minutes": 7,
+    "original": "ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers?",
+    "url": "https://arxiv.org/html/2612.03381v1",
+    "title": {
+      "zh": "指标看起来正确，能证明 Agent 真的复现了论文吗？",
+      "en": "A plausible metric is not proof of paper reproduction"
+    },
+    "intro": {
+      "zh": "近期补读：分别核验执行过程、输出指标与行为边界，避免单个分数掩盖方法偏离。",
+      "en": "Recent reading: verify process, metrics and procedural integrity separately."
+    },
+    "body": {
+      "zh": [
+        "基准预先固定 47 项复现任务的步骤、资源预算和评估协议，再检查执行轨迹，并从保存的输出用冻结评估器重算指标。作者对九种模型与框架配置进行了 423 次运行；Table 4 的完整成功率为 23.9%。",
+        "一个案例跑完了要求的阶段，却关闭了方法的关键相似度选择器；另一个只完成部分测试集，局部指标不能替代完整评估。阶段通过、指标一致和是否遵守测试数据访问边界，需要分别判断。"
+      ],
+      "en": [
+        "The benchmark fixes required stages, budgets and evaluation protocols for 47 tasks, checks execution traces, and recomputes metrics from retained outputs using frozen evaluators. Across 423 runs of nine model–framework configurations, Table 4 reports 23.9% execution success.",
+        "One case completed required stages while disabling a method-defining selector; another evaluated only part of the required test set. Stage completion, metric agreement and compliance with test-data access rules are separate questions."
+      ]
+    },
+    "limits": {
+      "zh": "47 篇论文不是代表性样本，其中 27 项预先缩减计算规模，不能用这个成功率推断论文原始结果是否可复现。轨迹核验也不能证明每个实现细节正确；模型、框架与硬件差异限制因果归因。",
+      "en": "The 47 papers are selected, and 27 tasks reduce computational scale. This is not a reproducibility rate for original full-scale papers. Traces cannot certify every detail; configuration and hardware differences limit attribution."
+    },
+    "path": {
+      "zh": "§3.3–3.5 → §4.5 案例 → Limitations；区分 Table 4 完整成功与 Table 5 阶段通过（7 分钟）",
+      "en": "§3.3–3.5 → §4.5 cases → Limitations; distinguish Table 4 success from Table 5 stage gates (7 minutes)"
+    }
+  },
+  {
+    "id": "seed-audio-timeline-stems",
+    "issue": "2026-12-07",
+    "published": "2026-11-30",
+    "source": "ByteDance Seed",
+    "topic": "Generation",
+    "minutes": 4,
+    "original": "Introducing Seed Audio 1.5: Audio Creation for Professional Production",
+    "url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+    "title": {
+      "zh": "音频生成怎样同时控制时间、角色与分轨？",
+      "en": "Controlling timing, identities and stems in audio generation"
+    },
+    "intro": {
+      "zh": "近期短读：多模态条件共用时间轴，文字还能指定要提取哪一类声音。",
+      "en": "Recent short reading: align multimodal conditions on one timeline and select sounds through text."
+    },
+    "body": {
+      "zh": [
+        "官方说明中，视频提供事件发生的时机，文字补充画外内容，音频参考约束人物音色；这些条件被放入共享表示并沿同一时间轴对齐。压缩声学表示用于更长序列建模，时间戳约束在生成时作用于对白、音乐、音效和环境声。",
+        "分轨不只按固定的全部人声或全部音乐划分，还能由文字指定某个角色或音效。值得了解的是可编辑性：后续能否单独调整某种声音，是完整混音之外的独立能力。"
+      ],
+      "en": [
+        "The official account assigns timing to video, off-screen content to text and voice identity to audio references, aligning them on a shared timeline. Compressed acoustic representations support longer sequences; timestamps condition dialogue, music, effects and ambience during generation.",
+        "Text can also select a specific character or sound for extraction rather than only fixed categories. Separately editable stems introduce a capability beyond producing a convincing final mix."
+      ]
+    },
+    "limits": {
+      "zh": "这是官方发布说明，未披露足够细节供完整复现；主观评测由团队报告，不当作独立验证。作者承认长音频可能漏指令，分轨仍会串音，复杂时间约束及低资源语言仍需改善。",
+      "en": "This official release lacks details for full replication; subjective evaluations are vendor-reported. Acknowledged gaps include missed instructions, stem leakage, complex timing and low-resource languages."
+    },
+    "path": {
+      "zh": "多参考输入 → Separate audio into individual tracks → 长音频与时间戳控制 → Looking ahead 的不足（4 分钟）",
+      "en": "Multi-reference inputs → Separate audio into individual tracks → timing control → Looking ahead limitations (4 minutes)"
+    }
+  },
+  {
     "id": "eva-multilingual-rankings",
     "issue": "2026-12-06",
     "published": "2026-12-02",
