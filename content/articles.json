@@ -1,5 +1,113 @@
 [
   {
+    "id": "teacher-error-transfer",
+    "issue": "2026-12-08",
+    "published": "2026-12-07",
+    "source": "University of Colorado Boulder",
+    "topic": "Training",
+    "minutes": 7,
+    "original": "Imitation Imports a Teacher’s Mistakes; Selection Entrenches the Student’s Own",
+    "url": "https://arxiv.org/html/2612.11691v1",
+    "title": {
+      "zh": "学生模型怎样继承教师的错误？",
+      "en": "How teacher errors travel through post-training"
+    },
+    "intro": {
+      "zh": "研究用自然错误作追踪标记，比较模仿教师推理与筛选学生自身样本的不同影响。",
+      "en": "Natural errors trace different effects of imitating teacher reasoning and selecting student samples."
+    },
+    "body": {
+      "zh": [
+        "作者将教师的错误标签随机保留或纠正，训练配对学生，再用改写后的新题检查错误是否迁移。直接蒸馏可把学生此前未采样到的错误程序带入；按自身样本筛选或奖励的训练，则只能作用于实际采样出来的答案。",
+        "后者也并非免疫错误：教师认可学生已有的错误答案时，会阻止其他正确数据带来的纠正。实验显示整体准确率仍可能上升，因此平均分不能单独揭示这种错误固化。研究覆盖数学应用题、竞赛数学与单函数代码。"
+      ],
+      "en": [
+        "The authors randomize whether natural teacher mistakes remain or are corrected, train paired students, and test rewritten problems. Distillation can transmit erroneous procedures absent from the student's initial samples; selection-based training acts through answers actually sampled.",
+        "Selection is not immune to bad labels: agreement on an existing error can block the correction supplied by other data. Overall accuracy can still improve while these errors persist. Experiments span GSM8K, MATH and single-function code."
+      ]
+    },
+    "limits": {
+      "zh": "主实验以较小或中型教师、1.5B–14B 学生为主，不能直接推广到全部前沿训练。16 次采样未见某个答案不等于其真实概率为零；训练中首次采到后，它仍可能被强化。",
+      "en": "Mostly small/mid-sized teachers and 1.5B–14B students limit generalization. Absence in 16 initial samples is not zero probability; an error can become reinforced after a later rollout reaches it."
+    },
+    "path": {
+      "zh": "Figure 2 → §2 配对实验 → §4 错误固化 → Appendix D Scope；先跳过推导（7 分钟）",
+      "en": "Figure 2 → §2 paired design → §4 entrenchment → Appendix D Scope; skip derivations (7 minutes)"
+    }
+  },
+  {
+    "id": "msa2-hardware-aware-attention",
+    "issue": "2026-12-08",
+    "published": "2026-12-04",
+    "source": "MiniMax",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+    "url": "https://arxiv.org/html/2612.07395v1",
+    "title": {
+      "zh": "少算一些注意力，为什么不一定更快？",
+      "en": "Why fewer attention FLOPs do not guarantee faster execution"
+    },
+    "intro": {
+      "zh": "近期补读：MSA2 同时处理数据搬运、指数运算与索引等待，把稀疏算法对齐到硬件。",
+      "en": "Recent reading: MSA2 targets memory traffic, exponentials and indexing delays together."
+    },
+    "body": {
+      "zh": [
+        "只选少量历史 token，仍可能被显存访问与索引计算拖慢。MSA2 让多个查询头复用同一缓存表示，用矩阵乘法和取最大值进行索引评分，再利用前两层的状态提前选块，把数据预取与先前层计算重叠。",
+        "作者报告，FP8 解码的稀疏注意力内核计算吞吐达到旧版 MSA 的 8 倍；每 token、每层 KV 缓存为 MiniMax-M3 的四分之一。前者是特定配置下的内核 TFLOP/s，不能解释为完整模型回答速度提高 8 倍。"
+      ],
+      "en": [
+        "Selecting fewer tokens can still bottleneck on memory traffic and indexing. MSA2 shares cached representations across query heads, scores blocks with matrix products and maxima, and uses earlier-layer states to prefetch blocks while preceding layers compute.",
+        "The paper reports 8× MSA's FP8 decode sparse-attention kernel TFLOP/s and one-quarter of MiniMax-M3's per-token, per-layer KV cache. The kernel result is not an 8× end-to-end model speedup."
+      ]
+    },
+    "limits": {
+      "zh": "结果依赖模型头配置、低精度实现与定制内核。跨层提前索引需要训练适配，不能直接复用上一层选块；硬件效率和长上下文质量都要分别验证。",
+      "en": "Results depend on head configurations, precision and custom kernels. Lookahead needs training adaptation and is not simple reuse of another layer's selections. Efficiency and long-context quality require separate validation."
+    },
+    "path": {
+      "zh": "§1 → Figure 1 → §3.3 / Figure 4 → §4.1 与 §4.2.4；跳过公式（6 分钟）",
+      "en": "§1 → Figure 1 → §3.3 / Figure 4 → §4.1 and §4.2.4; skip equations (6 minutes)"
+    }
+  },
+  {
+    "id": "snowball-conditional-robot-memory",
+    "issue": "2026-12-08",
+    "published": "2026-12-03",
+    "source": "南京大学 · 蚂蚁集团等",
+    "topic": "Robotics",
+    "minutes": 6,
+    "original": "Robots Should Not Start Over",
+    "url": "https://arxiv.org/html/2612.05284v1",
+    "title": {
+      "zh": "机器人记住动作之前，要先记住动作适用于什么条件",
+      "en": "Robot memories need applicability conditions"
+    },
+    "intro": {
+      "zh": "近期补读：SnowBall 在冻结模型外保存执行证据、条件案例与可修订知识。",
+      "en": "Recent reading: SnowBall stores evidence, conditional cases and revisable knowledge around a frozen model."
+    },
+    "body": {
+      "zh": [
+        "记住一次成功的坐标，不足以保证下一次成功。SnowBall 将原始执行记录、带条件案例和可复用知识分层保存；检索时比较当前姿态与接触几何，必要时重新测量，再决定保留策略还是调整参数。新结果可修订知识，并保留反例证据。",
+        "在四项 RoboDojo 任务的留出设置中，同一控制模型、接口与预算下，固定经验库使任务平均成功率从 27.3% 提升到 35.5%。这是相同任务中新设置的复用实验，不代表任意新任务都能迁移。"
+      ],
+      "en": [
+        "A successful coordinate is not automatically reusable. SnowBall separates execution evidence, conditional cases and reusable knowledge. The frozen controller checks current geometry, requests fresh measurements when needed, and adapts actions; revisions retain conflicting evidence.",
+        "Across held-out settings of four RoboDojo tasks, fixed libraries raise task-averaged success from 27.3% to 35.5% with the same controller, interface and budgets. This tests new settings of existing tasks, not arbitrary task transfer."
+      ]
+    },
+    "limits": {
+      "zh": "经验检索依赖模型判断以及标定深度、几何测量和运动检查。真实机器人试验数量有限；论文中成功试次的 token 节省没有计入失败尝试，不能当作总体成本降低。",
+      "en": "Reuse depends on model judgment, calibrated geometry and motion checks. Real-robot trials are limited; reported token reductions across successful trials exclude failures and do not establish total-cost savings."
+    },
+    "path": {
+      "zh": "Figure 2 → §3.2–3.4 → §4.1.1 固定经验库对照 → §4.2 真机设置（6 分钟）",
+      "en": "Figure 2 → §3.2–3.4 → §4.1.1 fixed-library comparison → §4.2 real-robot setup (6 minutes)"
+    }
+  },
+  {
     "id": "causalbind-structural-prior",
     "issue": "2026-12-07",
     "published": "2026-10-05",
