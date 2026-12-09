@@ -1,5 +1,113 @@
 [
   {
+    "id": "flood-global-local",
+    "issue": "2026-12-09",
+    "published": "2026-12-08",
+    "source": "Google Research · WMO 联合试点",
+    "topic": "Science",
+    "minutes": 6,
+    "original": "Global models, local rivers: our flood forecasting pilot with the WMO",
+    "url": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+    "title": {
+      "zh": "全球洪水预测模型为什么仍需要本地测站？",
+      "en": "Why global flood models still need local gauges"
+    },
+    "intro": {
+      "zh": "跨流域学习可帮助缺少记录的地区，但实时观测、河网连通与本地运行知识仍很重要。",
+      "en": "Cross-basin learning helps data-sparse regions, while local observations and operations remain essential."
+    },
+    "body": {
+      "zh": [
+        "试点模型是 LSTM 神经网络，结合全球天气与流域地理数据，在约 1.5 万个流域上训练。四国机构提供 279 个测站的历史径流数据；加入这些记录后，伙伴测站的中位预测指标 KGE 从 0.57 升至 0.73。KGE 是水文预测指标，不是正确率百分比。",
+        "同一河网上部分测站的数据还可帮助没有记录的河段。但捷克接入实时径流和水库调度信息的本地模型，在 0–1 天提前量上更好；本试点主要测试历史数据加入训练，不能把数据条件不同的比较理解成普遍替代关系。"
+      ],
+      "en": [
+        "The pilot uses an LSTM trained across roughly 15,000 watersheds with weather and catchment data. Four national partners supplied histories from 279 gauges; adding these records raised median partner-gauge KGE from 0.57 to 0.73. KGE is a hydrological skill score, not percentage accuracy.",
+        "Data from connected rivers also helped ungauged reaches. Czechia's operational model, informed by real-time flow and reservoir releases, performed better at 0–1-day leads. The pilot primarily tested historical training data, so information access differs."
+      ]
+    },
+    "limits": {
+      "zh": "这是四国试点复盘，不能保证所有流域都有相同收益。大坝、水库调度与山洪仍需专门处理；格式和坐标等数据标准化甚至比建模耗时，国家机构仍是洪水预警的权威来源。",
+      "en": "Four-country results do not guarantee equal gains everywhere. Managed dams and flash floods need further treatment; data standardization was costly, and national agencies remain authoritative warning providers."
+    },
+    "path": {
+      "zh": "Four national forecasting partners → Local gauges improve forecasts → Where a local operational model performed better → 实际运行要求（6 分钟）",
+      "en": "Four national forecasting partners → Local gauges improve forecasts → local-model comparison → operational requirements (6 minutes)"
+    }
+  },
+  {
+    "id": "specter3-false-negatives",
+    "issue": "2026-12-09",
+    "published": "2026-12-08",
+    "source": "Ai2 / Allen Institute for AI",
+    "topic": "Retrieval",
+    "minutes": 7,
+    "original": "SPECTER3: Embeddings for scientific search and patent retrieval",
+    "url": "https://huggingface.co/blog/allenai/specter3",
+    "title": {
+      "zh": "没有被引用过的论文，就一定是不相关样本吗？",
+      "en": "An uncited paper is not necessarily a negative"
+    },
+    "intro": {
+      "zh": "SPECTER3 将科学检索扩展到全文、段落和专利，并专门处理不完整的相关性标签。",
+      "en": "SPECTER3 expands scientific retrieval while addressing incomplete relevance judgments."
+    },
+    "body": {
+      "zh": [
+        "引用、点击和引用片段只是相关性证据的一部分。团队先用关键词检索寻找难负例，再过滤可能其实相关的候选；评测也用模型比较正负候选，减少把未标注的有用文献当作错误检索的风险。模型结合任务指令、长文本和重排序器蒸馏。",
+        "在 48 个可做完整候选库检索的测试集上，SPECTER3-base 的平均 Recall@100 为 82.4%，其基础模型 Harrier-0.6B 为 79.6%。这是前 100 个结果找回相关文献的比例，和只对短候选列表排序的 nDCG@10 是不同评测。"
+      ],
+      "en": [
+        "Citations, clicks and quoted passages provide incomplete relevance signals. The team mines hard negatives with keyword retrieval, filters likely false negatives, and uses model-assisted positive/negative comparisons in evaluation. Training combines task instructions, long documents and reranker distillation.",
+        "Across 48 full-pool retrieval test sets, SPECTER3-base reports mean Recall@100 of 82.4%, versus 79.6% for its Harrier-0.6B starting model. This measures finding relevant documents among the top 100, distinct from nDCG@10 ranking over short labeled candidate lists."
+      ]
+    },
+    "limits": {
+      "zh": "结果由团队报告，表现随任务变化，标签仍依赖模型辅助判断。长文与逐 token 的 late-interaction 模型增加索引成本；压缩会损失部分质量，不能把高维结果套到任意压缩配置。",
+      "en": "Results are team-reported and task-dependent, with model-assisted relevance labels. Long inputs and late interaction increase costs; compression can reduce quality, so full-size results do not certify every compressed configuration."
+    },
+    "path": {
+      "zh": "Improving training and evaluation → A broader picture of scientific relevance → What the evaluation shows → Build with SPECTER3（7 分钟）",
+      "en": "Improving training and evaluation → A broader picture of scientific relevance → What the evaluation shows → Build with SPECTER3 (7 minutes)"
+    }
+  },
+  {
+    "id": "sadrift-sampling-history",
+    "issue": "2026-12-09",
+    "published": "2026-12-07",
+    "source": "华南理工大学 · 小米 MiLM Plus · RIKEN",
+    "topic": "Generation",
+    "minutes": 6,
+    "original": "Inference-Time Self-Aligned Drift for Few-Step Flow Matching",
+    "url": "https://arxiv.org/html/2612.11580v1",
+    "title": {
+      "zh": "不重新训练，能否改善少步生成的采样误差？",
+      "en": "Improving few-step generation using sampling history"
+    },
+    "intro": {
+      "zh": "SADrift 利用已有速度预测的变化，加上校准噪声，修正粗步长采样。",
+      "en": "SADrift combines changes in past velocity predictions with calibrated stochastic refinement."
+    },
+    "body": {
+      "zh": [
+        "流匹配学习把噪声搬运成数据的速度场。生成步数太少时，每步跨度变大，简单数值近似会丢失部分分布变化；随意加噪声又未必补对。SADrift 用当前速度与历史移动平均的差构造修正，并利用先前扰动的响应校准噪声，无需再训练或增加神经网络调用。",
+        "作者在冻结 SiT-XL/2 的 ImageNet-256 实验中报告，相同 10 次网络求值预算下，Euler 的 FID 从 8.35 降至 3.82。消融显示历史方向修正贡献较大；噪声分支在对应消融设置中带来较小的额外改善。"
+      ],
+      "en": [
+        "Few-step flow matching takes coarse numerical steps that can lose distributional variation; arbitrary noise need not restore it. SADrift corrects drift using current velocity minus its history average and calibrates noise from responses to earlier perturbations, without retraining or extra neural evaluations.",
+        "With frozen SiT-XL/2 on ImageNet-256 at 10 neural evaluations, the authors report Euler FID falling from 8.35 to 3.82. In the component-ablation setting, directed history correction accounts for most of the gain; noise adds a smaller improvement."
+      ]
+    },
+    "limits": {
+      "zh": "FID 衡量分布差异，不能解释成每张图的质量提升百分比。理论保证限于无引导线性流匹配的局部 Euler 步，不能直接覆盖所有实验求解器；历史与扰动还占额外内存，没有额外网络调用也不等于零成本。",
+      "en": "FID is not a per-image quality percentage. Theory covers local Euler steps under unguided linear flow matching, not every tested solver. History and perturbations require memory; no extra neural calls does not mean zero overhead."
+    },
+    "path": {
+      "zh": "§1 → §3.2 方法直觉 / Algorithm 1 → §4.1–4.3 与 Table 1、3 → Limitations；跳过证明（6 分钟）",
+      "en": "§1 → §3.2 / Algorithm 1 → §4.1–4.3 and Tables 1, 3 → Limitations; skip proofs (6 minutes)"
+    }
+  },
+  {
     "id": "teacher-error-transfer",
     "issue": "2026-12-08",
     "published": "2026-12-07",
