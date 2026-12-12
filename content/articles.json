@@ -1,5 +1,113 @@
 [
   {
+    "id": "latent-knowledge-evidence",
+    "issue": "2026-12-12",
+    "published": "2026-12-10",
+    "source": "National University of Singapore · NExT++",
+    "topic": "Evaluation",
+    "minutes": 7,
+    "original": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+    "url": "https://arxiv.org/html/2612.17246v1",
+    "title": {
+      "zh": "答不出来，就代表模型不知道吗？",
+      "en": "Does a failed answer mean the model does not know?"
+    },
+    "intro": {
+      "zh": "这篇综述区分答出知识、读出内部信息，以及证明模型真正使用了信息。",
+      "en": "A review separates eliciting an answer, decoding internal information and demonstrating its use."
+    },
+    "body": {
+      "zh": [
+        "同一事实换个问法可能由错变对；答对视觉问题，也可能只是依靠文字线索。作者建议在信息条件可比时改变提问，并用探针检查内部状态能否读出答案。",
+        "探针是额外训练的读取器，它可能自己学会部分任务；要判断某个信号是否参与决策，还需干预与对照。迁移知识后，应检查新样本表现、是否仍依赖供体模型，以及原有能力是否保留。"
+      ],
+      "en": [
+        "A paraphrase may recover a missed fact; a correct visual answer may rely on text instead of the image. The review compares access conditions and probes that decode internal states.",
+        "A trained probe can learn part of the task itself. Interventions and controls test a signal's role. Transfer evaluations should check new inputs, dependence on the donor and retained capabilities."
+      ]
+    },
+    "limits": {
+      "zh": "这是证据框架综述，不是一个统一实验的新结论。读得出信息不等于模型原本用到了它；不同研究的任务、监督与访问权限不同，不能直接比较分数。",
+      "en": "This is a review, not one unified experiment. Decodability does not establish original causal use; tasks, supervision and access differ across studies."
+    },
+    "path": {
+      "zh": "§1 → §3.2、3.5 → §6.4；先跳过文献表与推导（7 分钟）",
+      "en": "§1 → §§3.2, 3.5 → §6.4; skip literature tables and derivations (7 minutes)"
+    }
+  },
+  {
+    "id": "qwen-svg-code-modalities",
+    "issue": "2026-12-12",
+    "published": "2026-12-09",
+    "source": "Alibaba · Qwen-Image Team",
+    "topic": "Multimodal",
+    "minutes": 6,
+    "original": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+    "url": "https://arxiv.org/html/2612.15631v1",
+    "title": {
+      "zh": "图像、视频和声音，都可以生成一份代码吗？",
+      "en": "Can images, video and sound share one code document?"
+    },
+    "intro": {
+      "zh": "近期补读：Qwen-SVG 用可执行代码统一输出，让渲染参数可被直接编辑。",
+      "en": "Recent reading: Qwen-SVG unifies outputs as executable code with editable rendering parameters."
+    },
+    "body": {
+      "zh": [
+        "图像由 SVG 路径和渐变绘制，视频给对象添加关键帧，文字保存为字符或字形轮廓。声音则分成重叠短帧，用改进离散余弦变换的量化系数与频带能量表示，再由 JavaScript 解码合成。",
+        "报告展示九种生成任务，包括文字生成图像、参考图生成动画，以及音画联合生成。值得了解的是表示方式的改变：编辑对象路径、时间或频率系数，都能对应到输出中的具体变化。"
+      ],
+      "en": [
+        "SVG paths and gradients draw images; keyframes animate objects; characters or outlines render text. Audio uses quantized modified-discrete-cosine-transform coefficients and band energies, synthesized by a JavaScript decoder.",
+        "Nine demonstrated tasks include text-to-image, image-conditioned animation and joint audiovisual generation. The representation exposes editable geometry, timing and acoustic parameters."
+      ]
+    },
+    "limits": {
+      "zh": "报告以表示说明和示例为主，缺少系统的质量、速度与成本对比；不能据此认定它优于像素或潜空间生成。音频系数可解释为频率分量，也不等于具备词语层面的语义。",
+      "en": "The report emphasizes representations and examples rather than systematic quality, speed or cost comparisons. It does not establish superiority over pixel or latent generation; frequency coefficients are not word-level semantics."
+    },
+    "path": {
+      "zh": "Figure 2 → §3.1、3.3 → §4.8–4.9 示例；跳过公式（6 分钟）",
+      "en": "Figure 2 → §§3.1, 3.3 → §§4.8–4.9 examples; skip equations (6 minutes)"
+    }
+  },
+  {
+    "id": "retina-ai-last-mile",
+    "issue": "2026-12-12",
+    "published": "2026-12-11",
+    "source": "Google Research · Yossi Matias",
+    "topic": "Science",
+    "minutes": 5,
+    "original": "10 years: From a landmark paper to one million AI eye screenings",
+    "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+    "title": {
+      "zh": "眼底筛查 AI，从论文到百万次筛查走了十年",
+      "en": "A decade from a retinal AI paper to a million screenings"
+    },
+    "intro": {
+      "zh": "最新复盘：准确率之外，本地验证、拍摄质量与转诊安排决定医疗 AI 的实际用途。",
+      "en": "A new retrospective highlights local validation, imaging quality and referral pathways."
+    },
+    "body": {
+      "zh": [
+        "早期模型用带眼科医生标注的眼底照片训练卷积网络，识别需转诊的糖尿病视网膜病变。Google 报告，合作伙伴现已在印度、泰国和澳大利亚完成超过百万次 AI 辅助筛查。",
+        "文章强调不同地区需要适配设备、网络与人群，并培训拍摄人员减少无法判读的图像。农村筛查中心接入远程眼科咨询，使被提示有风险的人能及时获得专科评估。"
+      ],
+      "en": [
+        "The original convolutional network learned from ophthalmologist-graded retinal photos to identify referable diabetic retinopathy. Google reports over a million partner-delivered AI-assisted screenings in India, Thailand and Australia.",
+        "Deployment requires local population validation, camera and connectivity adaptation, and operator training. Rural centers integrate teleophthalmology so flagged patients can obtain specialist assessment."
+      ]
+    },
+    "limits": {
+      "zh": "这是团队的部署复盘；筛查次数不能直接证明减少了多少失明。文中部分临床验证与实施研究是链接引用，本次未能读取 Nature Medicine 全文，不把这些研究当作已独立复核。",
+      "en": "This is a team retrospective. Screening volume does not quantify prevented blindness. Linked clinical studies are cited by the blog; the Nature Medicine full text was inaccessible and was not independently reviewed here."
+    },
+    "path": {
+      "zh": "From a research paper → A responsible, local, partner-led approach，重点看拍摄质量与后续就医（5 分钟）",
+      "en": "From a research paper → A responsible, local, partner-led approach; focus on image quality and continuity of care (5 minutes)"
+    }
+  },
+  {
     "id": "flood-global-local",
     "issue": "2026-12-09",
     "published": "2026-12-08",
