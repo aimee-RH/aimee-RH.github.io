@@ -1,5 +1,113 @@
 [
   {
+    "id": "wm4vla-execution-foresight",
+    "issue": "2026-12-13",
+    "published": "2026-12-10",
+    "source": "清华大学 · 北京大学 · Velabot AI",
+    "topic": "Robotics",
+    "minutes": 6,
+    "original": "Real-Time VLAs with World Model Foresight",
+    "url": "https://arxiv.org/html/2612.17132v1",
+    "title": {
+      "zh": "机器人行动时，看到的画面已经过期怎么办？",
+      "en": "Forecasting what a robot will see when its action starts"
+    },
+    "intro": {
+      "zh": "近期补读：WM4VLA 预测下一段动作开始时的画面，缓解模型推理造成的感知滞后。",
+      "en": "Recent reading: WM4VLA forecasts execution-time images to reduce stale perception."
+    },
+    "body": {
+      "zh": [
+        "视觉—语言—动作模型根据画面与指令规划动作，但推理期间物体仍在移动。WM4VLA 根据已确定的动作及所需提前量，直接预测执行时刻的图像，再让策略模型规划下一段动作。",
+        "团队通过少步蒸馏、轻量编码器和编译等组合，将 RTX 4090 上世界模型的图像到图像延迟降至 31.3 毫秒。真实传送带抓取实验每种方法做 50 次，成功率为 62%，RTC 基线为 52%。"
+      ],
+      "en": [
+        "A VLA plans from images and instructions while objects keep moving during inference. WM4VLA forecasts the image at the next action boundary, conditioned on committed actions and the required horizon.",
+        "Distillation, lightweight encoding and compilation reduce world-model image-to-image latency to 31.3 ms on an RTX 4090. In 50 real conveyor-picking trials per method, it succeeds in 62%, versus RTC's 52%."
+      ]
+    },
+    "limits": {
+      "zh": "31.3 毫秒不是整个机器人控制链的总延迟；真机结果来自单一任务的小规模测试。额外模型增加显存需求，单帧输入难以直接判断独立运动物体的速度，长时间预测仍会出错。",
+      "en": "31.3 ms is not total control-loop latency. Real-world evidence is one small task study. The extra model costs memory; a single frame limits velocity perception and longer forecasts remain error-prone."
+    },
+    "path": {
+      "zh": "Figure 1 → §4.1–4.2 → Table 3 → §6；跳过推导（6 分钟）",
+      "en": "Figure 1 → §§4.1–4.2 → Table 3 → §6; skip derivations (6 minutes)"
+    }
+  },
+  {
+    "id": "swarm-equal-budget-evidence",
+    "issue": "2026-12-13",
+    "published": "2026-12-11",
+    "source": "Hugging Face · Ben Burtenshaw / Kashif Rasul",
+    "topic": "Evaluation",
+    "minutes": 7,
+    "original": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+    "url": "https://huggingface.co/blog/training-swarms-part-2",
+    "title": {
+      "zh": "多 Agent 有效，还是只是花了更多计算？",
+      "en": "Does communication help, or merely spend more compute?"
+    },
+    "intro": {
+      "zh": "用相同生成预算和隐藏消息板对照，分离更多尝试与真正的信息共享。",
+      "en": "Equal generation budgets and a hidden-board control separate extra attempts from information sharing."
+    },
+    "body": {
+      "zh": [
+        "文章比较单个求解器、四个独立模型投票，以及共享事实后再投票的团队。pass@4 表示四次独立尝试只要一次正确就计成功，是事后借助答案键计算的参考，不是实际选答案的方法。",
+        "作者自己的四位量化 Qwen3-4B 实验使用 60 道保留测试题。在较大预算、线索分散的设置中，事实共享比独立投票多解对 10 题，净增 16.7 个百分点；隐藏共享板后再比较，可检查读取消息本身的作用。"
+      ],
+      "en": [
+        "The post compares one solver, four independent votes and a facts-sharing team under equal generation caps. Pass@4 credits any correct independent attempt; it uses an answer key after the run rather than a deployable selector.",
+        "Its own 4-bit Qwen3-4B test uses 60 held-out questions. With split clues at the larger cap, fact sharing solves ten more than voting, a net 16.7-point gain. Hiding the board controls for message generation without receipt."
+      ]
+    },
+    "limits": {
+      "zh": "小模型、选择题与极短预算限制推广；文中引用论文的大规模结果和作者笔记本实验应区分。生成 token 相同不保证总输入开销或实际等待时间相同，不能据此断言多 Agent 普遍更强或更快。",
+      "en": "Small models, multiple-choice tasks and tight caps limit generalization. Cited paper results differ from the authors' laptop experiment. Equal generated tokens do not equate input costs or wall-clock latency."
+    },
+    "path": {
+      "zh": "What’s the baseline → How the comparison works → What did communication achieve；跳过安装步骤（7 分钟）",
+      "en": "What’s the baseline → How the comparison works → What did communication achieve; skip installation (7 minutes)"
+    }
+  },
+  {
+    "id": "s3ream-data-movement-limits",
+    "issue": "2026-12-13",
+    "published": "2026-12-11",
+    "source": "Hugging Face · Mathieu Morlon",
+    "topic": "Infrastructure",
+    "minutes": 5,
+    "original": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+    "url": "https://huggingface.co/blog/hf-s3ream",
+    "title": {
+      "zh": "搬运 PB 级模型数据，瓶颈可能是文件数量",
+      "en": "At petabyte scale, file count can be the bottleneck"
+    },
+    "intro": {
+      "zh": "训练基础设施补读：hf-s3ream 用并行流式复制和自适应并发搬运数据集与检查点。",
+      "en": "Training-infrastructure reading: parallel streaming and adaptive concurrency move datasets and checkpoints."
+    },
+    "body": {
+      "zh": [
+        "一个规划任务分配文件范围，多个复制任务直接在云端读写，避免经由个人电脑。它根据吞吐变化调整并发，收益停止增长时减少任务；Xet 分块存储避免重复上传已有块。",
+        "作者报告将 1,017 TiB、1,170 万个文件在 5 小时 40 分钟内复制完成。大量小文件会碰到文件登记速率限制，因此增加机器不一定提速；该测试中的约千文件每秒速率是观测值。"
+      ],
+      "en": [
+        "A planner distributes file ranges to cloud copiers and adjusts concurrency when throughput saturates. Xet chunking avoids uploading stored chunks again.",
+        "The author reports copying 1,017 TiB across 11.7 million files in 5 hours 40 minutes. Small files can hit file-registration throughput, so extra copiers need not help. The roughly 1,000-files/s limit is a measured result."
+      ]
+    },
+    "limits": {
+      "zh": "单次测试速度不能外推到任意存储桶。末尾验证对比文件名称和大小，不做内容校验和；持续覆盖源文件不适合此流程。Jobs 成本也不包含 AWS 出站、请求及目标存储费用。",
+      "en": "One run does not predict every bucket. Verification compares names and sizes, not content checksums; overwriting sources are unsuitable. Jobs charges exclude AWS egress, requests and destination storage."
+    },
+    "path": {
+      "zh": "One petabyte from S3 → How it works → Limits → What it costs（5 分钟）",
+      "en": "One petabyte from S3 → How it works → Limits → What it costs (5 minutes)"
+    }
+  },
+  {
     "id": "latent-knowledge-evidence",
     "issue": "2026-12-12",
     "published": "2026-12-10",
