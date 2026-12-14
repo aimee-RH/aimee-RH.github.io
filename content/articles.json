@@ -1,5 +1,113 @@
 [
   {
+    "id": "gpu-idle-host-sync",
+    "issue": "2026-12-14",
+    "published": "2026-12-13",
+    "source": "Hugging Face · Tarek Ziadé",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "Is your GPU hungry? Finding idle time in Transformers using noiseless VMs",
+    "url": "https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme",
+    "title": {
+      "zh": "GPU 为什么算得很快，却仍在等 Python？",
+      "en": "Why a fast GPU can still wait for Python"
+    },
+    "intro": {
+      "zh": "用稳定基准与 CPU/GPU 时间线，寻找模型生成过程中被同步操作排空的工作队列。",
+      "en": "Stable benchmarks and host/device traces reveal queues drained by synchronization."
+    },
+    "body": {
+      "zh": [
+        "CPU 应提前把下一步计算排进 GPU 队列。读取 GPU 张量结果的同步操作会让 CPU 等待，随后 GPU 又在等待 Python 准备下一步；只看 CPU 热点容易漏掉这段设备空闲。",
+        "作者在 A10G 上编译运行 Gemma-3-1B，将停止检查延后到下一步读取，使 GPU 空闲占比从 29% 降到 14%，端到端延迟降低 15.2%；GPU 每 token 的实际忙碌时间没有改变。"
+      ],
+      "en": [
+        "The host should queue the next kernels before the GPU finishes. Synchronizing to read device results stalls the host, then leaves the GPU waiting for Python; CPU hotspots alone obscure this idle interval.",
+        "For compiled Gemma-3-1B on A10G, deferring stop checks reduces GPU idle share from 29% to 14% and end-to-end latency by 15.2%, without changing device busy time per token."
+      ]
+    },
+    "limits": {
+      "zh": "结果针对特定模型、硬件与编译配置，不能直接套到所有推理。作者用注入小幅减速来验证测量灵敏度；低噪声主机调优包含关闭安全功能，只适用于专用基准环境。",
+      "en": "Results depend on model, hardware and compilation. Injected slowdowns validate sensitivity. Host tuning disables security features and belongs only on dedicated benchmark machines."
+    },
+    "path": {
+      "zh": "Detecting a hungry GPU → Timeline → Two syncs per token；先跳过主机设置命令（6 分钟）",
+      "en": "Detecting a hungry GPU → Timeline → Two syncs per token; skip host setup commands (6 minutes)"
+    }
+  },
+  {
+    "id": "sc-dllm-continuous-refinement",
+    "issue": "2026-12-14",
+    "published": "2026-12-10",
+    "source": "National University of Singapore",
+    "topic": "Architecture",
+    "minutes": 6,
+    "original": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
+    "url": "https://arxiv.org/html/2612.16310v1",
+    "title": {
+      "zh": "生成文字时，可以先保留尚未定稿的连续状态吗？",
+      "en": "Keeping unfinished token predictions in continuous states"
+    },
+    "intro": {
+      "zh": "近期补读：SC-dLLM 从已有自回归模型出发，让同一文本块中的位置一起迭代修正。",
+      "en": "Recent reading: SC-dLLM adapts an autoregressive model to refine positions together within a block."
+    },
+    "body": {
+      "zh": [
+        "每块从 MASK 开始，尚未确定的位置保留连续向量并继续修正，高置信度预测则提前定为离散 token，为其余位置提供上下文。训练同时覆盖遮罩输入、连续中间状态与已完成的文字。",
+        "7B 模型额外使用约 11 亿训练 token。在单 H200、阈值 0.9 的代码测试中，相对 Fast-dLLM v2，HumanEval Plus 与 MBPP Plus 得分分别高 1.83、8.47 点，吞吐分别为其 1.27、1.14 倍。"
+      ],
+      "en": [
+        "Each block starts from masks. Unresolved positions retain continuous vectors for refinement, while confident predictions become discrete tokens and provide context. Training covers masks, interior states and completed text.",
+        "The 7B conversion uses about 1.1B extra training tokens. At threshold 0.9 on one H200, it exceeds Fast-dLLM v2 by 1.83/8.47 points on HumanEval Plus/MBPP Plus, with 1.27×/1.14× throughput."
+      ]
+    },
+    "limits": {
+      "zh": "提前定稿需要权衡质量和速度：阈值提高到 1.0 时，部分得分改善但吞吐低于 Fast-dLLM v2。比较限于论文所测模型、任务与生成设置，尚不代表全面替代逐 token 生成。",
+      "en": "Early commitment trades quality for speed. At threshold 1.0 some scores improve but throughput falls below Fast-dLLM v2. Tested models, tasks and generation settings do not establish universal superiority over autoregression."
+    },
+    "path": {
+      "zh": "Figure 1 → §3.3 → §4.5；跳过随机微分方程（6 分钟）",
+      "en": "Figure 1 → §3.3 → §4.5; skip stochastic differential equations (6 minutes)"
+    }
+  },
+  {
+    "id": "flashprove-model-provenance",
+    "issue": "2026-12-14",
+    "published": "2026-11-02",
+    "source": "Anthropic · EPFL 等联合团队",
+    "topic": "Safety",
+    "minutes": 6,
+    "original": "Progress on provable inference for large language models",
+    "url": "https://www.anthropic.com/research/provable-inference",
+    "title": {
+      "zh": "怎样验证服务商真的用了你指定的模型？",
+      "en": "Verifying that a response came from the committed model"
+    },
+    "intro": {
+      "zh": "基础补课：FlashProve 用密码学证明把输出绑定到已承诺的模型权重，同时隐藏权重本身。",
+      "en": "Foundation reading: FlashProve binds outputs to committed weights using cryptographic proofs."
+    },
+    "body": {
+      "zh": [
+        "服务商先发布权重承诺，之后为指定输入和输出生成证明。用户无需取得权重或重新运行大模型，就可验证被检查 token 符合承诺模型的计算。它证明计算来源，不保证回答符合事实。",
+        "系统利用 MoE 只激活少量专家的结构降低证明工作，批量处理完成的请求，并提供 Lean 形式化协议及验证器。作者测试中，生成证明仍消耗约普通推理 70–95 倍的 GPU 时间。"
+      ],
+      "en": [
+        "A provider commits to weights and later proves checked input/output computations. A user verifies without obtaining weights or rerunning the model. This establishes computation provenance, not factual truth.",
+        "FlashProve exploits sparse MoE execution, batches completed requests and supplies a Lean protocol and verifier. Reported proving costs remain roughly 70–95 times ordinary inference GPU time."
+      ]
+    },
+    "limits": {
+      "zh": "研究原型仅证明整数版本、贪心解码及至多 1,024-token 上下文；不直接覆盖浮点或随机采样。快速 C++ 验证器没有同等形式化保证；形式声明与实现的一致性仍需审计。",
+      "en": "The prototype proves an integer model with greedy decoding and up to 1,024-token context, not arbitrary floating-point or sampled outputs. The fast C++ verifier lacks the same formal guarantee; specifications and implementations still require audits."
+    },
+    "path": {
+      "zh": "Executive summary → Our system / Guarantees → Limitations；跳过政策情景（6 分钟）",
+      "en": "Executive summary → Our system / Guarantees → Limitations; skip policy scenarios (6 minutes)"
+    }
+  },
+  {
     "id": "wm4vla-execution-foresight",
     "issue": "2026-12-13",
     "published": "2026-12-10",
