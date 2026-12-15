@@ -1,5 +1,113 @@
 [
   {
+    "id": "weathernext-ensemble-port",
+    "issue": "2026-12-15",
+    "published": "2026-12-14",
+    "source": "Hugging Face · WeatherNext 社区 / Google DeepMind 模型",
+    "topic": "Science",
+    "minutes": 6,
+    "original": "Forecasting weather with 🤗 Transformers",
+    "url": "https://huggingface.co/blog/huggingface/forecasting-weather-with-transformers",
+    "title": {
+      "zh": "天气 AI 为什么要预测许多种未来？",
+      "en": "Why weather AI generates many possible futures"
+    },
+    "intro": {
+      "zh": "WeatherNext 2 的 PyTorch 移植展示集合预报、风险阈值和新气象变量的微调。",
+      "en": "A PyTorch port demonstrates ensemble forecasts, threshold risks and adaptation to new variables."
+    },
+    "body": {
+      "zh": [
+        "模型把相隔六小时的天气网格映射到地球三角网格，在网格上交换信息后再输出天气场。不同随机向量生成不同成员；把每个成员的预测继续反馈，形成多条未来轨迹。",
+        "示例用 32 个成员统计风速超过阈值的比例，还演示添加海浪高度变量的微调。理解这种表示有助于区分平均预报、成员分歧和极端事件风险；示例使用 1° Mini，完整模型为 0.25°。"
+      ],
+      "en": [
+        "Weather grids six hours apart map to a triangular Earth mesh, exchange information and decode back to weather fields. Random vectors produce ensemble members that roll forward into different trajectories.",
+        "A 32-member example counts wind-threshold exceedances; another adapts the model to wave height. Mean forecasts, disagreement and extreme-event risk are distinct summaries. Examples use the 1° Mini checkpoint, versus 0.25° full models."
+      ]
+    },
+    "limits": {
+      "zh": "成员占比是有限集合的估计，分歧大小本身不保证概率已校准。AI 初始条件仍依赖物理分析系统；海浪微调还改变原有天气变量，部分变量误差变大，不能只看新任务收益。",
+      "en": "Finite ensemble fractions and spread do not alone establish calibration. Initialization still depends on physical analysis systems. Wave adaptation changes existing weather fields and worsens some errors, requiring retention checks."
+    },
+    "path": {
+      "zh": "Why AI weather models matter → Predicting a hurricane → Technical details → 微调 Results；跳过绘图代码（6 分钟）",
+      "en": "Why AI weather models matter → Predicting a hurricane → Technical details → fine-tuning Results; skip plotting code (6 minutes)"
+    }
+  },
+  {
+    "id": "proginf-generated-checks",
+    "issue": "2026-12-15",
+    "published": "2026-12-14",
+    "source": "IBM Research",
+    "topic": "Evaluation",
+    "minutes": 7,
+    "original": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+    "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+    "title": {
+      "zh": "把请求编译成会检查、会局部重试的程序",
+      "en": "Compiling requests into programs with checks and local repair"
+    },
+    "intro": {
+      "zh": "ProgInf 训练程序生成器，把可计算约束和模型判断加入回答流程。",
+      "en": "ProgInf trains a program generator to combine computable constraints and model judgments."
+    },
+    "body": {
+      "zh": [
+        "生成器用 LoRA 学习编写 Python/Mellea 程序，执行器使用未加该适配器的 Granite 模型。字数、格式等用代码检查，语义要求可交给模型判断；失败时在预算内只重试相关调用。",
+        "IBM 报告，七项指令遵循测试的平均分相对直接回答提高 4.7 点（3B）和 5.3 点（8B）。最终答案由独立基准评判，程序自己的检查不是唯一成绩依据。"
+      ],
+      "en": [
+        "A LoRA-trained generator writes Python/Mellea programs; the executor uses Granite without that adapter. Code checks count and format constraints, model judgments assess semantics, and failed calls receive budgeted local retries.",
+        "IBM reports mean gains of 4.7 points at 3B and 5.3 at 8B across seven instruction-following tests. Native benchmark scoring evaluates final answers independently of generated checks."
+      ]
+    },
+    "limits": {
+      "zh": "生成程序可能遗漏或误解要求，重试预算耗尽也可能仍不合格。收益并非所有指标都上升；局部修复的 token 比较不等于延迟比较，不能把“自验证”当作正确性保证。",
+      "en": "Generated checks can omit or misread requirements, and exhausted retries may return failures. Some metrics decline. Token comparisons do not establish latency gains; self-verification is not a correctness guarantee."
+    },
+    "path": {
+      "zh": "How Programmatic Inference works → Table 2 → The contribution of local repair → Training the Program Generator（7 分钟）",
+      "en": "How Programmatic Inference works → Table 2 → The contribution of local repair → Training the Program Generator (7 minutes)"
+    }
+  },
+  {
+    "id": "noa-streaming-ctc-design",
+    "issue": "2026-12-15",
+    "published": "2026-12-08",
+    "source": "Aizip",
+    "topic": "Multimodal",
+    "minutes": 5,
+    "original": "Noa: Tiny and Mighty Speech Recognition for the Edge",
+    "url": "https://aizip.ai/news/noa-tiny-and-mighty-speech-recognition-for-the-edge",
+    "title": {
+      "zh": "端侧语音识别为什么可以不使用自回归解码器？",
+      "en": "On-device speech recognition without an autoregressive decoder"
+    },
+    "intro": {
+      "zh": "近期技术补读：Noa 通过流式编码、CTC、小词表与分阶段训练压缩运行成本。",
+      "en": "Recent technical reading: Noa combines streaming encoding, CTC, small vocabularies and curriculum training."
+    },
+    "body": {
+      "zh": [
+        "Conformer 风格编码器处理分块音频和有界历史，CTC 逐帧预测 token 或空白，合并重复后输出文本。没有逐 token 的自回归解码器；小词表也减少了每帧输出层的计算。",
+        "训练从干净朗读逐步加入复杂及网络音频，并回放部分早期干净数据来减少遗忘。作者报告 Noa-en-tiny 的 30M 参数经 INT8 量化约占 30 MB，面向资源有限的端侧设备。"
+      ],
+      "en": [
+        "A Conformer-style encoder processes audio chunks with bounded history. CTC predicts framewise tokens or blanks and collapses repeats, avoiding autoregressive decoding. A small vocabulary reduces per-frame output-layer work.",
+        "Training progresses from clean speech to harder web audio, replaying clean data to reduce forgetting. The authors report roughly 30 MB for the 30M-parameter Noa-en-tiny in INT8."
+      ]
+    },
+    "limits": {
+      "zh": "CTC 缺少内置语言模型，罕见词和声学歧义仍有取舍，也不保证零幻觉。处理速度与出字等待时间不同；NPU 结果由厂商报告，量化对准确率的完整影响留待后续说明。",
+      "en": "CTC lacks a built-in language model and trades off rare-word or acoustic ambiguity handling; it does not guarantee zero hallucinations. Processing speed differs from display latency. NPU results are vendor-reported, with fuller quantization accuracy analysis deferred."
+    },
+    "path": {
+      "zh": "Building Noa → The Tokenizer → Training: A Progressive Curriculum from Clean to Wild；跳过产品宣传（5 分钟）",
+      "en": "Building Noa → The Tokenizer → Training: A Progressive Curriculum from Clean to Wild; skip promotional sections (5 minutes)"
+    }
+  },
+  {
     "id": "gpu-idle-host-sync",
     "issue": "2026-12-14",
     "published": "2026-12-13",
