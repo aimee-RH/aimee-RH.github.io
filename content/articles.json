@@ -1,5 +1,113 @@
 [
   {
+    "id": "kumo-tables-as-modality",
+    "issue": "2026-12-16",
+    "published": "2026-12-15",
+    "source": "NVIDIA · Kumo-Labs · Stanford InfoLab 合作",
+    "topic": "Architecture",
+    "minutes": 6,
+    "original": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+    "title": {
+      "zh": "让表格成为一种输入模态，而不只是长文本",
+      "en": "Treating tables as a modality instead of long text"
+    },
+    "intro": {
+      "zh": "TLP 将表格编码器的统计表示与列说明、任务规则等文本结合进行分类。",
+      "en": "TLP combines a tabular encoder's statistical representation with column descriptions and task rules."
+    },
+    "body": {
+      "zh": [
+        "表格模型先读取带标签样本和待预测行，再把查询表示投影成少量 LLM token。语言模型同时读取列说明与任务背景，最后输出类别。表格行数增加不会直接增加这部分语言上下文，但表格编码仍有计算成本。",
+        "团队用合成表格与说明训练两种模型协作，并在 31 个分类数据集上比较。作者报告，文本背景在标签样本很少时尤其有帮助；样本增多后，相对单独表格模型的优势缩小。"
+      ],
+      "en": [
+        "A tabular model reads labeled examples and query rows, projecting query representations into a few LLM tokens. Text supplies column meanings and task context. More rows do not directly enlarge those LLM tokens, but tabular encoding still costs compute.",
+        "Training aligns the components using synthetic tables and descriptions. Across 31 classification datasets, the authors report particularly useful gains with few labels; advantages over the tabular component narrow with more rows."
+      ]
+    },
+    "limits": {
+      "zh": "当前模型只训练分类，最多十类；主要实验要求上下文中每类至少有一个样本，并提供表格和列说明。结果依赖验证集优化过的提示，不能外推为任意表格问答或回归能力。",
+      "en": "Training covers classification up to ten classes. Main evaluations include every class in context and require table/column descriptions. Validation-tuned prompts and task scope limit claims about arbitrary table QA or regression."
+    },
+    "path": {
+      "zh": "How Kumo-Labs TLP Works → How … was Trained → Performance → Limitations（6 分钟）",
+      "en": "How Kumo-Labs TLP Works → Training → Performance → Limitations (6 minutes)"
+    }
+  },
+  {
+    "id": "diffusersjs-browser-kernels",
+    "issue": "2026-12-16",
+    "published": "2026-12-15",
+    "source": "Hugging Face · Joshua / Xenova",
+    "topic": "Infrastructure",
+    "minutes": 5,
+    "original": "Introducing Diffusers.js: local image, video and music generation in your browser",
+    "url": "https://huggingface.co/blog/diffusersjs",
+    "title": {
+      "zh": "浏览器能直接运行图像、视频和音乐生成模型吗？",
+      "en": "Running diffusion models directly in the browser"
+    },
+    "intro": {
+      "zh": "Diffusers.js 用原始权重格式和定制 WebGPU 内核，把受支持的生成管线带到本地浏览器。",
+      "en": "Diffusers.js combines original checkpoint formats and custom WebGPU kernels for local generation."
+    },
+    "body": {
+      "zh": [
+        "每个模型直接用 JavaScript 实现，通过 WebGPU 在本机运行；首次下载权重后可从浏览器缓存加载。管线支持 LoRA、调度器和分组件卸载，覆盖选定的图像、视频与音乐模型。",
+        "作者在 M4 Max 上比较预热后的单步去噪：多数受测模型与 PyTorch/MPS 接近，部分稍快。这个比较排除了下载、模型加载、着色器编译、提示编码和输出解码，不能解释成整个首次生成同样快。"
+      ],
+      "en": [
+        "JavaScript model implementations use WebGPU locally, cache downloaded weights and support LoRAs, schedulers and component offloading for curated image, video and music pipelines.",
+        "On M4 Max, the authors report warmed-up denoising-step performance near PyTorch/MPS for most tested models. Measurements exclude downloads, loading, shader compilation, prompt encoding and decoding, rather than timing complete first-use generation."
+      ]
+    },
+    "limits": {
+      "zh": "预览版只接受明确支持的仓库，首次下载通常数 GB；浏览器无法报告可用显存。最快内核的测试开启了实验性 WebGPU 功能，设备与浏览器差异会影响结果；每条管线一次只运行一个调用。",
+      "en": "The preview accepts only listed repositories, needs gigabyte-scale initial downloads and cannot query available GPU memory. Fastest-kernel tests enable experimental WebGPU features; devices vary and each pipeline runs one call at a time."
+    },
+    "path": {
+      "zh": "From Transformers.js → Performance 及脚注 → Features → Limitations；跳过长提示和演示代码（5 分钟）",
+      "en": "From Transformers.js → Performance and footnotes → Features → Limitations; skip long prompts and demos (5 minutes)"
+    }
+  },
+  {
+    "id": "openocrv2-task-specific-labels",
+    "issue": "2026-12-16",
+    "published": "2026-12-11",
+    "source": "复旦大学 · Institute of Trustworthy Embodied AI",
+    "topic": "Multimodal",
+    "minutes": 7,
+    "original": "OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems",
+    "url": "https://arxiv.org/html/2612.19433v1",
+    "title": {
+      "zh": "文字读法有分歧，检测位置仍能成为训练数据",
+      "en": "Disputed text can still supply localization supervision"
+    },
+    "intro": {
+      "zh": "近期补读：OpenOCRv2 按任务分别保留定位与识别监督，并提供速度和准确率不同的两条管线。",
+      "en": "Recent reading: OpenOCRv2 curates localization and recognition labels separately."
+    },
+    "body": {
+      "zh": [
+        "两个专用 OCR 系统与一个视觉语言模型共同标注图像，先按几何位置对齐文字实例。只有达到文本共识的裁剪用于识别训练；缺少共识但有效的位置仍可训练检测器，避免难读文字被误作背景。",
+        "系统把约 9M 参数检测器与 AR 或 CTC 识别器组合。作者在 35 项任务的专用 OCR 比较中报告，AR 管线有 29 项位居前三；CTC 较快但部分识别任务分数下降，体现明确取舍。"
+      ],
+      "en": [
+        "Two dedicated OCR systems and one VLM annotate images and align text instances geometrically. Consensus transcriptions train recognition; valid regions without transcription consensus can still supervise detection rather than becoming background.",
+        "A roughly 9M detector pairs with AR or CTC recognition. In the authors' dedicated-OCR comparison, AR ranks top three on 29 of 35 tasks. CTC is faster but sacrifices some recognition scores."
+      ]
+    },
+    "limits": {
+      "zh": "整页阅读顺序、重复检测仍会导致错误；词级边界由行级预测插值而来，字宽不均时可能不准。多个标注器共识也不等于人工真值，基准排名不能直接代表任意文档解析任务。",
+      "en": "Reading order and duplicate regions remain errors. Word boxes interpolated from lines can be imprecise. Annotator consensus is not human ground truth, and benchmark ranks do not certify arbitrary document parsing."
+    },
+    "path": {
+      "zh": "Figure 3 → §2.2–2.4 → §4.6 → Appendix G；跳过大结果表（7 分钟）",
+      "en": "Figure 3 → §§2.2–2.4 → §4.6 → Appendix G; skip large result tables (7 minutes)"
+    }
+  },
+  {
     "id": "weathernext-ensemble-port",
     "issue": "2026-12-15",
     "published": "2026-12-14",
