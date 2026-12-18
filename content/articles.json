@@ -1,5 +1,113 @@
 [
   {
+    "id": "streamduo-caption-memory",
+    "issue": "2026-12-18",
+    "published": "2026-12-16",
+    "source": "香港理工大学 · OPPO 研究院",
+    "topic": "Memory",
+    "minutes": 7,
+    "original": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+    "url": "https://arxiv.org/html/2612.26075v1",
+    "title": {
+      "zh": "实时视频问答：旧画面记成文字，新画面保留细节",
+      "en": "Captioning the past while preserving recent video frames"
+    },
+    "intro": {
+      "zh": "StreamDuo 把回忆和实时感知分开表示，再用两个条件不同的教师视角训练同一模型。",
+      "en": "StreamDuo separates historical recall from real-time perception in its inputs and training."
+    },
+    "body": {
+      "zh": [
+        "旧片段各自生成短描述，最近画面保留原始帧。训练用同一冻结模型的两个视角：一个只看历史描述，一个只看近期帧；根据哪类证据支持答案，引导学生预测。",
+        "作者在 OVO-Bench 报告，8B 模型用同样的描述记忆和近期帧，加入蒸馏后平均分从 71.77% 升至 74.51%；只保留近期四帧的独立基线为 67.53%。"
+      ],
+      "en": [
+        "Old clips become short independent captions and recent frames stay visual. Two frozen teacher views focus on captions or recent frames; evidence routing picks their supervision.",
+        "On OVO-Bench, the 8B model with the same caption-and-frame inputs rises from 71.77% to 74.51% after distillation. The separate four-frame baseline scores 67.53%."
+      ]
+    },
+    "limits": {
+      "zh": "文字描述遗漏或写错的历史细节无法从被丢弃的旧帧找回。表 4 的问答耗时使用预先生成的描述，不能直接当作完整视频处理耗时。",
+      "en": "Missing or mistaken caption details cannot be recovered from discarded frames. Table 4 uses precomputed captions, so it does not measure the full streaming pipeline."
+    },
+    "path": {
+      "zh": "Figure 2 → §3.1–3.2 → Table 1 与 Table 4 → Limitations（7 分钟）",
+      "en": "Figure 2 → §§3.1–3.2 → Tables 1 and 4 → limitations (7 minutes)"
+    }
+  },
+  {
+    "id": "third-party-evaluation-access",
+    "issue": "2026-12-18",
+    "published": "2026-12-17",
+    "source": "Hugging Face Policy · Avijit Ghosh / Irene Solaiman",
+    "topic": "Evaluation",
+    "minutes": 5,
+    "original": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+    "title": {
+      "zh": "第三方 AI 评估：谁能提前测，谁能复现？",
+      "en": "Who can evaluate models early, and who can reproduce the results?"
+    },
+    "intro": {
+      "zh": "一份基于公开资料的评估机构地图，区分模型访问权限与可复现性。",
+      "en": "A public-record map separates evaluation access from reproducibility."
+    },
+    "body": {
+      "zh": [
+        "作者根据模型卡、评估报告和合作公告整理了 72 家机构。其中 31 家有公开记录的发布前或嵌入式访问，25 家总部位于美国或英国。擅长语言、地区情境和社会影响的机构较少获得这类访问。",
+        "文章建议，第三方评估应交代谁出资、测试了哪个版本和接口、能否公开或独立复测。读一份报告时，这些信息与最终分数一样影响结论的可信度。"
+      ],
+      "en": [
+        "The authors map 72 organizations using public cards, reports and announcements. Of 31 with documented pre-release or embedded access, 25 are headquartered in the US or UK.",
+        "They recommend disclosing funding, scope of access and any publication or retesting restrictions alongside methodology and results."
+      ]
+    },
+    "limits": {
+      "zh": "这是公开记录中的分布，未披露的合作无法计入，总部也不能代表团队覆盖的地区。获得访问和保证评估独立是不同问题。",
+      "en": "The map reflects public documentation, not undisclosed partnerships. Headquarters do not capture geographic expertise, and access does not guarantee independence."
+    },
+    "path": {
+      "zh": "The Rolodex → Figures 2–4 → Table 1（5 分钟）",
+      "en": "The Rolodex → Figures 2–4 → Table 1 (5 minutes)"
+    }
+  },
+  {
+    "id": "ppvq-reconstruction-gradients",
+    "issue": "2026-12-18",
+    "published": "2026-12-14",
+    "source": "NAVER Cloud · KAIST 等",
+    "topic": "Training",
+    "minutes": 6,
+    "original": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses",
+    "url": "https://arxiv.org/html/2612.21769v1",
+    "title": {
+      "zh": "让图像重建误差训练整个视觉词表",
+      "en": "Training the visual codebook through reconstruction feedback"
+    },
+    "intro": {
+      "zh": "近期补读：PPVQ 仍选最近的离散码，但允许重建误差信号传到未被选中的码。",
+      "en": "Recent reading: PPVQ retains hard assignment and sends reconstruction feedback to unselected codes."
+    },
+    "body": {
+      "zh": [
+        "图像分词器用码本里的代表向量替换连续特征。PPVQ 前向仍选最近的码，反向则用距离决定的软权重把信号传给整个码本，让较有助于重建的码靠近特征。",
+        "作者在 256×256 ImageNet 上报告重建指标改善；在与 GEAR 联合训练的类别条件生成实验中，生成 FID 比 IBQ 低 18–30%。FID 衡量样本分布差异。"
+      ],
+      "en": [
+        "An image tokenizer replaces continuous features with codebook vectors. PPVQ still chooses the nearest code, but backpropagates through distance-based soft assignments to update the full codebook.",
+        "On 256×256 ImageNet, the authors report improved reconstruction and 18–30% lower generation FID versus IBQ in joint GEAR training."
+      ]
+    },
+    "limits": {
+      "zh": "去掉的是码本、承诺和熵等量化辅助项，实验仍用感知和对抗损失。结论来自低分辨率类别条件实验，尚未检验高分辨率文生图。",
+      "en": "The method removes quantizer auxiliary losses; experiments retain perceptual and adversarial losses. Higher resolution and text-conditioned generation remain untested."
+    },
+    "path": {
+      "zh": "Figure 1 → §3.1–3.2 → §4.3 → Limitations（6 分钟）",
+      "en": "Figure 1 → §§3.1–3.2 → §4.3 → limitations (6 minutes)"
+    }
+  },
+  {
     "id": "kumo-tables-as-modality",
     "issue": "2026-12-16",
     "published": "2026-12-15",
