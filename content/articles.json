@@ -1,5 +1,113 @@
 [
   {
+    "id": "duplexkv-speech-cache",
+    "issue": "2026-12-19",
+    "published": "2026-12-17",
+    "source": "KAIST AI · Kakao（arXiv）",
+    "topic": "Infrastructure",
+    "minutes": 7,
+    "original": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+    "url": "https://arxiv.org/html/2612.29415v1",
+    "title": {
+      "zh": "实时语音对话的缓存应该留给谁？",
+      "en": "What should a real-time speech model keep in its cache?"
+    },
+    "intro": {
+      "zh": "能边听边说的模型会持续记录双方音频的中间状态，静音也会占用缓存。",
+      "en": "Models that listen and speak simultaneously add both audio streams to their attention cache, even during silence."
+    },
+    "body": {
+      "zh": [
+        "DuplexKV 学习给缓存内容打分，再结合注意力分数和写入时间决定保留哪些状态。作者还让另一个模型检查生成的回答，并据此调整缓存筛选器。",
+        "在 Full-Duplex-Bench 的打断任务上，Raon-SpeechChat 在每个缓存头只保留 32 个 token 的设置下，接话率为 98%，回复质量在同预算的淘汰策略中得分最高。接话和回答得切题是两个指标。"
+      ],
+      "en": [
+        "DuplexKV learns a retention score and combines it with attention and recency. A second model judges generated replies to help tune the retention gate.",
+        "On the Full-Duplex-Bench interruption task, Raon-SpeechChat responded in 98% of episodes with a budget of 32 cached tokens per KV head. It also had the highest reply score among eviction methods at that budget. Responding and responding appropriately are separate measures."
+      ]
+    },
+    "limits": {
+      "zh": "打断样本来自合成语音，回答由模型评分。最长 24 分钟的会话质量对比只报告了 MiniCPM-o 4.5。",
+      "en": "The interruption benchmark uses synthesized speech, and a model judges the replies. The response-quality comparison for sessions up to 24 minutes covers MiniCPM-o 4.5 only."
+    },
+    "path": {
+      "zh": "§3.3 → §4.5 → 表 1 → 图 4（7 分钟）",
+      "en": "§3.3 → §4.5 → Table 1 → Figure 4 (7 minutes)"
+    }
+  },
+  {
+    "id": "worldrua-physical-state",
+    "issue": "2026-12-19",
+    "published": "2026-12-17",
+    "source": "ScalaBot（arXiv）",
+    "topic": "Robotics",
+    "minutes": 6,
+    "original": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
+    "url": "https://arxiv.org/html/2612.29099v1",
+    "title": {
+      "zh": "机器人动手前，先在场景模型里检查路线",
+      "en": "Checking robot motions against an explicit scene model"
+    },
+    "intro": {
+      "zh": "WorldRUA 把物体位置、夹爪抓住的东西和机器人的当前状态写进同一份可更新的场景模型。",
+      "en": "WorldRUA keeps the scene geometry, held objects, and robot state in a shared, updatable model."
+    },
+    "body": {
+      "zh": [
+        "系统用标定过的摄像头估计物体位置，执行前先检查候选轨迹。腕部摄像头和接触反馈用于发现滑落或意外阻力，再更新状态。",
+        "作者在 RoboDojo-Sim 报告，无额外提示时平均成功率为 71.74%。关闭腕部检测和接触反射后降到 63.68%，说明执行中的反馈也影响成绩。"
+      ],
+      "en": [
+        "The system estimates object locations from calibrated camera views and checks candidate trajectories before motion. Wrist-camera and contact feedback detect slips or unexpected resistance and help update the state.",
+        "The authors report 71.74% average success on RoboDojo-Sim without extra hints. Removing wrist sensing and contact reflexes reduces it to 63.68%, highlighting the role of feedback during execution."
+      ]
+    },
+    "limits": {
+      "zh": "模拟成绩无法说明真机表现。作者报告，亚毫米级盲插仍容易失败，粗略的物体几何会漏掉倒角等结构。",
+      "en": "The simulation results leave real-hardware performance open. The authors report difficulty with sub-millimeter blind insertions because coarse object geometry misses details such as chamfers."
+    },
+    "path": {
+      "zh": "图 5 → §4.1–4.2 → 表 3（6 分钟）",
+      "en": "Figure 5 → §§4.1–4.2 → Table 3 (6 minutes)"
+    }
+  },
+  {
+    "id": "sae-executable-annotations",
+    "issue": "2026-12-19",
+    "published": "2026-12-17",
+    "source": "University of Chicago · Aditya N. Singh（arXiv）",
+    "topic": "Evaluation",
+    "minutes": 5,
+    "original": "Executable annotations of SAE features",
+    "url": "https://arxiv.org/html/2612.29416v1",
+    "title": {
+      "zh": "用可执行规则检验模型内部特征的含义",
+      "en": "Testing what model features detect with executable rules"
+    },
+    "intro": {
+      "zh": "稀疏自编码器可以把模型的内部激活拆成一组出现频率很低的特征。这篇文章检验研究者给特征起的名字是否准确。",
+      "en": "Sparse autoencoders break model activations into features that fire infrequently. This paper tests how accurately annotations describe those features."
+    },
+    "body": {
+      "zh": [
+        "以金门大桥为例：在常见的平衡测试里，‘提到一座桥’可能也拿高分，但真实文本中它会把许多无关的桥误报成金门大桥。作者改用按词元及其位置加权的规则预测某个特征会不会激活。",
+        "按特征在语料中的实际频率计分，三个 GemmaScope 字典中，文字描述的中位 F1 约为 0.01–0.05，加权规则为 0.19–0.24。F1 同时考察误报与漏报。"
+      ],
+      "en": [
+        "A label like ‘mentions a bridge’ can score well on a balanced sample for a feature tied to the Golden Gate Bridge. Across ordinary text it can overpredict. The paper fits rules that weight tokens and their positions to predict whether a feature fires.",
+        "At the features’ natural frequencies, median F1 is about 0.01–0.05 for text descriptions and 0.19–0.24 for the learned rules across three GemmaScope dictionaries. F1 reflects both false positives and missed activations."
+      ]
+    },
+    "limits": {
+      "zh": "规则只是在给定语料上近似预测激活。它能提示哪些输入与激活有关，模型内部经过哪些计算仍要用其他方法追踪。",
+      "en": "The rules approximate activation on the tested corpus. They identify associated input patterns, while the model’s internal computation requires separate investigation."
+    },
+    "path": {
+      "zh": "图 1 → §3.2 → 表 2 → §6（5 分钟）",
+      "en": "Figure 1 → §3.2 → Table 2 → §6 (5 minutes)"
+    }
+  },
+  {
     "id": "streamduo-caption-memory",
     "issue": "2026-12-18",
     "published": "2026-12-16",
