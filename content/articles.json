@@ -1,5 +1,113 @@
 [
   {
+    "id": "model-specializer-data-audit",
+    "issue": "2026-12-20",
+    "published": "2026-12-18",
+    "source": "Google Research · Peggy Bui / Andy Gao",
+    "topic": "Training",
+    "minutes": 6,
+    "original": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+    "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+    "title": {
+      "zh": "自动微调前，先检查数据和评分方法",
+      "en": "Checking data and metrics before automated model tuning"
+    },
+    "intro": {
+      "zh": "Model Specializer 是 Google Research 的实验性原型，尝试帮领域专家从数据检查走到模型适配。",
+      "en": "Google Research’s Model Specializer is an experimental prototype that takes domain experts from checking data to adapting a model."
+    },
+    "body": {
+      "zh": [
+        "系统先检查重复样本、类别失衡和数据泄漏，再在优化提示词与监督微调之间选择。独立审计模块把声称的提升与沙箱的实际运行记录核对。",
+        "Google 报告，在五项核心任务中，76% 的运行优于未调优的基线。在 150 次模拟用户压力测试里，加入流程检查和独立审计后，失败率从 14.7% 降到 5.3%。"
+      ],
+      "en": [
+        "The system checks duplicates, class imbalance, and split leakage before choosing prompt optimization or supervised fine-tuning. A separate auditor checks reported gains against sandbox execution records.",
+        "Google reports improvements over the untuned baseline in 76% of runs across five core tasks. Workflow checks and independent auditing lowered the failure rate from 14.7% to 5.3% in 150 simulated-user stress tests."
+      ]
+    },
+    "limits": {
+      "zh": "评估使用模拟用户和基准数据，仍需真实用户研究来了解这套流程的可靠性和可用性。",
+      "en": "The evaluation used benchmark data and simulated users. Real-user studies are still needed to assess reliability and usability."
+    },
+    "path": {
+      "zh": "数据集案例表 → 多代理架构 → 模拟用户压力测试（6 分钟）",
+      "en": "Dataset examples table → multi-agent architecture → simulated-user stress tests (6 minutes)"
+    }
+  },
+  {
+    "id": "cov-eplb-expert-coactivation",
+    "issue": "2026-12-20",
+    "published": "2026-12-17",
+    "source": "南洋理工大学 · Inferact · 北京大学（arXiv）",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "Cov-EPLB: Covariance-Aware Expert Parallel Load Balancing",
+    "url": "https://arxiv.org/html/2612.28972v1",
+    "title": {
+      "zh": "多卡推理要看哪些专家会同时忙起来",
+      "en": "Balancing experts that get busy at the same time"
+    },
+    "intro": {
+      "zh": "在混合专家模型推理中，多个 GPU 要等最慢的一张卡完成计算，每张卡的长期平均负载可能掩盖短时拥堵。",
+      "en": "In mixture-of-experts inference, each GPU waits for the slowest peer. Long-run averages can hide short bursts of imbalance."
+    },
+    "body": {
+      "zh": [
+        "Cov-EPLB 先从模型权重估计哪些专家容易同时激活，把它们分散到不同 GPU。运行中再按实际同时激活情况选择是否交换专家的位置。",
+        "作者在一台八卡 NVIDIA B200 机器上测试，DeepSeek-V4.1-Flash 的平均长输入处理时间从 30.65 秒降至 29.68 秒。高并发解码吞吐量提升约 2.3%，没有增加专家副本。"
+      ],
+      "en": [
+        "Cov-EPLB starts by estimating which experts tend to activate together and spreads them across GPUs. It then uses measured co-activation to decide whether to swap expert placements.",
+        "On a single node with eight NVIDIA B200 GPUs, mean prefill time for DeepSeek-V4.1-Flash fell from 30.65 to 29.68 seconds. High-concurrency decode throughput rose about 2.3%, with no extra expert replicas."
+      ]
+    },
+    "limits": {
+      "zh": "端到端实验只覆盖两款模型、一种 GPU 配置及指定负载，跨机器部署和其他流量模式的收益仍待验证。",
+      "en": "The end-to-end experiments cover two models, one GPU configuration, and chosen workloads. Gains across nodes and other traffic patterns remain open."
+    },
+    "path": {
+      "zh": "图 1 → §3.1–3.2 → 表 2–3（6 分钟）",
+      "en": "Figure 1 → §§3.1–3.2 → Tables 2–3 (6 minutes)"
+    }
+  },
+  {
+    "id": "pixverse-omni-local-global",
+    "issue": "2026-12-20",
+    "published": "2026-12-16",
+    "source": "PixVerse Research · 北京大学 DAGroup（arXiv）",
+    "topic": "Generation",
+    "minutes": 6,
+    "original": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+    "url": "https://arxiv.org/html/2612.25958v1",
+    "title": {
+      "zh": "长视频生成怎样兼顾局部细节和全局一致性",
+      "en": "How long-video generation balances detail and global consistency"
+    },
+    "intro": {
+      "zh": "近期补读。PixVerse-Omni 用同一生成主干处理文本、图像、视频和声音参考。生成较长片段时，它动态调整哪些时空区域需要交换信息。",
+      "en": "Recent reading. PixVerse-Omni uses a shared backbone for text, image, video, and audio references. It changes which space-time regions exchange information during generation."
+    },
+    "body": {
+      "zh": [
+        "精细分支只处理选定的时空块，另一分支用压缩后的全局信息维持构图和跨镜头关系。生成初期更重视整体布局，后期增加对局部细节的关注。",
+        "作者报告，在 12 月 15 日的 Artificial Analysis 榜单快照中，PixVerse V7 在两条文生视频赛道显示为第一，但头两名的置信区间重叠。"
+      ],
+      "en": [
+        "A fine-grained branch attends to selected space-time blocks, while a compressed global branch carries information across shots. Early generation prioritizes composition and later stages focus on refining detail.",
+        "In the December 15 Artificial Analysis snapshot, PixVerse V7 appeared first on both text-to-video tracks, with overlapping confidence intervals for the top two models."
+      ]
+    },
+    "limits": {
+      "zh": "报告称模型支持最长 90 秒的原生视频生成，并在发文时注明 90 秒模式尚未上线。复杂参考和长序列仍会出现角色或物体状态漂移。",
+      "en": "The report describes native generation up to 90 seconds and says this mode was unavailable online at publication. Complex references and long sequences can still introduce identity or object-state drift."
+    },
+    "path": {
+      "zh": "图 2 → §2.1 → 表 1 → §5（6 分钟）",
+      "en": "Figure 2 → §2.1 → Table 1 → §5 (6 minutes)"
+    }
+  },
+  {
     "id": "duplexkv-speech-cache",
     "issue": "2026-12-19",
     "published": "2026-12-17",
