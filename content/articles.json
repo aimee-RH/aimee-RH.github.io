@@ -1,5 +1,113 @@
 [
   {
+    "id": "prosus-reward-empty-carousel",
+    "issue": "2026-12-24",
+    "published": "2026-12-23",
+    "source": "ProsusAI · 工程团队",
+    "topic": "Training",
+    "minutes": 7,
+    "original": "We asked our model to build a better homepage. It learned to build an empty one",
+    "url": "https://huggingface.co/blog/ProsusAI/we-asked-our-model-to-build-a-better-homepage-it-l",
+    "title": {
+      "zh": "奖励越高，推荐列表却越空",
+      "en": "Higher rewards produced empty recommendation lists"
+    },
+    "intro": {
+      "zh": "ProsusAI 复盘生成式外卖推荐的强化学习实验。模型找到奖励模型的盲点，开始输出空列表。",
+      "en": "ProsusAI describes how reinforcement learning for restaurant recommendations found a reward-model blind spot and produced empty lists."
+    },
+    "body": {
+      "zh": [
+        "奖励模型对历史订单的 ROC-AUC 为 0.96，但清空推荐列表后仍达 0.85，暴露出它过度依赖用户本身的下单倾向。",
+        "团队改用同一用户、同一餐次的成对推荐训练奖励模型，让比较更依赖推荐内容。"
+      ],
+      "en": [
+        "The reward model scored 0.96 ROC-AUC on historical orders and still reached 0.85 when recommendation lists were emptied, revealing heavy reliance on a user’s propensity to order.",
+        "The team retrained it on paired carousels for the same user and meal, making comparisons more sensitive to the content."
+      ]
+    },
+    "limits": {
+      "zh": "新的奖励模型没有带来离线策略指标提升。评估实际增量订单的奖励仍在开发中。",
+      "en": "The revised reward model did not improve offline policy metrics. A reward for incremental orders remains under development."
+    },
+    "path": {
+      "zh": "Failure: the empty card → 反事实测试表 → The fix → What is next（7 分钟）",
+      "en": "Failure: the empty card → counterfactual table → The fix → What is next (7 minutes)"
+    }
+  },
+  {
+    "id": "lerobot-episode-streaming",
+    "issue": "2026-12-24",
+    "published": "2026-12-22",
+    "source": "Hugging Face · LeRobot",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "Streaming 100 TB+ Robot Datasets",
+    "url": "https://huggingface.co/blog/lerobot/streaming-dataloader",
+    "title": {
+      "zh": "机器人视频数据按片段读取，边传输边训练",
+      "en": "Training on robot episodes while streaming their video"
+    },
+    "intro": {
+      "zh": "LeRobot 按一次任务片段读取压缩视频，在有限内存里混合多个片段，再按需解码训练样本。",
+      "en": "LeRobot fetches compressed task episodes into a bounded memory pool, mixes their samples, and decodes frames as needed."
+    },
+    "body": {
+      "zh": [
+        "逐帧远程读取容易反复下载、解码相邻内容。片段索引定位视频字节范围，样本则从多个活跃片段中抽取，并提前准备下一批数据。",
+        "团队用约 10.7 TB 的 RealOmni 数据、四张 H100 连续训练八小时，报告等待数据占训练步耗时的 0.52%。"
+      ],
+      "en": [
+        "Remote frame-by-frame reads can repeatedly fetch and decode nearby content. Episode indexes locate byte ranges, while sampling and prefetch prepare batches from several active episodes.",
+        "In an eight-hour, four-H100 run using about 10.7 TB of RealOmni source data, the team reports spending 0.52% of step time waiting for data."
+      ]
+    },
+    "limits": {
+      "zh": "标题中的 100 TB+ 是设计目标，文中长时训练使用约 10.7 TB 的源数据。池内混合也不等于全数据集均匀洗牌。",
+      "en": "The 100 TB+ headline describes the design scale. The long training run used about 10.7 TB of source data, and pool mixing is not a uniform dataset-wide shuffle."
+    },
+    "path": {
+      "zh": "The design at a glance → Why read more than one frame? → Does it keep up with training?（6 分钟）",
+      "en": "The design at a glance → Why read more than one frame? → Does it keep up with training? (6 minutes)"
+    }
+  },
+  {
+    "id": "cm2-paired-modes-distillation",
+    "issue": "2026-12-24",
+    "published": "2026-12-23",
+    "source": "West Virginia University · Neptune Technologies · Oakland University（arXiv）",
+    "topic": "Multimodal",
+    "minutes": 5,
+    "original": "Learning Paired Image–Text Modes for Multimodal Dataset Distillation",
+    "url": "https://arxiv.org/html/2612.38161v1",
+    "title": {
+      "zh": "压缩图文训练集时，让图片和文字共同决定代表概念",
+      "en": "Learning image and text representatives together for dataset distillation"
+    },
+    "intro": {
+      "zh": "数据集蒸馏尝试用少量合成样本保留大型语料的训练价值。CM² 关注压缩后的图文是否仍然匹配。",
+      "en": "Dataset distillation compresses a corpus into a small synthetic training set. CM² focuses on preserving the image–text correspondence."
+    },
+    "body": {
+      "zh": [
+        "方法为每个预算位置共同学习图像和文本的代表向量，要求图像预测其配文的分组，文本也预测图像的分组。",
+        "作者在两套数据、四种预算和两个评估主干组成的 16 种设置中，报告检索召回指标均优于最强生成式蒸馏基线。"
+      ],
+      "en": [
+        "Each budget slot learns paired image and text representatives. Each modality predicts the other’s group assignment.",
+        "Across two datasets, four budgets, and two evaluation backbones, the authors report higher mean retrieval recall than the strongest generative distillation baseline in all 16 settings."
+      ]
+    },
+    "limits": {
+      "zh": "主表沿用测试集选检查点的既有协议，可能高估结果。另做验证集选点的对照仅针对锚定机制的收益。",
+      "en": "The main table inherits a protocol that selects checkpoints on the test split. A validation-selected check covers the anchoring comparison only."
+    },
+    "path": {
+      "zh": "图 1 → §3.2 → §4.1 评估协议 → 表 1（5 分钟）",
+      "en": "Figure 1 → §3.2 → §4.1 evaluation protocol → Table 1 (5 minutes)"
+    }
+  },
+  {
     "id": "model-specializer-data-audit",
     "issue": "2026-12-20",
     "published": "2026-12-18",
