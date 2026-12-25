@@ -1,5 +1,113 @@
 [
   {
+    "id": "google-nmr-candidate-verification",
+    "issue": "2026-12-25",
+    "published": "2026-12-23",
+    "source": "Google Research · Hadi Tavassol / Eric First",
+    "topic": "Science",
+    "minutes": 7,
+    "original": "Transforming raw NMR spectra into precise molecular structures",
+    "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+    "title": {
+      "zh": "用核磁共振信号检验 AI 提出的分子结构",
+      "en": "Testing AI-proposed molecular structures against NMR signals"
+    },
+    "intro": {
+      "zh": "核磁共振信号能帮助辨认分子，但不同结构可能给出相似信号。Google 的系统把候选结构送入规则检查和光谱模拟，再反复修正。",
+      "en": "Different molecules can yield similar NMR signals. Google’s system checks candidate structures with chemistry rules and spectrum simulation, then iterates."
+    },
+    "body": {
+      "zh": [
+        "多个代理提出结构并比较预测光谱与实测信号，审查代理寻找不一致之处，最后保留候选排名和证据。",
+        "Google 报告，在 20 道精选题中，第一候选命中 19 道，前三候选覆盖全部正确答案。"
+      ],
+      "en": [
+        "Agents propose structures and compare simulated spectra with measurements. Review agents check inconsistencies, and the system produces ranked candidates and evidence.",
+        "Google reports 19 of 20 correct top-ranked structures, with all correct answers appearing in the top three."
+      ]
+    },
+    "limits": {
+      "zh": "样本量小，且一半题目选自单代理表现困难的子集。需要更大、独立的数据来检验泛化。",
+      "en": "The sample is small, with half the cases selected from problems difficult for the single-agent baseline. Broader independent evaluation is needed."
+    },
+    "path": {
+      "zh": "五项设计 → Benchmark performance 的选题方式与 top-1/top-3 指标（7 分钟）",
+      "en": "Five design pillars → benchmark selection and top-1/top-3 metrics (7 minutes)"
+    }
+  },
+  {
+    "id": "origin0-action-centric-pretraining",
+    "issue": "2026-12-25",
+    "published": "2026-12-24",
+    "source": "ZYT AI Team（arXiv）",
+    "topic": "Robotics",
+    "minutes": 6,
+    "original": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+    "url": "https://arxiv.org/html/2612.40796v1",
+    "title": {
+      "zh": "物理模型同时学习动作和未来状态",
+      "en": "Learning actions and future states together"
+    },
+    "intro": {
+      "zh": "ORIGIN-0 把场景压缩成内部表示，同时学习采取什么动作，以及动作后场景怎样变化。",
+      "en": "ORIGIN-0 learns a compact scene representation together with actions and predictions of how the scene changes."
+    },
+    "body": {
+      "zh": [
+        "其 RAW 训练目标把动作重建、潜在动作预测和未来状态预测结合起来，覆盖驾驶、导航与机械臂数据。",
+        "同架构、同预算对照中，作者报告完整目标在四项轨迹误差上均优于只用动作监督的端到端策略。"
+      ],
+      "en": [
+        "RAW combines action reconstruction, latent action prediction, and future-state prediction across driving, navigation, and manipulation data.",
+        "In matched-architecture, matched-budget ablations, the authors report lower errors on all four trajectory metrics than an end-to-end policy trained with action supervision alone."
+      ]
+    },
+    "limits": {
+      "zh": "轨迹误差与任务完成率要分别考察。RoboDojo 开放词汇任务成功率仅 0.67%，真机部分主要展示案例。",
+      "en": "Trajectory errors and task success need separate assessment. Open-vocabulary success on RoboDojo is 0.67%, and the real-hardware section mainly presents demonstrations."
+    },
+    "path": {
+      "zh": "图 2 与 §3 → §6.4.3 表 12 → §6.6（6 分钟）",
+      "en": "Figure 2 and §3 → §6.4.3 Table 12 → §6.6 (6 minutes)"
+    }
+  },
+  {
+    "id": "epoch-laptop-capability-gap",
+    "issue": "2026-12-25",
+    "published": "2026-12-22",
+    "source": "Epoch AI · Avery Yen",
+    "topic": "Evaluation",
+    "minutes": 5,
+    "original": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later",
+    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "title": {
+      "zh": "笔记本能运行的模型，能力落后前沿多久？",
+      "en": "How far behind are models that fit on a laptop?"
+    },
+    "intro": {
+      "zh": "近期补读。Epoch 用综合评测趋势估计小型开放权重模型追上历史前沿水平所需的时间。",
+      "en": "Recent reading. Epoch compares capability trends to estimate when small open-weight models reach earlier frontier performance."
+    },
+    "body": {
+      "zh": [
+        "分析以 400 亿参数以下、可放进 48GB 笔记本内存的模型为对象，估计综合能力平均相隔 11.2 个月。",
+        "差距随任务改变，编程和 STEM 推理约为五至七个月，离线事实记忆约为 28 个月。"
+      ],
+      "en": [
+        "The analysis uses open-weight models under 40 billion parameters that can fit within a 48GB laptop and estimates an average ECI gap of 11.2 months.",
+        "The benchmark-specific gaps vary, from roughly five to seven months for coding and STEM reasoning to about 28 months for offline factual recall."
+      ]
+    },
+    "limits": {
+      "zh": "这是依赖样本、指标和趋势拟合的估计。笔记本实测只覆盖少量编程任务，无法代表各种任务的速度或可靠性。",
+      "en": "The estimate depends on model selection, metrics, and trend fitting. Laptop trials cover a small set of coding tasks and do not establish broad speed or reliability."
+    },
+    "path": {
+      "zh": "主图 → Learn more about this graph → Data 与 Analysis（5 分钟）",
+      "en": "Main chart → Learn more about this graph → Data and Analysis (5 minutes)"
+    }
+  },
+  {
     "id": "prosus-reward-empty-carousel",
     "issue": "2026-12-24",
     "published": "2026-12-23",
