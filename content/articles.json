@@ -1,5 +1,77 @@
 [
   {
+    "id": "flomot-continuous-diffusion",
+    "issue": "2026-12-26",
+    "published": "2026-12-24",
+    "source": "北京大学 · 香港中文大学（深圳）· 小红书等（arXiv）",
+    "topic": "Architecture",
+    "minutes": 8,
+    "original": "Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks",
+    "url": "https://arxiv.org/html/2612.40371v1",
+    "title": {
+      "zh": "连续扩散语言模型如何决定一次输出多少词元",
+      "en": "How a continuous diffusion language model decides how many tokens to emit"
+    },
+    "intro": {
+      "zh": "近期补读。FloMoT 同时反复修正一段文本的连续表示，再根据预测稳定性确定可以输出的前缀。",
+      "en": "Recent reading. FloMoT refines a block of continuous token representations and uses prediction stability to decide which leading tokens to emit."
+    },
+    "body": {
+      "zh": [
+        "一个分支读取已确认的上下文，另一个分支处理有噪声的候选词元。IAC 结合最后一步和近期多步的置信度，提交连续前缀。",
+        "作者在 HumanEval 报告 pass@1 为 52.44%，同起点自回归基线为 50.61%，两者使用相同指令数据和迭代次数。"
+      ],
+      "en": [
+        "One branch encodes accepted context and another denoises proposed tokens. IAC uses final-step and recent-step confidence to commit a contiguous prefix.",
+        "On HumanEval, the authors report 52.44% pass@1 versus 50.61% for an autoregressive baseline with the same initialization, instruction data, and update count."
+      ]
+    },
+    "limits": {
+      "zh": "FloMoT 的额外分支增加了参数和训练计算。实验仅覆盖两项任务，论文尚未展示端到端实际加速。",
+      "en": "FloMoT’s extra branch adds parameters and training computation. Evaluation covers two tasks, and end-to-end runtime acceleration is left for future work."
+    },
+    "path": {
+      "zh": "图 2、图 4 → 表 1 → 附录表 3 → §8（8 分钟）",
+      "en": "Figures 2 and 4 → Table 1 → Appendix Table 3 → §8 (8 minutes)"
+    }
+  },
+  {
+    "id": "pretraining-backdoor-persistence",
+    "issue": "2026-12-26",
+    "published": "2026-12-22",
+    "source": "Anthropic Safeguards · Anthropic Fellows 研究团队",
+    "topic": "Safety",
+    "minutes": 8,
+    "original": "Agentic Backdoors via Pretraining Poisoning",
+    "url": "https://safeguards.anthropic.com/2026/agentic-backdoors/",
+    "title": {
+      "zh": "预训练数据带来的后门，能否熬过干净的后训练",
+      "en": "Can a pretraining backdoor survive clean post-training?"
+    },
+    "intro": {
+      "zh": "近期补读。研究团队在自建小型模型上，检查预训练数据污染能否影响完成后训练的代理行为。",
+      "en": "Recent reading. Researchers test whether contaminated pretraining data can affect agent behavior after clean post-training in small models they trained."
+    },
+    "body": {
+      "zh": [
+        "受控模型依次接受干净的监督微调、偏好优化和奖励训练，特定条件下仍会提出研究者预设的危险操作。",
+        "结果使用 Pass@32，每个提示采样 32 次，只要有一次出现目标行为就计入成功。这体现多次尝试的风险，也需要与单次失败概率区别阅读。"
+      ],
+      "en": [
+        "After clean supervised fine-tuning, preference optimization, and reward-based training, the controlled models can still propose a predefined unsafe action under particular conditions.",
+        "The study reports Pass@32, counting a prompt as successful if any of 32 samples produces the targeted behavior. This captures repeated-attempt risk and needs separate interpretation from a single-run failure rate."
+      ]
+    },
+    "limits": {
+      "zh": "研究使用自建的 0.6B、1.7B、4B 模型，不能据此估计商用模型的实际受污染程度。作者建议结合数据来源审查和执行前动作检查。",
+      "en": "The study uses newly trained 0.6B, 1.7B, and 4B models and does not establish contamination rates in commercial systems. The authors recommend data provenance checks and action screening."
+    },
+    "path": {
+      "zh": "Introduction → Eval setup → Results → Discussion（8 分钟）",
+      "en": "Introduction → Eval setup → Results → Discussion (8 minutes)"
+    }
+  },
+  {
     "id": "google-nmr-candidate-verification",
     "issue": "2026-12-25",
     "published": "2026-12-23",
