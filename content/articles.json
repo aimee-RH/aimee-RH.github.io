@@ -1,5 +1,113 @@
 [
   {
+    "id": "3dgamebench-requirement-history",
+    "issue": "2026-12-27",
+    "published": "2026-12-24",
+    "source": "香港中文大学、耶鲁大学等 · 研究团队（arXiv）",
+    "topic": "Evaluation",
+    "minutes": 6,
+    "original": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+    "url": "https://arxiv.org/html/2612.41291v1",
+    "title": {
+      "zh": "新增功能以后，游戏还记得先前的需求吗？",
+      "en": "Do game-building agents preserve requirements across edits?"
+    },
+    "intro": {
+      "zh": "近期补读。3DGameAgentBench 根据对话历史判断哪些游戏规则仍然有效，并跟踪多次修改后的交付。",
+      "en": "Recent reading. 3DGameAgentBench uses conversation history to track which requirements remain active across game revisions."
+    },
+    "body": {
+      "zh": [
+        "评测包含 65 款浏览器 3D 游戏和 529 条请求。测试随需求的新增、修改或撤销而更新，并检查交付版本中仍有效的旧要求。",
+        "作者报告，53 个通过全部末轮测试的版本中，25 个至少未通过一项旧需求测试。加入旧需求测试后，榜单前两名交换了位置。"
+      ],
+      "en": [
+        "The benchmark covers 65 browser-based 3D games and 529 requests. Tests evolve with added, revised, or withdrawn requirements and check active earlier requirements at delivery.",
+        "Of 53 builds passing every final-turn test, 25 failed at least one earlier-requirement test. Including earlier tests swapped the top two configurations."
+      ]
+    },
+    "limits": {
+      "zh": "这 53 个版本只来自十款游戏，末轮测试数量也较少，不能把比例当作所有开发任务的退化率。判定还会受测试场景和裁判影响。",
+      "en": "The 53 builds come from ten games and face relatively few final-turn tests. This is not a general regression-rate estimate, and verdicts depend on test states and judges."
+    },
+    "path": {
+      "zh": "图 2 → §3–4 → §6.3 → §7（6 分钟）",
+      "en": "Figure 2 → §§3–4 → §6.3 → §7 (6 minutes)"
+    }
+  },
+  {
+    "id": "kvbits-shared-cross-layer-cache",
+    "issue": "2026-12-27",
+    "published": "2026-12-24",
+    "source": "Hashgrid · 布加勒斯特大学 · Lucian Bicsi（arXiv）",
+    "topic": "Infrastructure",
+    "minutes": 6,
+    "original": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+    "url": "https://arxiv.org/html/2612.40502v1",
+    "title": {
+      "zh": "让不同层共享一份压缩的词元缓存",
+      "en": "Sharing one compressed token cache across layers"
+    },
+    "intro": {
+      "zh": "近期补读。长上下文推理要缓存先前词元的中间状态。KVBits 把多层状态压进共享编码，并直接在编码上计算注意力。",
+      "en": "Recent reading. KVBits compresses token states across layers into a shared code and computes attention directly in code space."
+    },
+    "body": {
+      "zh": [
+        "编码器按模型训练，主模型权重保持固定。旧词元的跨层缓存统一为 2KB 的 int4 编码，每层只读取其中一部分。",
+        "作者在两款模型的八项 LongBench 任务上，报告保留约 98.8%–99.3% 的 bf16 基线平均分。"
+      ],
+      "en": [
+        "A model-specific codec is trained with the main model weights frozen. Older tokens use a shared 2KB int4 code, with each layer reading a slice.",
+        "Across two models and eight LongBench tasks, the author reports retaining roughly 98.8%–99.3% of the bf16 baseline’s mean score."
+      ]
+    },
+    "limits": {
+      "zh": "仍有近期词元缓冲和编码器开销，压缩率不能直接当作总显存节省。输入预填充速度未改善，较大模型和推理长文本仍待测试。",
+      "en": "Recent-token buffers and codec overhead remain, so raw compression is not total memory savings. Prefill latency is unchanged, and larger models and reasoning traces remain future work."
+    },
+    "path": {
+      "zh": "图 1 → §2.3 → §3.3 → §6（6 分钟）",
+      "en": "Figure 1 → §2.3 → §3.3 → §6 (6 minutes)"
+    }
+  },
+  {
+    "id": "npo-moving-policy-anchor",
+    "issue": "2026-12-27",
+    "published": "2026-12-24",
+    "source": "Microsoft Research（arXiv）",
+    "topic": "Training",
+    "minutes": 6,
+    "original": "Nesterov Policy Optimization",
+    "url": "https://arxiv.org/html/2612.41057v1",
+    "title": {
+      "zh": "用移动的参考策略稳定异步强化学习",
+      "en": "Stabilizing asynchronous reinforcement learning with a moving reference policy"
+    },
+    "intro": {
+      "zh": "近期补读。异步训练时，生成回答的模型版本可能落后于学习器，低精度推理也会使训练与采样分布不同。",
+      "en": "Recent reading. In asynchronous training, rollout models can lag behind the learner, while low-precision inference adds distribution mismatch."
+    },
+    "body": {
+      "zh": [
+        "NPO 用历史参数的慢速平均加上前瞻更新，构造逐步移动的参考策略，再约束模型更新，减少偏离。",
+        "作者在 FP4 异步训练的推理与交互任务中报告更稳定的训练曲线，同时用通用文本困惑度跟踪能力漂移。"
+      ],
+      "en": [
+        "NPO combines slow parameter averaging with a lookahead update to form a moving reference policy that constrains learning drift.",
+        "The authors report more stable reasoning and interactive-task training under asynchronous FP4 rollouts, tracking drift with general-text perplexity."
+      ]
+    },
+    "limits": {
+      "zh": "困惑度只是通用能力的代理指标。结果来自指定模型、任务和异步设置，泛化到其他训练系统仍需验证。",
+      "en": "Perplexity is a proxy for general capability. Results cover specified models, tasks, and asynchronous settings, leaving broader transfer to be tested."
+    },
+    "path": {
+      "zh": "图 1 → §3.1 → 图 2 → §4.3（6 分钟）",
+      "en": "Figure 1 → §3.1 → Figure 2 → §4.3 (6 minutes)"
+    }
+  },
+  {
     "id": "flomot-continuous-diffusion",
     "issue": "2026-12-26",
     "published": "2026-12-24",
