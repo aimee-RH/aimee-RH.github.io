@@ -1,5 +1,113 @@
 [
   {
+    "id": "mochlings-training-state-coverage",
+    "issue": "2026-12-28",
+    "published": "2026-12-27",
+    "source": "Anna Maresova · 原作者工程复盘",
+    "topic": "Training",
+    "minutes": 6,
+    "original": "Do you want to play? Show me how.",
+    "url": "https://huggingface.co/blog/anicka/do-you-want-to-play-no-i-am-not-hungry",
+    "title": {
+      "zh": "会推一下球，为什么还不会连续玩球？",
+      "en": "Why pushing a ball once does not teach sustained play"
+    },
+    "intro": {
+      "zh": "作者给小型冻结 Transformer 加入感知、动作适配器与情景记忆，构建可回放的虚拟宠物实验。",
+      "en": "The author combines a small frozen Transformer with sensory and motor adapters and episodic memory in a replayable virtual-pet simulation."
+    },
+    "body": {
+      "zh": [
+        "宠物很少持续追球。作者检查后发现，160 条推玩具训练样本里的距离、身体状态和周边物体配置都相同，也没有既往记忆。",
+        "她改用短互动序列，加入推球后追上球的中间状态。案例说明，动作示范的数量与交互状态的覆盖需要分别检查。"
+      ],
+      "en": [
+        "The creatures rarely sustained ball play. All 160 toy-pushing examples had identical distance, body state, and object configuration, with empty memory.",
+        "The author switched to short interaction sequences including what happens after a push. The case illustrates why demonstration count and interaction-state coverage need separate inspection."
+      ]
+    },
+    "limits": {
+      "zh": "这是个人项目复盘，行为同时受记忆检索、适配器和手写规则影响，文中未提供统计性消融来分离贡献。",
+      "en": "This is a personal project report. Memory retrieval, adapters, and hand-written rules all influence behavior, without statistical ablations separating their contributions."
+    },
+    "path": {
+      "zh": "What can it see? → What gets stored? → Who taught them to play?（6 分钟）",
+      "en": "What can it see? → What gets stored? → Who taught them to play? (6 minutes)"
+    }
+  },
+  {
+    "id": "manushya-hindi-duplex-data",
+    "issue": "2026-12-28",
+    "published": "2026-12-24",
+    "source": "IIT Gandhinagar · Lingo Research Group（arXiv）",
+    "topic": "Multimodal",
+    "minutes": 7,
+    "original": "Manushya-7B: Full-Duplex Spoken Dialogue in Hindi",
+    "url": "https://arxiv.org/html/2612.40799v1",
+    "title": {
+      "zh": "从网络对话音频学习印地语的说话与倾听",
+      "en": "Learning Hindi speaking and listening from web conversation"
+    },
+    "intro": {
+      "zh": "近期补读。全双工模型在说话时继续接收用户语音，要判断何时保持安静、回应或让出话轮。",
+      "en": "Recent reading. Full-duplex models keep listening while speaking and must decide when to remain silent, respond, or yield the floor."
+    },
+    "body": {
+      "zh": [
+        "团队将网络对话分离为双说话人声道，用 16,503 小时预训练，再以 150 小时原生双声道对话微调。",
+        "40 个附和语测试中，Manushya-7B 在 38 个样本里让用户保持话轮，对照 Human-1 为 22 个。"
+      ],
+      "en": [
+        "The team separates web conversations into speaker channels, pretrains on 16,503 hours, and fine-tunes on 150 hours of native two-channel dialogue.",
+        "In 40 backchannel tests, Manushya-7B lets the user keep the floor in 38 cases, versus 22 for Human-1."
+      ]
+    },
+    "limits": {
+      "zh": "停顿处理只有九个样本，服务对话质量的差异未达统计显著。回复由模型评分，两系统的平均分都偏低。",
+      "en": "Pause handling uses only nine examples, and service-call quality differences are not statistically significant. Replies are model-judged, with low mean scores for both systems."
+    },
+    "path": {
+      "zh": "§3 数据流程 → §4.3 → §5.2 表 5 → §6（7 分钟）",
+      "en": "§3 data pipeline → §4.3 → §5.2 Table 5 → §6 (7 minutes)"
+    }
+  },
+  {
+    "id": "draftport-cross-tokenizer-transfer",
+    "issue": "2026-12-28",
+    "published": "2026-12-23",
+    "source": "香港科技大学 · Kai Syun Hou / James Kwok（arXiv）",
+    "topic": "Infrastructure",
+    "minutes": 5,
+    "original": "Reusing Parallel Drafters Across Models and Tokenizers for Speculative Decoding",
+    "url": "https://arxiv.org/html/2612.39087v1",
+    "title": {
+      "zh": "给新模型复用现有的推测解码草稿器",
+      "en": "Reusing a speculative-decoding drafter with a new model"
+    },
+    "intro": {
+      "zh": "近期补读。推测解码让小模型先拟多步候选，再由目标模型批量验证。DraftPort 研究草稿器能否跨模型复用。",
+      "en": "Recent reading. Speculative decoding drafts several tokens for target-model verification. DraftPort studies reusing an existing drafter across models."
+    },
+    "body": {
+      "zh": [
+        "方法用 1,024 条校准提示拟合隐状态之间的仿射映射；分词器不同时，按文本字符结束位置对齐词元。",
+        "作者将 Qwen3-4B 的 DFlash 草稿器适配到 Ministral-3-14B，在文中测试设置下报告平均 2.60 倍贪心解码加速。"
+      ],
+      "en": [
+        "It uses 1,024 calibration prompts to fit an affine hidden-state map. With different tokenizers, it aligns tokens by character-ending positions.",
+        "Transferring a Qwen3-4B DFlash drafter to Ministral-3-14B gives a reported mean 2.60-fold greedy-decoding speedup in the tested setup."
+      ]
+    },
+    "limits": {
+      "zh": "仍需访问目标模型隐状态并运行校准。速度受硬件、推理后端和任务影响，实验加速比不保证迁移到任意服务。",
+      "en": "It still requires target hidden-state access and calibration. Speed depends on hardware, serving backend, and workload, limiting generalization of reported speedups."
+    },
+    "path": {
+      "zh": "图 1 → §3.2–3.3 → §4.1 → 表 1（5 分钟）",
+      "en": "Figure 1 → §§3.2–3.3 → §4.1 → Table 1 (5 minutes)"
+    }
+  },
+  {
     "id": "3dgamebench-requirement-history",
     "issue": "2026-12-27",
     "published": "2026-12-24",
