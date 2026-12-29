@@ -1,5 +1,113 @@
 [
   {
+    "id": "indicquest-reasoning-language-gap",
+    "issue": "2026-12-29",
+    "published": "2026-12-28",
+    "source": "Raviraj Joshi · NVIDIA",
+    "topic": "Evaluation",
+    "minutes": 6,
+    "original": "Does Reasoning Improve Multilingual Factual Accuracy in LLMs? Evidence from Indic Languages",
+    "url": "https://arxiv.org/html/2612.45210v1",
+    "title": {
+      "zh": "多想一会儿，能缩小语言间的事实差距吗？",
+      "en": "Can reasoning narrow factual accuracy gaps across languages?"
+    },
+    "intro": {
+      "zh": "相同事实换一种语言提问，模型可能答得更差。研究用平行问题检查推理模式能否弥补差距。",
+      "en": "The same fact can become harder to retrieve when asked in another language. This study tests whether reasoning helps."
+    },
+    "body": {
+      "zh": [
+        "IndicQuest-v2 包含英语及19种印度语言的3,471道平行问题。14个可成对比较的模型开启推理后，印度语言平均提高15.7个百分点，英语提高6.4点。",
+        "平均语言差距由18.7缩至9.4点，但仍未消失。论文提出非英语用户可能需要额外推理计算才能获得相近准确率。"
+      ],
+      "en": [
+        "On 3,471 parallel questions, 14 paired models gain 15.7 percentage points across 19 Indic languages versus 6.4 in English.",
+        "The mean gap falls from 18.7 to 9.4 points. The proposed multilingual inference tax is a hypothesis, not a measured cost."
+      ]
+    },
+    "limits": {
+      "zh": "问题源于英语翻译，答案由模型判分。未测延迟、token或费用，不能量化计算代价，也不能推广到所有语言。",
+      "en": "Translated questions and automated judging can bias results. Latency, tokens and cost were not measured, and other languages remain untested."
+    },
+    "path": {
+      "zh": "图1 → §3评测设计 → §4.1与§5局限（6分钟）",
+      "en": "Figure 1 → §3 evaluation → §4.1 and §5 limitations (6 minutes)"
+    }
+  },
+  {
+    "id": "gifgen-animation-planning",
+    "issue": "2026-12-29",
+    "published": "2026-12-28",
+    "source": "南京大学 / Alibaba RTP / 浙江大学",
+    "topic": "Multimodal",
+    "minutes": 7,
+    "original": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
+    "url": "https://arxiv.org/html/2612.44940v1",
+    "title": {
+      "zh": "好看的帧，为什么拼不成好动画？",
+      "en": "Good-looking frames do not guarantee good animation"
+    },
+    "intro": {
+      "zh": "图像模型可一次画出多帧再切成GIF，但角色一致不代表动作连贯、镜头稳定或首尾衔接。",
+      "en": "Image models can draw sprite sheets for GIFs, but consistent subjects do not guarantee controlled motion."
+    },
+    "body": {
+      "zh": [
+        "作者用205个案例、19个维度评测16个模型，再用GIFGen逐帧规划、按边界裁切，并有限次数检查修复，无需训练图像模型。",
+        "十个模型平均综合分提高8.1点。Qwen Image 2.1消融中，首轮规划带来的提升大于后续重试，说明额外生成次数并非全部解释。"
+      ],
+      "en": [
+        "GIFGen-Bench evaluates 16 models on 205 cases. GIFGen adds frame planning, adaptive extraction and bounded repairs without changing image weights.",
+        "Ten models gain 8.1 overall points on average. A Qwen Image 2.1 ablation attributes more improvement to first-candidate planning than subsequent repair."
+      ]
+    },
+    "limits": {
+      "zh": "大量维度依赖视觉模型判分。额外调用有成本，固定镜头等底层绘制问题改善有限，分数不等于真实创作满意度。",
+      "en": "Many dimensions rely on a VLM judge. Added calls cost time and money, while underlying rendering weaknesses persist."
+    },
+    "path": {
+      "zh": "图1 → §4流程 → 表4消融 → §6局限（7分钟）",
+      "en": "Figure 1 → §4 pipeline → Table 4 ablation → §6 limitations (7 minutes)"
+    }
+  },
+  {
+    "id": "sparseopd-student-state-recovery",
+    "issue": "2026-12-29",
+    "published": "2026-12-28",
+    "source": "Zhiyi Hong 等 · SparseOPD 研究团队",
+    "topic": "Training",
+    "minutes": 6,
+    "original": "Learn from Your Better Self: On-Policy Recovery for Sparse Language Models",
+    "url": "https://arxiv.org/html/2612.45180v1",
+    "title": {
+      "zh": "稀疏模型为什么要在自己走偏的路径上学习？",
+      "en": "Recovering sparse models on their own generated paths"
+    },
+    "intro": {
+      "zh": "稀疏注意力只查看部分历史，可以加快单步生成，却也可能因早期偏差累积而生成更长、更错的答案。",
+      "en": "Sparse attention saves work per token, but early deviations can compound into longer and less accurate outputs."
+    },
+    "body": {
+      "zh": [
+        "SparseOPD让稀疏学生先生成，再由原始稠密模型在相同前缀上提供下一token的概率监督，反复更新训练路径。",
+        "在Qwen3-4B的AIME测试中，一种配置将Mean@8从44.17恢复到63.33，接近稠密版本63.75。另一个配置在HMMT保留1.73倍请求级加速。"
+      ],
+      "en": [
+        "SparseOPD collects fresh sparse-student trajectories and matches the frozen dense teacher's next-token distributions on those prefixes.",
+        "One Qwen3-4B configuration restores AIME Mean@8 from 44.17 to 63.33, near the dense 63.75. Another retains a measured 1.73× request-level speedup on HMMT."
+      ]
+    },
+    "limits": {
+      "zh": "仅验证三个4B至14B模型，恢复训练需要额外采样和教师计算。部分任务仍落后于稠密模型，不能把特定加速当作通用收益。",
+      "en": "Only three 4B–14B backbones were tested. Recovery adds rollout and teacher costs, and quality remains below dense execution on some tasks."
+    },
+    "path": {
+      "zh": "图1 → 图3训练流程 → 表2 → §4.5效率（6分钟）",
+      "en": "Figure 1 → Figure 3 training loop → Table 2 → §4.5 efficiency (6 minutes)"
+    }
+  },
+  {
     "id": "mochlings-training-state-coverage",
     "issue": "2026-12-28",
     "published": "2026-12-27",
