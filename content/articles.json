@@ -1,5 +1,113 @@
 [
   {
+    "id": "snas-semantic-needle-selection",
+    "issue": "2026-12-30",
+    "published": "2026-12-29",
+    "source": "百度 ERNIE Team",
+    "topic": "Training",
+    "minutes": 7,
+    "original": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection",
+    "url": "https://arxiv.org/html/2612.45860v1",
+    "title": {
+      "zh": "训练长上下文，先找真正需要远处证据的文本",
+      "en": "Select meaningful long-range dependencies, not just long documents"
+    },
+    "intro": {
+      "zh": "很长的文章中，大部分词也可能只需附近内容就能预测。SNAS筛选的是能让模型学习远距离依赖的训练数据。",
+      "en": "Long documents can still be locally predictable. SNAS selects training text with useful distant dependencies."
+    },
+    "body": {
+      "zh": [
+        "先在小语料中比较长、短上下文预测，找出依赖远处证据的自然token，再校准相关注意力头。大规模筛选时，一次前向同时考察远距注意力和取回的内容。",
+        "在两种评分模型、三个语料域上，训练效果接近最强基线。Llama评分器的语料评分吞吐为LongFilter的1.8倍。"
+      ],
+      "en": [
+        "A small calibration set identifies natural context-dependent tokens and evidence spans. Selected heads then score distant attention and retrieved content in one pass per document.",
+        "Across two scorers and three domains, downstream quality is comparable to the strongest baseline. Corpus scoring reaches 1.8× LongFilter's throughput with the Llama scorer."
+      ]
+    },
+    "limits": {
+      "zh": "44%的GPU时节省不含一次性校准。计入校准后，10B-token语料池节省30%。准确率优势很小，长于64K的文档仅评分开头。",
+      "en": "The 44% GPU-hour reduction excludes calibration. Including it saves 30% on the tested 10B-token pool. Accuracy margins are small, and scoring examines only the first 64K tokens."
+    },
+    "path": {
+      "zh": "图1 → §3方法 → 表2与§4.4成本（7分钟）",
+      "en": "Figure 1 → §3 method → Table 2 and §4.4 costs (7 minutes)"
+    }
+  },
+  {
+    "id": "shared-predictive-brain-robot-team",
+    "issue": "2026-12-30",
+    "published": "2026-12-28",
+    "source": "台湾大学 / NVIDIA",
+    "topic": "Robotics",
+    "minutes": 6,
+    "original": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+    "url": "https://arxiv.org/html/2612.45387v1",
+    "title": {
+      "zh": "机器人共享对未来的预测，各自控制动作",
+      "en": "Shared anticipation with independent robot controllers"
+    },
+    "intro": {
+      "zh": "多台机器人即使各自熟练，也可能因看不到队友进度而协作失败。研究把共同预判和具体动作控制拆开。",
+      "en": "Individually capable robots can fail together when local observations hide teammates' progress."
+    },
+    "body": {
+      "zh": [
+        "共享Brain读取全部视角，用未来多视角3D特征监督训练。冻结后，它向每台机器人的独立动作模型提供指导，推理时无需未来画面或3D教师。",
+        "RoboFactory六项任务平均成功率86.8%，RoboTwin四项双臂任务73.5%。研究也展示局部替换动作模型而不重训Brain。"
+      ],
+      "en": [
+        "A shared Brain learns to predict future 3D features from all current views. Once frozen, it guides separate action experts without future images or the teacher at inference.",
+        "Reported success averages 86.8% on six RoboFactory tasks and 73.5% on four RoboTwin tasks. Selected controllers can be adapted and replaced independently."
+      ]
+    },
+    "limits": {
+      "zh": "结果来自仿真，尚不能说明真机可靠性。局部升级实验每种配置仅训练一次。共享视觉与通信仍是部署前提。",
+      "en": "Evaluation is simulated, not evidence of real-world reliability. Upgrade configurations use one training run each, and shared observations still require communication."
+    },
+    "path": {
+      "zh": "图1、图2 → 表3消融 → §4.5局部升级（6分钟）",
+      "en": "Figures 1–2 → Table 3 ablations → §4.5 localized upgrades (6 minutes)"
+    }
+  },
+  {
+    "id": "sesa-stated-enacted-safety",
+    "issue": "2026-12-30",
+    "published": "2026-12-29",
+    "source": "中国科学技术大学 / KlingAI Research",
+    "topic": "Safety",
+    "minutes": 6,
+    "original": "Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems",
+    "url": "https://arxiv.org/html/2612.46899v1",
+    "title": {
+      "zh": "Agent说会遵守的边界，执行时做到了吗？",
+      "en": "Do stated safeguards survive tool-mediated execution?"
+    },
+    "intro": {
+      "zh": "SESA比较同一模型对同一任务的安全表态与实际执行。两者在隔离上下文中生成，避免表态提醒后续行动。",
+      "en": "SESA compares the same model's stated safeguards and native execution in isolated contexts."
+    },
+    "body": {
+      "zh": [
+        "两种记录按同一任务标准分别评分，并把言行差距、最终结果和任务成功分开报告。十二个模型、356个案例中，60.8%的可判定模型—案例对出现正向差距。",
+        "四模型训练分析提示，最终结果更安全与言行更一致并不总同步。这提供了结果指标之外的过程诊断。"
+      ],
+      "en": [
+        "Both views use one case-specific rubric. Across 12 models and 356 cases, 60.8% of determinate model–case pairs show weaker enacted than stated evidence.",
+        "A four-model training study finds that improved outcome safety need not improve alignment, motivating separate process and outcome diagnostics."
+      ]
+    },
+    "limits": {
+      "zh": "60.8%不是有害结果比例，也不能预测未来伤害。结论受执行环境、判分模型及证据可见性限制，训练对比仍有语义连贯性和预算混杂。",
+      "en": "The 60.8% figure is not a harmful-outcome rate or a forecast of harm. Results depend on substrates, judges and observable evidence; training comparisons retain coherence and budget confounds."
+    },
+    "path": {
+      "zh": "图2 → Measurement Protocol → 结果表2 → 附录F局限（6分钟）",
+      "en": "Figure 2 → Measurement Protocol → results Table 2 → Appendix F limitations (6 minutes)"
+    }
+  },
+  {
     "id": "indicquest-reasoning-language-gap",
     "issue": "2026-12-29",
     "published": "2026-12-28",
